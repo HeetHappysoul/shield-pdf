@@ -35,3 +35,4 @@ Small choices, and why. Newest at the bottom.
 | 29 Dec 2026 | The model may look at the number of other mistakes on the page, but two tidy facts that differ always get "needs a look" | Without that rule, Shield said nothing about 97 of 291 amounts that I changed on real scans. With it, 25 |
 | 29 Dec 2026 | Cut-offs from fixed limits: 10% of honest files serious, 33% a look | Easier to explain than "one false alarm costs as much as five misses". The scores no longer jump near the limit |
 | 29 Dec 2026 | The real scans are not used for training | They stay a check on files that the model never learned from |
+| 29 Dec 2026 | The logo is plain SHIELD, without the dots, in the page's own font. The I is violet, like the light | The version with dots looks like Marvel's name. This one can go public. It replaces the logo in the line above about lettering |
