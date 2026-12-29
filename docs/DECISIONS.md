@@ -25,3 +25,6 @@ Small choices, and why. Newest at the bottom.
 | 29 Dec 2026 | A file without any text is "needs a look", and a file without scans no longer says "the layers agree" | Nothing was compared, so the old sentence was wrong |
 | 29 Dec 2026 | Pictures over 150 million pixels are refused | The largest that I found in the real scans has 34 million. Larger ones can fill the memory |
 | 29 Dec 2026 | A Git hook checks every commit for keys before a push | A deleted key stays in the history, so checking only the current files isn't enough |
+| 29 Dec 2026 | New web page: one page with a light that you move over it, in place of two pictures side by side | You see the difference in its place, and the page can be shown much larger. Banks check paper with ultraviolet light in the same way |
+| 29 Dec 2026 | A small Starlette server and plain HTML, CSS and JavaScript replace Streamlit | Streamlit can't lay one picture over another and move it. Shield also needs far fewer packages now, and nothing has to be built |
+| 29 Dec 2026 | The page may only load its own files (Content-Security-Policy), and text from a PDF is never used as HTML | The text comes from an untrusted file |

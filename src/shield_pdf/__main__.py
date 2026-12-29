@@ -1,8 +1,9 @@
 """The command line: python -m shield_pdf scan file.pdf"""
 
 import argparse
-import subprocess
 import sys
+import threading
+import webbrowser
 from pathlib import Path
 
 
@@ -16,7 +17,9 @@ def main() -> int:
     scan.add_argument("--json", action="store_true", help="print the full report")
     inner = commands.add_parser("bundle", help="used by the web page")
     inner.add_argument("file", type=Path)
-    commands.add_parser("web", help="open the web page on this computer")
+    web = commands.add_parser("web", help="open the web page on this computer")
+    web.add_argument("--port", type=int, default=8501)
+    web.add_argument("--no-open", action="store_true", help="don't open the browser")
     for name, meaning in _LAB.items():
         lab = commands.add_parser(name, help=meaning)
         if name == "false-alarms":
@@ -39,9 +42,22 @@ def main() -> int:
         print(bundle(args.file).model_dump_json())
         return 0
     if args.command == "web":
-        app = Path(__file__).parent / "web" / "app.py"
-        return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app)])
+        return _web(args.port, not args.no_open)
     _lab(args)
+    return 0
+
+
+def _web(port: int, show: bool) -> int:
+    import uvicorn
+
+    from shield_pdf.web.server import app
+
+    address = f"http://127.0.0.1:{port}"
+    print(f"Shield is at {address}. Press Ctrl+C to stop it.")
+    if show:
+        threading.Timer(1.0, webbrowser.open, [address]).start()
+    # 127.0.0.1 means that no other computer can reach the page.
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="warning")
     return 0
 
 

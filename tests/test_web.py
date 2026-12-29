@@ -1,77 +1,86 @@
-"""The web page, without a browser."""
+"""The web page and its small server."""
 
-import base64
+import asyncio
 import re
 from pathlib import Path
-from xml.etree import ElementTree
 
 import pytest
-from streamlit.testing.v1 import AppTest
+from starlette.testclient import TestClient
 
-from shield_pdf.report import Finding, Result
-from shield_pdf.view import PageView
-from shield_pdf.web import drawing
+from shield_pdf import opening
+from shield_pdf.view import Bundle
+from shield_pdf.web import server
 
-APP = str(Path(__file__).parents[1] / "src/shield_pdf/web/app.py")
-
-
-def finding(**new) -> Finding:
-    base = {
-        "page": 1,
-        "level": Result.SERIOUS,
-        "what": "changed",
-        "kind": "amount",
-        "on_page": "4.90",
-        "stored": "99.00",
-        "reason": "",
-        "box": (0.4, 0.4, 0.5, 0.42),
-    }
-    return Finding(**(base | new))
+WEB = Path(server.__file__).parent
+EXAMPLES = Path(__file__).parents[1] / "examples"
+OURS = {"X-Shield": "1"}
 
 
-def test_text_from_a_file_cannot_become_html():
-    evil = "<script>alert(1)</script>"
-    page = PageView(
-        number=1, width=100, height=140, jpeg="", words=[(evil, (0.4, 0.4, 0.5, 0.42))]
-    )
-    html = drawing.pair(page, [finding(stored=evil)], finding(stored=evil))
-    images = re.findall(r"base64,([A-Za-z0-9+/=]+)", html)
-    inside = " ".join(base64.b64decode(i).decode("latin-1") for i in images)
-    assert "<script" not in html
-    assert "<script" not in inside
-    assert "&lt;script" in html
-    assert "&lt;script" in inside
+def client(demo: bool = False) -> TestClient:
+    return TestClient(server.make_app(demo), base_url="http://127.0.0.1")
 
 
 @pytest.mark.parametrize(
-    ("button", "result"),
+    ("name", "result"),
     [
-        ("pick-changed-amount", "Serious mismatch"),
-        ("pick-honest-scan", "No mismatch found"),
-        ("pick-poor-scan", "No mismatch found"),
+        ("changed-amount", "Serious mismatch"),
+        ("honest-scan", "No mismatch found"),
+        ("poor-scan", "No mismatch found"),
     ],
 )
-def test_each_sample_shows_its_result(button, result):
-    app = AppTest.from_file(APP, default_timeout=60).run()
-    app.button(key=button).click().run()
-    assert not app.exception
-    shown = " ".join(str(h.proto.body) for h in app.get("html"))
-    assert f"<h2>{result}</h2>" in shown
+def test_each_example_has_its_result(name, result):
+    answer = client().get(f"/samples/{name}")
+    assert Bundle.model_validate_json(answer.content).report.result.value == result
 
 
-def test_the_public_demo_asks_for_no_private_files(monkeypatch):
-    monkeypatch.setenv("SHIELD_DEMO", "1")
-    app = AppTest.from_file(APP, default_timeout=60).run()
-    shown = " ".join(str(h.proto.body) for h in app.get("html"))
-    assert "upload private files" in shown
+def test_an_upload_is_checked():
+    file = (EXAMPLES / "changed-amount.pdf").read_bytes()
+    answer = client().post("/check", content=file, headers=OURS)
+    found = Bundle.model_validate_json(answer.content).report.findings[0]
+    assert (found.on_page, found.stored) == ("4.90", "99.00")
 
 
-def test_control_characters_do_not_blank_the_picture():
-    page = PageView(
-        number=1, width=100, height=100, jpeg="", words=[("4\x01.\x1f9", (0, 0, 1, 1))]
-    )
-    html = drawing.pair(page, [finding(stored="\x07")])
-    pictures = re.findall(r"svg\+xml;base64,([\w+/=]+)", html)
-    assert pictures
-    for picture in pictures:
-        ElementTree.fromstring(base64.b64decode(picture))
+def test_a_file_over_the_limit_is_refused(monkeypatch):
+    monkeypatch.setattr(opening, "MAX_BYTES", 10)
+    answer = client().post("/check", content=b"%PDF-1.7 far too long", headers=OURS)
+    assert answer.status_code == 413
+    assert "larger" in answer.json()["error"]
+
+
+def test_another_website_cannot_send_files_or_read_answers():
+    assert client().post("/check", content=b"%PDF-").status_code == 403
+    assert client().get("/", headers={"host": "evil.example"}).status_code == 400
+
+
+def test_a_busy_server_says_so():
+    app = server.make_app(demo=False)
+    app.state.slots = asyncio.Semaphore(0)
+    browser = TestClient(app, base_url="http://127.0.0.1")
+    answer = browser.post("/check", content=b"%PDF-", headers=OURS)
+    assert answer.status_code == 429
+    assert "busy" in answer.json()["error"]
+
+
+def test_text_from_a_file_cannot_become_html():
+    rules = client().get("/").headers["content-security-policy"]
+    assert "default-src 'none'" in rules
+    assert "unsafe" not in rules
+    script = (WEB / "static/app.js").read_text(encoding="utf-8")
+    for risky in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write"):
+        assert risky not in script
+    assert "eval(" not in script
+
+
+def test_the_page_loads_nothing_from_outside():
+    for name in ("index.html", "static/style.css", "static/app.js"):
+        text = (WEB / name).read_text(encoding="utf-8")
+        outside = set(re.findall(r"https?://[^\s\"')]+", text))
+        assert outside <= {"http://www.w3.org/2000/svg"}
+    assert client().get("/static/fonts/archivo.woff2").status_code == 200
+
+
+def test_the_public_copy_warns_about_private_files():
+    assert 'data-where="server"' in client(demo=True).get("/").text
+    assert 'data-where="computer"' in client().get("/").text
+    script = (WEB / "static/app.js").read_text(encoding="utf-8")
+    assert "Please don't upload private files" in script

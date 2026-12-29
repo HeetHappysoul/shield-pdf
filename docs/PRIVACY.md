@@ -6,6 +6,7 @@
 no AI service. A test blocks the internet and then scans a file, to prove that it works.
 
 - The web page only listens on your own computer (address `127.0.0.1`).
+- Other websites can't send files to it or read its answers.
 - An uploaded file is kept in a temporary folder during the scan, then deleted.
 - Each file is read in a separate process with a time limit.
 
