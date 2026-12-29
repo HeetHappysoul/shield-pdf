@@ -10,6 +10,7 @@ import unicodedata
 from dataclasses import dataclass
 
 import numpy as np
+from rapidfuzz import fuzz
 
 from shield_pdf.picture import SeenWord
 from shield_pdf.textlayer import Box, StoredWord
@@ -37,6 +38,10 @@ class Comparison:
     places: int  # how many places were compared
     same: int  # how many of them said the same
 
+    @property
+    def share(self) -> float:
+        return self.same / max(self.places, 1)
+
 
 def compare(
     stored: list[StoredWord], first: list[SeenWord], second: list[SeenWord]
@@ -47,7 +52,7 @@ def compare(
     for mine, theirs in groups:
         mine, theirs = _trim(mine, theirs)
         stored_text, seen_text = _joined(mine), _joined(theirs)
-        if plain(stored_text) == plain(seen_text):
+        if _agree((mine, theirs)):
             same += 1
             continue
         box = _around([w.box for w in (theirs or mine)])
@@ -64,7 +69,13 @@ def compare(
                 after=_beside(first, box, +1),
             )
         )
-    differences = _join_lines(differences)
+    joined, differences = _join_lines(differences), []
+    for d in joined:
+        if _slipped(d, stored, first):
+            same += len((d.stored or d.seen).split())
+        else:
+            differences.append(d)
+    same = min(same, len(groups))
     return Comparison(differences, len(groups), same)
 
 
@@ -76,13 +87,33 @@ _LOOKALIKE = str.maketrans(
 
 
 def plain(text: str) -> str:
+    """What counts when two texts are compared. Two ways to write a value are equal."""
+    return _NUMBER.sub(_same_way, letters(text))
+
+
+def letters(text: str) -> str:
     """The text without spaces, capitals and loose punctuation. Dots, commas, slashes
     and dashes stay only between two digits, where they can change a value."""
     text = unicodedata.normalize("NFKC", text).translate(_LOOKALIKE).casefold()
     text = re.sub(r"\s+", "", text)
     text = re.sub(r"[^\w.,/%₹-]|_", "", text)
-    text = re.sub(r"(?<!\d)[.,/-]+|[.,/-]+(?!\d)", "", text)
-    return text
+    return re.sub(r"(?<!\d)[.,/-]+|[.,/-]+(?!\d)", "", text)
+
+
+# A number on its own. A part of a date or of a longer ID doesn't count.
+_NUMBER = re.compile(
+    r"(?:(?<![\w.,/-])|(?<=rs)|(?<=inr))\d[\d,]*(?:\.\d+)?(?!\d|[.,/-]\d)"
+)
+_GROUPED = re.compile(r"\d{1,3}(?:,\d{2,3})*,\d{3}")
+
+
+def _same_way(found: re.Match) -> str:
+    """8,25,583.00 and 825,583 become 825583, because they are the same value."""
+    whole, _, rest = found[0].partition(".")
+    if _GROUPED.fullmatch(whole):
+        whole = whole.replace(",", "")
+    rest = rest.rstrip("0")
+    return f"{whole}.{rest}" if rest else whole
 
 
 # --- Putting words together ---
@@ -152,7 +183,8 @@ def _join_neighbours(groups):
 
 
 def _agree(group) -> bool:
-    return plain(_joined(group[0])) == plain(_joined(group[1]))
+    a, b = ([plain(w.text) for w in side] for side in group)
+    return "".join(a) == "".join(b) or sorted(a) == sorted(b)
 
 
 def _next_to(a: Box, b: Box) -> bool:
@@ -180,14 +212,10 @@ def _join_lines(differences: list[Difference]) -> list[Difference]:
     """Added or missing words that stand side by side are one line, not many."""
     result: list[Difference] = []
     for new in differences:
-        last = result[-1] if result else None
-        if (
-            last
-            and new.kind == last.kind != "changed"
-            and _next_to(last.box, new.box)
-            and new.box[0] > last.box[0]
-        ):
-            result[-1] = Difference(
+        at = _line_to_extend(result, new)
+        if at is not None:
+            last = result[at]
+            result[at] = Difference(
                 kind=new.kind,
                 stored=f"{last.stored} {new.stored}".strip(),
                 seen=f"{last.seen} {new.seen}".strip(),
@@ -200,6 +228,78 @@ def _join_lines(differences: list[Difference]) -> list[Difference]:
         else:
             result.append(new)
     return result
+
+
+def _line_to_extend(result: list[Difference], new: Difference) -> int | None:
+    if new.kind == "changed":
+        return None
+    for at in range(len(result) - 1, max(-1, len(result) - 30), -1):
+        last = result[at]
+        if (
+            last.kind == new.kind
+            and new.box[0] > last.box[0]
+            and _next_to(last.box, new.box)
+        ):
+            return at
+    return None
+
+
+def _slipped(d: Difference, stored: list[StoredWord], seen: list[SeenWord]) -> bool:
+    """In some files the text layer sits a little too high, too low or at an angle. If
+    all the words are on the other side within about two lines, nothing really differs.
+
+    A changed value never counts as slipped, even if the stored value is printed close
+    by, because swapping two values is a real change."""
+    left, top, right, bottom = d.box
+    tall = bottom - top
+
+    def near(words) -> list[str]:
+        return [
+            plain(w.text)
+            for w in words
+            if w.box[3] > top - 2 * tall
+            and w.box[1] < bottom + 2 * tall
+            and w.box[2] > left - 3 * tall
+            and w.box[0] < right + 3 * tall
+        ]
+
+    if d.kind == "changed":
+        extra = _parts(d.stored)
+        for word in _parts(d.seen):
+            if word not in extra:
+                return False
+            extra.remove(word)
+        if any(c.isdigit() for word in extra for c in word):
+            return False
+        return bool(extra) and _all_in(extra, near(seen))
+    text, others = (d.stored, seen) if d.kind == "added" else (d.seen, stored)
+    if len(plain(text)) < 4:
+        return False
+    return _all_in(_parts(text), near(others))
+
+
+def _parts(text: str) -> list[str]:
+    return [p for word in text.split() if (p := plain(word))]
+
+
+def _all_in(words: list[str], printed: list[str]) -> bool:
+    """Numbers must be equal. Ordinary words may have a scanning mistake."""
+    whole = "".join(printed)
+    for word in words:
+        if any(c.isdigit() for c in word):
+            if word not in printed:
+                return False
+        elif len(word) < 4:
+            if word not in printed and word not in whole:
+                return False
+        elif not any(fuzz.partial_ratio(word, p) >= 80 for p in printed if len(p) > 2):
+            return False
+    return bool(words)
+
+
+def is_sideways(box: Box, text: str) -> bool:
+    """Text that runs up or down the edge of a page. OCR doesn't read it."""
+    return len(text) >= 4 and (box[3] - box[1]) * 1.41 > 1.5 * (box[2] - box[0])
 
 
 # --- Small helpers ---
@@ -225,7 +325,9 @@ def _at(words: list[SeenWord], box: Box) -> str:
         a = word.box
         wide = min(a[2], box[2]) - max(a[0], box[0])
         tall = min(a[3], box[3]) - max(a[1], box[1])
-        if wide > 0.5 * (a[2] - a[0]) and tall > 0.4 * min(a[3] - a[1], box[3] - box[1]):
+        if wide > 0.5 * (a[2] - a[0]) and tall > 0.4 * min(
+            a[3] - a[1], box[3] - box[1]
+        ):
             inside.append(word)
     return _joined(sorted(inside, key=_left))
 

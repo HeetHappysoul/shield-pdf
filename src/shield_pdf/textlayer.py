@@ -88,7 +88,9 @@ def _box(page, text, at: int) -> Box | None:
     left, right, bottom, top = (ctypes.c_double() for _ in range(4))
     if not raw.FPDFText_GetCharBox(text, at, left, right, bottom, top):
         return None
-    corners = [_place(page, x.value, y.value) for x in (left, right) for y in (bottom, top)]
+    corners = [
+        _place(page, x.value, y.value) for x in (left, right) for y in (bottom, top)
+    ]
     xs, ys = [c[0] for c in corners], [c[1] for c in corners]
     return min(xs), min(ys), max(xs), max(ys)
 

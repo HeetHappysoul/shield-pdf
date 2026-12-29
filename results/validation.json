@@ -1,0 +1,123 @@
+{
+ "about": {
+  "test set version": "1",
+  "seed": 0,
+  "strength": 0.001,
+  "training differences": 3647,
+  "that matter": 957,
+  "cost of a false alarm": 5,
+  "most looks on honest files": 0.15,
+  "gap to the NumPy version": 6.2e-05,
+  "shuffled answers, average ranking": 0.464
+ },
+ "models": {
+  "hand-written rules": {
+   "ranking": null,
+   "cutoffs": [
+    0.4,
+    0.8
+   ],
+   "caught as serious": [
+    368,
+    450
+   ],
+   "caught or sent to a person": [
+    400,
+    450
+   ],
+   "right place marked": [
+    368,
+    377
+   ],
+   "false alarms on honest files": [
+    10,
+    150
+   ],
+   "needs a look on honest files": [
+    5,
+    150
+   ]
+  },
+  "logistic regression (NumPy)": {
+   "ranking": 0.9745389400679714,
+   "cutoffs": [
+    0.14,
+    0.82
+   ],
+   "caught as serious": [
+    364,
+    450
+   ],
+   "caught or sent to a person": [
+    435,
+    450
+   ],
+   "right place marked": [
+    364,
+    369
+   ],
+   "false alarms on honest files": [
+    5,
+    150
+   ],
+   "needs a look on honest files": [
+    22,
+    150
+   ]
+  },
+  "logistic regression": {
+   "ranking": 0.9745389400679714,
+   "cutoffs": [
+    0.14,
+    0.82
+   ],
+   "caught as serious": [
+    364,
+    450
+   ],
+   "caught or sent to a person": [
+    435,
+    450
+   ],
+   "right place marked": [
+    364,
+    369
+   ],
+   "false alarms on honest files": [
+    5,
+    150
+   ],
+   "needs a look on honest files": [
+    22,
+    150
+   ]
+  },
+  "boosted trees": {
+   "ranking": 0.9831416358695793,
+   "cutoffs": [
+    0.1,
+    0.26
+   ],
+   "caught as serious": [
+    368,
+    450
+   ],
+   "caught or sent to a person": [
+    435,
+    450
+   ],
+   "right place marked": [
+    368,
+    373
+   ],
+   "false alarms on honest files": [
+    5,
+    150
+   ],
+   "needs a look on honest files": [
+    21,
+    150
+   ]
+  }
+ }
+}

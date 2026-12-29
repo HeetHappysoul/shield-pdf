@@ -3,6 +3,7 @@ that turns the meaning around, or ordinary text."""
 
 import datetime as dt
 import re
+import unicodedata
 
 IMPORTANT = ("amount", "unit", "date", "id", "name", "meaning")
 
@@ -12,7 +13,10 @@ UNITS = {
 }  # fmt: skip
 _UNIT_VALUE = {"cr": 1e7, "la": 1e5, "th": 1e3, "mi": 1e6, "mn": 1e6, "bi": 1e9}
 _UNIT_VALUE |= {"bn": 1e9}
-_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*"
+_MONTH = (
+    r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|"
+    r"sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+)
 _DATE = re.compile(
     rf"\d{{1,2}}[/.-]\d{{1,2}}[/.-](?:\d{{4}}|\d{{2}})"
     rf"|\d{{1,2}}[-\s/]?{_MONTH}[-\s/,]*(?:\d{{4}}|\d{{2}})?"
@@ -66,11 +70,44 @@ def kind_of(text: str, before: str = "", after: str = "") -> str:
             return "amount"
         if any(w in UNITS for w in words):
             return "amount"
-    if bare[:1].isupper() and (
-        _COMPANY.search(f"{bare} {after}") or _NAME_LABEL.search(before)
+    if (
+        bare[:1].isupper()
+        and len(re.sub(r"\W", "", bare)) > 2
+        and (_COMPANY.search(f"{bare} {after}") or _NAME_LABEL.search(before))
     ):
         return "name"
     return "text"
+
+
+def turns_meaning(text: str) -> bool:
+    """Does it have a word like "not"? Losing one turns a sentence around."""
+    return any(w.strip(".,:;()\"'").casefold() in _TURNS for w in text.split())
+
+
+def other_script(text: str) -> bool:
+    """Is it mostly in a script that our OCR can't read, such as Hindi or Gujarati?"""
+    letters = [c for c in text if c.isalpha() or unicodedata.category(c) in "MnMc"]
+    return sum(ord(c) > 0x24F for c in letters) > len(letters) / 2
+
+
+_NOT = {"not", "never", "without", "cannot"}  # "no" is left out: "no." means number
+
+
+def is_not(text: str) -> bool:
+    """Is it one word that turns a sentence around, such as "not"?"""
+    return text.strip(".,:;()\"'").casefold() in _NOT
+
+
+def unit_swapped(stored: str, seen: str) -> bool:
+    """Is it the same text with another unit, such as "4.90 Cr" and "4.90 Lakh"?"""
+    a, b = (re.findall(r"[a-z]+|[^a-z\s]+", t.casefold()) for t in (stored, seen))
+    if len(a) != len(b):
+        return False
+    other = [(x, y) for x, y in zip(a, b, strict=True) if x != y]
+    return bool(other) and all(
+        x in UNITS and y in UNITS and _UNIT_VALUE[x[:2]] != _UNIT_VALUE[y[:2]]
+        for x, y in other
+    )
 
 
 def _state(word: str) -> str | None:
@@ -113,7 +150,7 @@ def value_in(text: str) -> float | None:
 def well_formed(text: str, kind: str) -> bool:
     """Is the text written as a careful person would write a fact of this kind?
     Honest OCR mistakes often break the form, as in "4.9O" or "391,96.00"."""
-    bare = text.strip(" ()[]:;'\"").rstrip(".,")
+    bare = text.strip(" ()").rstrip(" .,:;)")
     if kind == "amount":
         bare = re.sub(r"^(?:rs\.?|inr|₹|-)\s*", "", bare, flags=re.IGNORECASE)
         number, *rest = bare.split() or [""]
@@ -142,7 +179,8 @@ def id_check(text: str) -> bool | None:
     bare = re.sub(r"\W", "", text)
     if len(bare) == 15 and bare[:2].isdigit():
         return bool(GSTIN.fullmatch(bare)) and _gstin_digit(bare[:14]) == bare[14]
-    if len(bare) == 10 and bare[:3].isalpha():
+    digits = sum(c.isdigit() for c in bare)
+    if len(bare) == 10 and bare[:3].isalpha() and digits <= 5:
         return bool(PAN.fullmatch(bare))
     if len(bare) == 11 and bare[:4].isalpha():
         return bool(IFSC.fullmatch(bare))

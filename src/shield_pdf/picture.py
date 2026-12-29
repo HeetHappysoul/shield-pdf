@@ -13,9 +13,10 @@ from functools import cache
 import numpy as np
 import pypdfium2 as pdfium
 
+from shield_pdf.speed import full_speed
 from shield_pdf.textlayer import Box
 
-SIZES = (2200, 1600)  # the longest side of the picture in pixels, for each reading
+SIZES = (2000, 1500)  # the longest side of the picture in pixels, for each reading
 
 
 @dataclass(frozen=True)
@@ -35,12 +36,17 @@ def draw(page: pdfium.PdfPage, longest: int) -> np.ndarray:
 def _engine():
     from rapidocr import RapidOCR  # slow to load
 
+    full_speed()
     logging.getLogger("RapidOCR").setLevel(logging.ERROR)
     threads = int(os.environ.get("SHIELD_THREADS", "4"))
     return RapidOCR(
         params={
             "Global.log_level": "error",
             "EngineConfig.onnxruntime.intra_op_num_threads": threads,
+            # Find the text on a smaller copy, and recognise it at full size. In our
+            # test this was faster and missed fewer words.
+            "Det.limit_type": "max",
+            "Det.limit_side_len": 1280,
         }
     )
 
@@ -64,7 +70,7 @@ def read(picture: np.ndarray) -> list[SeenWord]:
     return words
 
 
-def ink_under(picture: np.ndarray, box: Box) -> float:
+def ink_under(picture: np.ndarray, box: Box, contrast: int = 30) -> float:
     """The share of a box that is clearly darker or lighter than its background."""
     height, width = picture.shape[:2]
     left, right = int(box[0] * width), int(box[2] * width) + 1
@@ -72,4 +78,4 @@ def ink_under(picture: np.ndarray, box: Box) -> float:
     part = picture[max(0, top) : bottom, max(0, left) : right].mean(axis=2)
     if part.size == 0:
         return 0.0
-    return float((np.abs(part - np.median(part)) > 55).mean())
+    return float((np.abs(part - np.median(part)) > contrast).mean())

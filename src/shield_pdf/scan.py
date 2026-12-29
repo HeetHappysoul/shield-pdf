@@ -3,7 +3,7 @@
 import time
 from pathlib import Path
 
-from shield_pdf import decide, match, picture, scoring, textlayer
+from shield_pdf import decide, hidden, match, picture, scoring, textlayer
 from shield_pdf.clues import Clued, clues_for
 from shield_pdf.opening import CannotCheck, open_pdf
 from shield_pdf.report import Check, Finding, PageReport, Report, Result
@@ -37,12 +37,20 @@ def _scan_pages(name: str, document, scorer: scoring.Scorer) -> Report:
         if report.kind == "scan-with-text":
             clued, comparison = differences(page, words)
             report.compared = comparison.places
+            if found := decide.judge_page(comparison, number):
+                findings.append(found)
             for item in clued:
-                found = decide.judge(item, scorer.score(item), scorer.cutoffs, number)
+                score = scorer.score(item)
+                found = decide.judge(
+                    item, score, scorer.cutoffs, number, comparison.share
+                )
                 if found:
                     findings.append(found)
                 else:
                     report.harmless += 1
+        elif report.kind == "normal" and words:
+            drawn = picture.draw(page, picture.SIZES[0])
+            findings += hidden.find(words, drawn, number)
         elif report.kind == "scan-without-text":
             failed.append(f"page {number} has no text layer to compare.")
         report.seconds = round(time.perf_counter() - started, 2)
@@ -68,22 +76,30 @@ def differences(page, words) -> tuple[list[Clued], match.Comparison]:
 
 
 def clue_up(comparison, drawn) -> tuple[list[Clued], match.Comparison]:
-    found = comparison.differences
-    clued = []
-    for difference in found:
-        ink = picture.ink_under(drawn, difference.box)
-        rest = (len(found) - 1) / max(comparison.places - 1, 1)
-        clued.append(clues_for(difference, ink, rest))
+    clued = [
+        clues_for(d, picture.ink_under(drawn, d.box)) for d in comparison.differences
+    ]
     return clued, comparison
 
 
 def _checks(pages: list[PageReport], failed: list[str]) -> list[Check]:
-    compared = [p for p in pages if p.kind == "scan-with-text"]
-    name = "Compare the page with its text layer"
+    scans = [p for p in pages if p.kind == "scan-with-text"]
+    normal = [p for p in pages if p.kind == "normal"]
+    compare = Check(name="Compare each scan with its text layer", status="skipped")
     if failed:
-        return [Check(name=name, status="failed", note=" ".join(failed))]
-    if not compared:
-        return [Check(name=name, status="skipped", note="No scanned pages.")]
-    places = sum(p.compared for p in compared)
-    note = f"{places} places on {len(compared)} scanned page(s)."
-    return [Check(name=name, status="done", note=note)]
+        compare.status, compare.note = "failed", " ".join(failed).capitalize()
+    elif scans:
+        places = sum(p.compared for p in scans)
+        compare.status = "done"
+        compare.note = f"{places} places on {len(scans)} scanned page(s)."
+    else:
+        compare.note = "No scanned pages with a text layer."
+    orders = Check(name="Look for hidden orders to an AI", status="done")
+    if not scans and not normal:
+        orders.status, orders.note = "skipped", "There is no stored text."
+    never = Check(
+        name="Prove that the document is genuine",
+        status="skipped",
+        note="Shield can't do this.",
+    )
+    return [compare, orders, never]

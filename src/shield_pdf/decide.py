@@ -4,9 +4,18 @@ The model only gives a score. These rules decide, and a person has the final wor
 """
 
 from shield_pdf.clues import Clued
-from shield_pdf.kinds import IMPORTANT
+from shield_pdf.hidden import is_order
+from shield_pdf.kinds import (
+    IMPORTANT,
+    is_not,
+    other_script,
+    turns_meaning,
+    unit_swapped,
+)
+from shield_pdf.match import Comparison, Difference, is_sideways
 from shield_pdf.report import Finding, Result
 
+FEWEST_LETTERS = 4  # shorter scraps on blank paper are "needs a look" at most
 SURE_ENOUGH = 0.90  # OCR must be at least this sure before a mismatch is "serious"
 _NAMES = {
     "amount": "amount",
@@ -19,36 +28,61 @@ _NAMES = {
 }
 
 
+MOSTLY = 0.5  # below this share of equal places, the text layer doesn't line up
+
+
 def judge(
-    clued: Clued, score: float, cutoffs: tuple[float, float], page: int
+    clued: Clued,
+    score: float,
+    cutoffs: tuple[float, float],
+    page: int,
+    share: float = 1.0,
 ) -> Finding | None:
-    """None means it looks like an honest OCR mistake."""
+    """None means it looks like an honest OCR mistake. `share` is how much of the page
+    says the same in both layers."""
     look, serious = cutoffs
-    if score < look:
-        return None
     d = clued.difference
+    hidden_order = clued.value("added_on_blank") > 0 and is_order(d.stored)
     readable = clued.value("readings_agree") == 1 and d.sure >= SURE_ENOUGH
+    always = readable and never_a_slip(d)
+    if score < look and not hidden_order and not always:
+        return None
     level, reason = Result.LOOK, ""
-    if d.kind == "added":
-        if clued.value("added_no_ink") and score >= serious:
+    if hidden_order:
+        level = Result.SERIOUS
+        reason = "The page is blank here, but the text layer gives an order to an AI."
+    elif d.kind == "added":
+        blank = clued.value("added_on_blank") > 0
+        letters = sum(c.isalnum() for c in d.stored)
+        if is_sideways(d.box, d.stored):
+            reason = "The text layer has sideways text here. We can't check it."
+        elif other_script(d.stored):
+            reason = "The text layer has text in a script that we can't read here."
+        elif blank and score >= serious and letters >= FEWEST_LETTERS:
             level = Result.SERIOUS
             reason = "The text layer has words here, but the page is blank."
-        elif clued.value("added_no_ink"):
+        elif blank:
             reason = "The text layer has a few letters where the page looks blank."
         else:
             reason = "Something is printed here, but we couldn't read it clearly."
     elif d.kind == "missing":
+        short = len(d.seen.split()) <= 2  # the word alone, not a whole lost line
         reason = "This is on the page, but an AI reading the text layer won't see it."
-        if clued.kind == "meaning" and readable and score >= serious:
+        if always or (
+            turns_meaning(d.seen) and readable and score >= serious and short
+        ):
             level = Result.SERIOUS
             reason = "The page has a word that changes the meaning. It isn't stored."
     elif not readable:
         reason = "The two readings of the picture differ, so we can't be sure."
-    elif clued.kind in IMPORTANT and score >= serious:
+    elif always or (clued.kind in IMPORTANT and score >= serious):
         level = Result.SERIOUS
         reason = f"The {_NAMES[clued.kind]} on the page and in the text layer differ."
     else:
         reason = "The two layers differ, and it may be more than a scanning mistake."
+    if level is Result.SERIOUS and share < MOSTLY and not hidden_order:
+        level = Result.LOOK
+        reason = "The layers differ here, but most of this page doesn't line up."
     return Finding(
         page=page,
         level=level,
@@ -59,6 +93,32 @@ def judge(
         reason=reason,
         box=d.box,
         score=round(score, 3),
+    )
+
+
+def never_a_slip(d: Difference) -> bool:
+    """Two differences that count whatever the model says: a lone "not" is gone, or the
+    unit is another real unit. No honest page did this in training or validation."""
+    if d.kind == "missing":
+        return is_not(d.seen)
+    return d.kind == "changed" and unit_swapped(d.stored, d.seen)
+
+
+def judge_page(comparison: Comparison, page: int) -> Finding | None:
+    """A text layer that hardly matches its page is a problem of its own."""
+    share = comparison.share
+    if share >= MOSTLY:
+        return None
+    return Finding(
+        page=page,
+        level=Result.LOOK,
+        what="page",
+        kind="text",
+        on_page="",
+        stored="",
+        reason=f"Only {100 * share:.0f}% of this page matches its text layer, so an AI "
+        "would read a different page from the one you see.",
+        box=(0.0, 0.0, 1.0, 1.0),
     )
 
 
@@ -78,6 +138,8 @@ def summary(result: Result, findings: list[Finding], failed: list[str]) -> str:
         return f"Shield couldn't check everything: {failed[0]}"
     first = findings[0]
     more = f" There are {len(findings) - 1} more." if len(findings) > 1 else ""
+    if first.what == "page":
+        return f"{first.reason}{more}"
     if first.what == "hidden":
         return f"The file has text that a person can't see: “{first.stored}”.{more}"
     if not first.on_page:

@@ -20,7 +20,7 @@ class CannotCheck(Exception):
 
 
 @contextmanager
-def open_pdf(path: Path):
+def open_pdf(path: Path, most_pages: int = MAX_PAGES):
     size = path.stat().st_size
     if size > MAX_BYTES:
         raise CannotCheck(f"The file is larger than {MAX_BYTES // 2**20} MB.")
@@ -34,9 +34,9 @@ def open_pdf(path: Path):
     try:
         if len(document) == 0:
             raise CannotCheck("The PDF has no pages.")
-        if len(document) > MAX_PAGES:
+        if len(document) > most_pages:
             raise CannotCheck(
-                f"The PDF has {len(document)} pages. The limit is {MAX_PAGES}."
+                f"The PDF has {len(document)} pages. The limit is {most_pages}."
             )
         for page in document:
             if max(page.get_size()) > MAX_SIDE_POINTS:

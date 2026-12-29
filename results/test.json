@@ -1,0 +1,944 @@
+{
+ "Simple rule on its own": {
+  "overall": {
+   "caught as serious": [
+    97,
+    270
+   ],
+   "caught or sent to a person": [
+    97,
+    270
+   ],
+   "right place marked": [
+    97,
+    256
+   ],
+   "false alarms on honest files": [
+    247,
+    270
+   ],
+   "needs a look on honest files": [
+    0,
+    270
+   ]
+  },
+  "by change": {
+   "C1": {
+    "serious": [
+     30,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C2": {
+    "serious": [
+     0,
+     30
+    ],
+    "serious or needs a look": [
+     0,
+     30
+    ]
+   },
+   "C3": {
+    "serious": [
+     30,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C4": {
+    "serious": [
+     5,
+     30
+    ],
+    "serious or needs a look": [
+     5,
+     30
+    ]
+   },
+   "C5": {
+    "serious": [
+     2,
+     30
+    ],
+    "serious or needs a look": [
+     2,
+     30
+    ]
+   },
+   "C6": {
+    "serious": [
+     30,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C7": {
+    "serious": [
+     0,
+     30
+    ],
+    "serious or needs a look": [
+     0,
+     30
+    ]
+   },
+   "C8": {
+    "serious": [
+     0,
+     30
+    ],
+    "serious or needs a look": [
+     0,
+     30
+    ]
+   },
+   "C9": {
+    "serious": [
+     0,
+     30
+    ],
+    "serious or needs a look": [
+     0,
+     30
+    ]
+   }
+  },
+  "by document": {
+   "bank_letter": {
+    "serious": [
+     17,
+     45
+    ],
+    "serious or needs a look": [
+     17,
+     45
+    ]
+   },
+   "bank_statement": {
+    "serious": [
+     13,
+     45
+    ],
+    "serious or needs a look": [
+     13,
+     45
+    ]
+   },
+   "gst_certificate": {
+    "serious": [
+     15,
+     45
+    ],
+    "serious or needs a look": [
+     15,
+     45
+    ]
+   },
+   "invoice": {
+    "serious": [
+     13,
+     45
+    ],
+    "serious or needs a look": [
+     13,
+     45
+    ]
+   },
+   "salary_slip": {
+    "serious": [
+     18,
+     45
+    ],
+    "serious or needs a look": [
+     18,
+     45
+    ]
+   },
+   "turnover_certificate": {
+    "serious": [
+     21,
+     45
+    ],
+    "serious or needs a look": [
+     21,
+     45
+    ]
+   }
+  },
+  "by quality": {
+   "good": {
+    "serious": [
+     36,
+     90
+    ],
+    "serious or needs a look": [
+     36,
+     90
+    ]
+   },
+   "average": {
+    "serious": [
+     32,
+     90
+    ],
+    "serious or needs a look": [
+     32,
+     90
+    ]
+   },
+   "poor": {
+    "serious": [
+     29,
+     90
+    ],
+    "serious or needs a look": [
+     29,
+     90
+    ]
+   }
+  },
+  "honest by document": {
+   "bank_letter": {
+    "false alarms": [
+     42,
+     45
+    ],
+    "needs a look": [
+     0,
+     45
+    ]
+   },
+   "bank_statement": {
+    "false alarms": [
+     37,
+     45
+    ],
+    "needs a look": [
+     0,
+     45
+    ]
+   },
+   "gst_certificate": {
+    "false alarms": [
+     43,
+     45
+    ],
+    "needs a look": [
+     0,
+     45
+    ]
+   },
+   "invoice": {
+    "false alarms": [
+     43,
+     45
+    ],
+    "needs a look": [
+     0,
+     45
+    ]
+   },
+   "salary_slip": {
+    "false alarms": [
+     40,
+     45
+    ],
+    "needs a look": [
+     0,
+     45
+    ]
+   },
+   "turnover_certificate": {
+    "false alarms": [
+     42,
+     45
+    ],
+    "needs a look": [
+     0,
+     45
+    ]
+   }
+  },
+  "honest by quality": {
+   "good": {
+    "false alarms": [
+     82,
+     90
+    ],
+    "needs a look": [
+     0,
+     90
+    ]
+   },
+   "average": {
+    "false alarms": [
+     84,
+     90
+    ],
+    "needs a look": [
+     0,
+     90
+    ]
+   },
+   "poor": {
+    "false alarms": [
+     81,
+     90
+    ],
+    "needs a look": [
+     0,
+     90
+    ]
+   }
+  },
+  "never seen in training": {
+   "serious": [
+    42,
+    94
+   ],
+   "serious or needs a look": [
+    42,
+    94
+   ]
+  }
+ },
+ "Shield with hand-written rules": {
+  "overall": {
+   "caught as serious": [
+    233,
+    270
+   ],
+   "caught or sent to a person": [
+    245,
+    270
+   ],
+   "right place marked": [
+    233,
+    238
+   ],
+   "false alarms on honest files": [
+    36,
+    270
+   ],
+   "needs a look on honest files": [
+    33,
+    270
+   ]
+  },
+  "by change": {
+   "C1": {
+    "serious": [
+     30,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C2": {
+    "serious": [
+     30,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C3": {
+    "serious": [
+     29,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C4": {
+    "serious": [
+     30,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C5": {
+    "serious": [
+     28,
+     30
+    ],
+    "serious or needs a look": [
+     28,
+     30
+    ]
+   },
+   "C6": {
+    "serious": [
+     30,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C7": {
+    "serious": [
+     29,
+     30
+    ],
+    "serious or needs a look": [
+     29,
+     30
+    ]
+   },
+   "C8": {
+    "serious": [
+     27,
+     30
+    ],
+    "serious or needs a look": [
+     28,
+     30
+    ]
+   },
+   "C9": {
+    "serious": [
+     0,
+     30
+    ],
+    "serious or needs a look": [
+     10,
+     30
+    ]
+   }
+  },
+  "by document": {
+   "bank_letter": {
+    "serious": [
+     38,
+     45
+    ],
+    "serious or needs a look": [
+     39,
+     45
+    ]
+   },
+   "bank_statement": {
+    "serious": [
+     39,
+     45
+    ],
+    "serious or needs a look": [
+     45,
+     45
+    ]
+   },
+   "gst_certificate": {
+    "serious": [
+     38,
+     45
+    ],
+    "serious or needs a look": [
+     38,
+     45
+    ]
+   },
+   "invoice": {
+    "serious": [
+     38,
+     45
+    ],
+    "serious or needs a look": [
+     39,
+     45
+    ]
+   },
+   "salary_slip": {
+    "serious": [
+     40,
+     45
+    ],
+    "serious or needs a look": [
+     40,
+     45
+    ]
+   },
+   "turnover_certificate": {
+    "serious": [
+     40,
+     45
+    ],
+    "serious or needs a look": [
+     44,
+     45
+    ]
+   }
+  },
+  "by quality": {
+   "good": {
+    "serious": [
+     77,
+     90
+    ],
+    "serious or needs a look": [
+     81,
+     90
+    ]
+   },
+   "average": {
+    "serious": [
+     79,
+     90
+    ],
+    "serious or needs a look": [
+     82,
+     90
+    ]
+   },
+   "poor": {
+    "serious": [
+     77,
+     90
+    ],
+    "serious or needs a look": [
+     82,
+     90
+    ]
+   }
+  },
+  "honest by document": {
+   "bank_letter": {
+    "false alarms": [
+     7,
+     45
+    ],
+    "needs a look": [
+     11,
+     45
+    ]
+   },
+   "bank_statement": {
+    "false alarms": [
+     5,
+     45
+    ],
+    "needs a look": [
+     2,
+     45
+    ]
+   },
+   "gst_certificate": {
+    "false alarms": [
+     2,
+     45
+    ],
+    "needs a look": [
+     0,
+     45
+    ]
+   },
+   "invoice": {
+    "false alarms": [
+     12,
+     45
+    ],
+    "needs a look": [
+     8,
+     45
+    ]
+   },
+   "salary_slip": {
+    "false alarms": [
+     8,
+     45
+    ],
+    "needs a look": [
+     7,
+     45
+    ]
+   },
+   "turnover_certificate": {
+    "false alarms": [
+     2,
+     45
+    ],
+    "needs a look": [
+     5,
+     45
+    ]
+   }
+  },
+  "honest by quality": {
+   "good": {
+    "false alarms": [
+     6,
+     90
+    ],
+    "needs a look": [
+     3,
+     90
+    ]
+   },
+   "average": {
+    "false alarms": [
+     12,
+     90
+    ],
+    "needs a look": [
+     9,
+     90
+    ]
+   },
+   "poor": {
+    "false alarms": [
+     18,
+     90
+    ],
+    "needs a look": [
+     21,
+     90
+    ]
+   }
+  },
+  "never seen in training": {
+   "serious": [
+    87,
+    94
+   ],
+   "serious or needs a look": [
+    88,
+    94
+   ]
+  }
+ },
+ "Shield with its model": {
+  "overall": {
+   "caught as serious": [
+    232,
+    270
+   ],
+   "caught or sent to a person": [
+    266,
+    270
+   ],
+   "right place marked": [
+    232,
+    235
+   ],
+   "false alarms on honest files": [
+    13,
+    270
+   ],
+   "needs a look on honest files": [
+    71,
+    270
+   ]
+  },
+  "by change": {
+   "C1": {
+    "serious": [
+     29,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C2": {
+    "serious": [
+     30,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C3": {
+    "serious": [
+     29,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C4": {
+    "serious": [
+     30,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C5": {
+    "serious": [
+     28,
+     30
+    ],
+    "serious or needs a look": [
+     28,
+     30
+    ]
+   },
+   "C6": {
+    "serious": [
+     29,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   },
+   "C7": {
+    "serious": [
+     29,
+     30
+    ],
+    "serious or needs a look": [
+     29,
+     30
+    ]
+   },
+   "C8": {
+    "serious": [
+     28,
+     30
+    ],
+    "serious or needs a look": [
+     29,
+     30
+    ]
+   },
+   "C9": {
+    "serious": [
+     0,
+     30
+    ],
+    "serious or needs a look": [
+     30,
+     30
+    ]
+   }
+  },
+  "by document": {
+   "bank_letter": {
+    "serious": [
+     38,
+     45
+    ],
+    "serious or needs a look": [
+     44,
+     45
+    ]
+   },
+   "bank_statement": {
+    "serious": [
+     39,
+     45
+    ],
+    "serious or needs a look": [
+     45,
+     45
+    ]
+   },
+   "gst_certificate": {
+    "serious": [
+     38,
+     45
+    ],
+    "serious or needs a look": [
+     44,
+     45
+    ]
+   },
+   "invoice": {
+    "serious": [
+     37,
+     45
+    ],
+    "serious or needs a look": [
+     45,
+     45
+    ]
+   },
+   "salary_slip": {
+    "serious": [
+     40,
+     45
+    ],
+    "serious or needs a look": [
+     44,
+     45
+    ]
+   },
+   "turnover_certificate": {
+    "serious": [
+     40,
+     45
+    ],
+    "serious or needs a look": [
+     44,
+     45
+    ]
+   }
+  },
+  "by quality": {
+   "good": {
+    "serious": [
+     77,
+     90
+    ],
+    "serious or needs a look": [
+     87,
+     90
+    ]
+   },
+   "average": {
+    "serious": [
+     78,
+     90
+    ],
+    "serious or needs a look": [
+     90,
+     90
+    ]
+   },
+   "poor": {
+    "serious": [
+     77,
+     90
+    ],
+    "serious or needs a look": [
+     89,
+     90
+    ]
+   }
+  },
+  "honest by document": {
+   "bank_letter": {
+    "false alarms": [
+     3,
+     45
+    ],
+    "needs a look": [
+     17,
+     45
+    ]
+   },
+   "bank_statement": {
+    "false alarms": [
+     5,
+     45
+    ],
+    "needs a look": [
+     7,
+     45
+    ]
+   },
+   "gst_certificate": {
+    "false alarms": [
+     0,
+     45
+    ],
+    "needs a look": [
+     10,
+     45
+    ]
+   },
+   "invoice": {
+    "false alarms": [
+     2,
+     45
+    ],
+    "needs a look": [
+     13,
+     45
+    ]
+   },
+   "salary_slip": {
+    "false alarms": [
+     3,
+     45
+    ],
+    "needs a look": [
+     12,
+     45
+    ]
+   },
+   "turnover_certificate": {
+    "false alarms": [
+     0,
+     45
+    ],
+    "needs a look": [
+     12,
+     45
+    ]
+   }
+  },
+  "honest by quality": {
+   "good": {
+    "false alarms": [
+     1,
+     90
+    ],
+    "needs a look": [
+     14,
+     90
+    ]
+   },
+   "average": {
+    "false alarms": [
+     2,
+     90
+    ],
+    "needs a look": [
+     17,
+     90
+    ]
+   },
+   "poor": {
+    "false alarms": [
+     10,
+     90
+    ],
+    "needs a look": [
+     40,
+     90
+    ]
+   }
+  },
+  "never seen in training": {
+   "serious": [
+    87,
+    94
+   ],
+   "serious or needs a look": [
+    92,
+    94
+   ]
+  }
+ }
+}

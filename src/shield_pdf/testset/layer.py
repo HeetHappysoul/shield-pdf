@@ -88,3 +88,17 @@ def write_pdf(jpeg: bytes, words: list[LayerWord], path: Path) -> None:
             pdf.text(left * width, bottom * height - size * 0.08, word.text + " ")
     path.parent.mkdir(parents=True, exist_ok=True)
     pdf.output(str(path))
+
+
+def same_size(paths: list[Path]) -> None:
+    """Pad the files to one size, so the size doesn't give the changed one away.
+
+    The padding is a comment after the end of the PDF, followed by a second copy of
+    the ending, because readers look for the ending in the last few bytes.
+    """
+    contents = [path.read_bytes() for path in paths]
+    target = max(len(data) for data in contents) + 200
+    for path, data in zip(paths, contents, strict=True):
+        ending = data[data.rindex(b"startxref") :]
+        room = target - len(data) - len(ending) - 3
+        path.write_bytes(data + b"\n%" + b" " * room + b"\n" + ending)

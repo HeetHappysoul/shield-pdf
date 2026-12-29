@@ -11,6 +11,7 @@ from functools import cache
 from pathlib import Path
 
 from shield_pdf.clues import CLUES, Clued
+from shield_pdf.kinds import turns_meaning
 
 MODEL_FILE = Path(__file__).with_name("model.json")
 
@@ -23,10 +24,13 @@ class Scorer:
     def score(self, clued: Clued) -> float:
         raise NotImplementedError
 
+    def score_many(self, many: list[Clued]) -> list[float]:
+        return [self.score(clued) for clued in many]
+
 
 @dataclass(frozen=True)
 class SizeRule(Scorer):
-    """The simple rule that the model has to beat: a big enough change matters."""
+    """The simplest rule: any difference of at least this many characters matters."""
 
     name: str = "simple rule"
     cutoffs: tuple[float, float] = (0.5, 0.5)
@@ -35,6 +39,28 @@ class SizeRule(Scorer):
     def score(self, clued: Clued) -> float:
         edits = round(math.expm1(clued.value("characters_changed")))
         return 1.0 if edits >= self.characters else 0.0
+
+
+@dataclass(frozen=True)
+class HandRules(Scorer):
+    """Shield without its model: careful rules written by hand. The model must beat
+    these too, or it isn't worth having."""
+
+    name: str = "hand-written rules"
+    cutoffs: tuple[float, float] = (0.4, 0.8)
+
+    def score(self, clued: Clued) -> float:
+        if clued.value("added_on_blank"):
+            return 1.0 if clued.value("added_on_blank") > math.log1p(7) else 0.0
+        if clued.value("added") or not clued.value("important"):
+            return 0.0
+        if clued.value("missing"):
+            return 1.0 if turns_meaning(clued.difference.seen) else 0.0
+        if clued.value("second_like_stored"):
+            return 0.0
+        if not clued.value("clean_form"):
+            return 0.0
+        return 0.5 if clued.value("lookalikes") > 0.5 else 1.0
 
 
 @dataclass(frozen=True)
@@ -69,4 +95,4 @@ def load(path: Path = MODEL_FILE) -> Scorer:
 
 
 def default() -> Scorer:
-    return load() if MODEL_FILE.exists() else SizeRule()
+    return load() if MODEL_FILE.exists() else HandRules()

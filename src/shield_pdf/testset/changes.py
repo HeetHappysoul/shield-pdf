@@ -116,7 +116,9 @@ def _value(text: str) -> float | None:
 def _amount(old: str, rng) -> str | None:
     if not (value := _value(old)):
         return None
-    factor = rng.choice([rng.uniform(1.4, 4), rng.uniform(4, 25), rng.uniform(0.1, 0.6)])
+    factor = rng.choice(
+        [rng.uniform(1.4, 4), rng.uniform(4, 25), rng.uniform(0.1, 0.6)]
+    )
     if value < 1000 and value * factor > 999:
         factor = 1.8
     return _keep_form(old, value * factor)
