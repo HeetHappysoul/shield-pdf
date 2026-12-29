@@ -13,6 +13,7 @@ from shield_pdf.kinds import (
     other_script,
     other_word,
     point_moved,
+    turned_around,
     turns_meaning,
     unit_swapped,
 )
@@ -52,6 +53,9 @@ def judge(
     swapped = d.kind == "changed" and readable and other_word(d.stored, d.seen)
     if score < look and not (hidden_order or always or swapped):
         return None
+    ordinary = clued.kind == "text" and d.kind == "changed" and d.seen.islower()
+    if ordinary and not (always or swapped):
+        return None  # "tbe" for "the" changes nothing
     level, reason = Result.LOOK, ""
     if hidden_order:
         level = Result.SERIOUS
@@ -88,6 +92,8 @@ def judge(
         reason = f"The {_NAMES[clued.kind]} on the page and in the text layer differ."
     elif swapped:
         reason = "The text layer has a different word here."
+        if score >= serious:
+            level = Result.SERIOUS
     else:
         reason = "The two layers differ, and it may be more than a scanning mistake."
     if level is Result.SERIOUS and share < MOSTLY and not hidden_order:
@@ -114,10 +120,11 @@ def _unit_after(d: Difference) -> str:
 
 def never_a_slip(d: Difference) -> bool:
     """Differences that count whatever the model says: a "not" is gone or was put in,
-    the unit is another real unit, or the decimal point moved."""
+    a word became its opposite, the unit is another real unit, or the decimal point
+    moved."""
     if d.kind != "changed":
         return is_not(d.seen or d.stored)
-    rules = (unit_swapped, not_lost_or_added, point_moved)
+    rules = (unit_swapped, not_lost_or_added, turned_around, point_moved)
     return any(rule(d.stored, d.seen) for rule in rules)
 
 

@@ -332,7 +332,7 @@
     270
    ],
    "needs a look on honest files": [
-    33,
+    36,
     270
    ]
   },
@@ -569,7 +569,7 @@
      45
     ],
     "needs a look": [
-     7,
+     8,
      45
     ]
    },
@@ -579,7 +579,7 @@
      45
     ],
     "needs a look": [
-     5,
+     7,
      45
     ]
    }
@@ -591,7 +591,7 @@
      90
     ],
     "needs a look": [
-     3,
+     4,
      90
     ]
    },
@@ -601,7 +601,7 @@
      90
     ],
     "needs a look": [
-     9,
+     11,
      90
     ]
    },
@@ -630,30 +630,30 @@
  "Shield with its model": {
   "overall": {
    "caught as serious": [
-    232,
+    217,
     270
    ],
    "caught or sent to a person": [
-    266,
+    260,
     270
    ],
    "right place marked": [
-    232,
-    235
+    217,
+    218
    ],
    "false alarms on honest files": [
-    13,
+    10,
     270
    ],
    "needs a look on honest files": [
-    71,
+    47,
     270
    ]
   },
   "by change": {
    "C1": {
     "serious": [
-     29,
+     30,
      30
     ],
     "serious or needs a look": [
@@ -663,11 +663,11 @@
    },
    "C2": {
     "serious": [
-     30,
+     24,
      30
     ],
     "serious or needs a look": [
-     30,
+     29,
      30
     ]
    },
@@ -683,27 +683,27 @@
    },
    "C4": {
     "serious": [
-     30,
+     27,
      30
     ],
     "serious or needs a look": [
-     30,
+     29,
      30
     ]
    },
    "C5": {
     "serious": [
-     28,
+     21,
      30
     ],
     "serious or needs a look": [
-     28,
+     27,
      30
     ]
    },
    "C6": {
     "serious": [
-     29,
+     30,
      30
     ],
     "serious or needs a look": [
@@ -723,7 +723,7 @@
    },
    "C8": {
     "serious": [
-     28,
+     27,
      30
     ],
     "serious or needs a look": [
@@ -737,7 +737,7 @@
      30
     ],
     "serious or needs a look": [
-     30,
+     27,
      30
     ]
    }
@@ -745,35 +745,15 @@
   "by document": {
    "bank_letter": {
     "serious": [
-     38,
+     37,
      45
     ],
     "serious or needs a look": [
-     44,
+     43,
      45
     ]
    },
    "bank_statement": {
-    "serious": [
-     39,
-     45
-    ],
-    "serious or needs a look": [
-     45,
-     45
-    ]
-   },
-   "gst_certificate": {
-    "serious": [
-     38,
-     45
-    ],
-    "serious or needs a look": [
-     44,
-     45
-    ]
-   },
-   "invoice": {
     "serious": [
      37,
      45
@@ -783,9 +763,19 @@
      45
     ]
    },
-   "salary_slip": {
+   "gst_certificate": {
     "serious": [
-     40,
+     36,
+     45
+    ],
+    "serious or needs a look": [
+     43,
+     45
+    ]
+   },
+   "invoice": {
+    "serious": [
+     33,
      45
     ],
     "serious or needs a look": [
@@ -793,9 +783,19 @@
      45
     ]
    },
+   "salary_slip": {
+    "serious": [
+     35,
+     45
+    ],
+    "serious or needs a look": [
+     41,
+     45
+    ]
+   },
    "turnover_certificate": {
     "serious": [
-     40,
+     39,
      45
     ],
     "serious or needs a look": [
@@ -807,7 +807,7 @@
   "by quality": {
    "good": {
     "serious": [
-     77,
+     70,
      90
     ],
     "serious or needs a look": [
@@ -817,21 +817,21 @@
    },
    "average": {
     "serious": [
-     78,
+     73,
      90
     ],
     "serious or needs a look": [
-     90,
+     85,
      90
     ]
    },
    "poor": {
     "serious": [
-     77,
+     74,
      90
     ],
     "serious or needs a look": [
-     89,
+     88,
      90
     ]
    }
@@ -843,37 +843,37 @@
      45
     ],
     "needs a look": [
-     17,
+     9,
      45
     ]
    },
    "bank_statement": {
     "false alarms": [
-     5,
+     0,
      45
     ],
     "needs a look": [
-     7,
+     14,
      45
     ]
    },
    "gst_certificate": {
     "false alarms": [
-     0,
+     1,
      45
     ],
     "needs a look": [
-     10,
+     3,
      45
     ]
    },
    "invoice": {
     "false alarms": [
-     2,
+     1,
      45
     ],
     "needs a look": [
-     13,
+     7,
      45
     ]
    },
@@ -883,17 +883,17 @@
      45
     ],
     "needs a look": [
-     12,
+     7,
      45
     ]
    },
    "turnover_certificate": {
     "false alarms": [
-     0,
+     2,
      45
     ],
     "needs a look": [
-     12,
+     7,
      45
     ]
    }
@@ -905,38 +905,38 @@
      90
     ],
     "needs a look": [
-     14,
+     12,
      90
     ]
    },
    "average": {
     "false alarms": [
-     2,
+     3,
      90
     ],
     "needs a look": [
-     17,
+     13,
      90
     ]
    },
    "poor": {
     "false alarms": [
-     10,
+     6,
      90
     ],
     "needs a look": [
-     40,
+     22,
      90
     ]
    }
   },
   "never seen in training": {
    "serious": [
-    87,
+    82,
     94
    ],
    "serious or needs a look": [
-    92,
+    89,
     94
    ]
   }

@@ -15,6 +15,18 @@ UNITS = {
 }  # fmt: skip
 _UNIT_VALUE = {"cr": 1e7, "la": 1e5, "th": 1e3, "mi": 1e6, "mn": 1e6, "bi": 1e9}
 _UNIT_VALUE |= {"bn": 1e9}
+# Units of time, weight and length. Swapping two of these changes what a value means.
+_MEASURES = [
+    ("day", "days"), ("week", "weeks"), ("month", "months", "mths"),
+    ("year", "years", "yrs"), ("hour", "hours", "hrs"), ("minute", "minutes", "mins"),
+    ("gram", "grams", "gm", "gms"), ("kg", "kgs", "kilogram", "kilograms"),
+    ("quintal", "quintals"), ("tonne", "tonnes", "ton", "tons", "mt"),
+    ("litre", "litres", "ltr", "ltrs"), ("metre", "metres", "mtr", "mtrs"),
+    ("km", "kms", "kilometre", "kilometres"), ("piece", "pieces", "pcs", "nos"),
+    ("dozen", "dozens"), ("percent", "percentage"), ("rupees", "inr"),
+    ("dollars", "usd"), ("euros", "eur"),
+]  # fmt: skip
+_MEASURE = {word: group[0] for group in _MEASURES for word in group}
 _MONTH = (
     r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|"
     r"sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
@@ -35,6 +47,36 @@ _STATES = {
     "audited", "complete", "active", "cancelled", "secured", "allowed", "compliant",
     "qualified", "satisfied", "verified", "suspended",
 }  # fmt: skip
+# Swapping one of these for the other turns a sentence around.
+_OPPOSITES = {
+    frozenset(pair.split("/"))
+    for pair in (
+        "approved/rejected approved/declined approved/refused accepted/rejected "
+        "accepted/refused accepted/declined allowed/refused allowed/denied "
+        "granted/refused granted/denied granted/rejected passed/failed pass/fail "
+        "included/excluded including/excluding inclusive/exclusive enabled/disabled "
+        "active/inactive open/closed opened/closed before/after above/below "
+        "over/under with/without within/beyond minimum/maximum increase/decrease "
+        "increased/decreased increased/reduced credit/debit credited/debited "
+        "profit/loss profits/losses gain/loss surplus/deficit asset/liability "
+        "assets/liabilities income/expense buyer/seller lender/borrower "
+        "landlord/tenant payable/receivable paid/due paid/pending paid/outstanding "
+        "regular/overdue true/false yes/no always/never all/none full/partial "
+        "free/extra free/paid fixed/floating fixed/variable temporary/permanent "
+        "secured/unsecured refundable/non-refundable cleared/pending "
+        "cleared/bounced honoured/dishonoured success/failure successful/failed "
+        "successful/unsuccessful good/bad good/poor excellent/poor "
+        "satisfactory/unsatisfactory first/last earliest/latest more/less "
+        "higher/lower highest/lowest in/out into/out inside/outside sent/received "
+        "gross/net new/old valid/expired current/expired original/duplicate "
+        "mandatory/optional required/optional single/joint domestic/international "
+        "import/export deposit/withdrawal deposited/withdrawn complete/pending "
+        "completed/pending renewed/cancelled confirmed/cancelled active/closed "
+        "agree/disagree agreed/disagreed compliant/default liable/exempt "
+        "taxable/exempt taxable/non-taxable present/absent married/unmarried"
+    ).split()
+}
+_REVERSED = ("un", "in", "non-", "non", "dis", "ir", "im", "il", "not ")
 _COMPANY = re.compile(
     r"^(?:\W*[A-Z]\w+\W*){0,3}\W*(?:Private|Pvt|Limited|Ltd|LLP|Industries|Enterprises|"
     r"Traders|Corporation|and Sons|& Sons|& Co)\b",
@@ -59,7 +101,7 @@ def kind_of(text: str, before: str = "", after: str = "") -> str:
         len(words) == 1 and _state(words[0]) is not None
     ):
         return "meaning"
-    if len(words) == 1 and words[0] in UNITS:
+    if len(words) == 1 and (words[0] in UNITS or words[0] in _MEASURE):
         return "unit"
     if any(looks_like_id(w) for w in bare.split()):
         return "id"
@@ -128,10 +170,42 @@ _WORD = re.compile(r"[^\W\d_]{4,}")
 def other_word(stored: str, seen: str) -> bool:
     """Is it a whole different word, such as "Meenal" and "Tarini"? A scanner that
     misreads keeps most of the letters."""
-    a, b = (t.strip(".,:;()\"'").casefold() for t in (stored, seen))
-    if not (_WORD.fullmatch(a) and _WORD.fullmatch(b)):
+    a, b = (t.strip(".,:;()\"'") for t in (stored, seen))
+    if a[:1].isupper() != b[:1].isupper():
         return False
-    return fuzz.ratio(a, b) < 50 and well_formed(stored, "text")
+    for text in (a, b):
+        if not all(_WORD.fullmatch(w) for w in text.split()) or not text:
+            return False
+    return fuzz.ratio(a.casefold(), b.casefold()) < 50 and well_formed(a, "text")
+
+
+def in_scraps(stored: str, seen: str) -> bool:
+    """Is a name in pieces, such as "Pr ive" for "Private" or "E" for "Enterprises"?
+    That is a broken reading. Somebody who changes a name writes a whole one."""
+
+    def short(text: str) -> int:
+        return sum(len(w) < 3 for w in re.findall(r"[^\W\d_]+", text))
+
+    return short(stored) > short(seen)
+
+
+def turned_around(stored: str, seen: str) -> bool:
+    """Do the texts differ only in words that are opposites, such as "closed" and
+    "open", or "paid" and "unpaid"?"""
+    a, b = (
+        [w.strip(".,:;()\"'") for w in t.casefold().split()] for t in (stored, seen)
+    )
+    if len(a) != len(b):
+        return False
+    other = [(x, y) for x, y in zip(a, b, strict=True) if x != y]
+    return bool(other) and all(_opposite(x, y) for x, y in other)
+
+
+def _opposite(x: str, y: str) -> bool:
+    if frozenset((x, y)) in _OPPOSITES:
+        return True
+    short, long = sorted((x, y), key=len)
+    return len(short) > 3 and any(long == start + short for start in _REVERSED)
 
 
 def unit_swapped(stored: str, seen: str) -> bool:
@@ -141,9 +215,14 @@ def unit_swapped(stored: str, seen: str) -> bool:
         return False
     other = [(x, y) for x, y in zip(a, b, strict=True) if x != y]
     return bool(other) and all(
-        x in UNITS and y in UNITS and _UNIT_VALUE[x[:2]] != _UNIT_VALUE[y[:2]]
+        _worth(x) is not None and _worth(y) is not None and _worth(x) != _worth(y)
         for x, y in other
     )
+
+
+def _worth(unit: str) -> float | str | None:
+    """Two units with the same worth mean the same, such as "lakh" and "lac"."""
+    return _UNIT_VALUE[unit[:2]] if unit in UNITS else _MEASURE.get(unit)
 
 
 def _state(word: str) -> str | None:
@@ -189,6 +268,7 @@ def well_formed(text: str, kind: str) -> bool:
     bare = text.strip(" ()").rstrip(" .,:;)")
     if kind == "amount":
         bare = re.sub(r"^(?:rs\.?|inr|₹|-)\s*", "", bare, flags=re.IGNORECASE)
+        bare = re.sub(r"\s*/[-=]?$", "", bare)  # 4,500/- is how many bills write it
         number, *rest = bare.split() or [""]
         if any(w.casefold().strip(".") not in UNITS for w in rest):
             return False
@@ -206,7 +286,7 @@ def well_formed(text: str, kind: str) -> bool:
     if kind == "id":
         return bool(re.fullmatch(r"[A-Z\d]+(?:[/-][A-Z\d]+)*", bare))
     if kind == "unit":
-        return bare.casefold() in UNITS
+        return bare.casefold() in UNITS or bare.casefold() in _MEASURE
     return bool(re.fullmatch(r"[A-Za-z][a-z]*(?:[ '&/-]+[A-Za-z][a-z]*)*", bare))
 
 

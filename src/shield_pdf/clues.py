@@ -9,7 +9,15 @@ from dataclasses import dataclass
 
 from rapidfuzz.distance import Levenshtein
 
-from shield_pdf.kinds import IMPORTANT, id_check, kind_of, well_formed
+from shield_pdf import slips
+from shield_pdf.kinds import (
+    IMPORTANT,
+    id_check,
+    in_scraps,
+    kind_of,
+    other_word,
+    well_formed,
+)
 from shield_pdf.match import Difference, letters, plain
 
 # Letters and digits that scanners often mix up.
@@ -33,6 +41,10 @@ CLUES = {
     "added_on_blank": "Number of those letters, if the paper is blank there (log)",
     "missing": "The page shows words that aren't stored",
     "missing_length": "Number of missing letters (log)",
+    "usual_slip": "How often scanners mix up these two digits (log)",
+    "cut_short": "The stored text is only the start or the end of the printed one",
+    "other_word": "The stored text is a whole different word",
+    "slips_nearby": "Number of other changed places on this page (log)",
 }
 
 
@@ -58,7 +70,8 @@ def kind_of_difference(d: Difference) -> str:
     return kind
 
 
-def clues_for(d: Difference, ink: float) -> Clued:
+def clues_for(d: Difference, ink: float, nearby: int = 0) -> Clued:
+    """`nearby` is how many other places on the page were changed or misread."""
     kind = kind_of_difference(d)
     stored, seen = letters(d.stored), letters(d.seen)
     changed, added, missing = (d.kind == k for k in ("changed", "added", "missing"))
@@ -68,6 +81,7 @@ def clues_for(d: Difference, ink: float) -> Clued:
         "important": kind in IMPORTANT,
         "added": added,
         "missing": missing,
+        "slips_nearby": math.log1p(nearby),
     }
     if d.seen:
         values["sure"] = _sureness(d.sure)
@@ -79,6 +93,9 @@ def clues_for(d: Difference, ink: float) -> Clued:
             "lookalikes": _lookalike_share(stored, seen),
             "clean_form": _same_form(d, kind),
             "second_like_stored": plain(d.second) == plain(d.stored),
+            "usual_slip": slips.usual(stored, seen),
+            "cut_short": _is_cut_short(stored, seen),
+            "other_word": other_word(d.stored, d.seen),
             "id_check_broken": bool(id_check(d.seen)) and id_check(d.stored) is False,
         }
         if values["clean_form"] and kind in IMPORTANT:
@@ -88,6 +105,12 @@ def clues_for(d: Difference, ink: float) -> Clued:
     if missing:
         values["missing_length"] = math.log1p(len(seen))
     return Clued(d, kind, ink, tuple(float(values[name]) for name in CLUES))
+
+
+def _is_cut_short(stored: str, seen: str) -> bool:
+    """Such as "349.81" for "17,349.81". Scanners do this, people hardly ever do."""
+    shorter = 0 < len(stored) < len(seen)
+    return shorter and (seen.startswith(stored) or seen.endswith(stored))
 
 
 def _same_form(d: Difference, kind: str) -> bool:
@@ -101,7 +124,8 @@ def _same_form(d: Difference, kind: str) -> bool:
     if kind == "amount" and _LAKHS.search(d.seen):
         return not _THOUSANDS.search(d.stored)
     if kind == "name":
-        return d.stored[:1].isupper() == d.seen[:1].isupper()
+        same_case = d.stored[:1].isupper() == d.seen[:1].isupper()
+        return same_case and not in_scraps(d.stored, d.seen)
     if kind == "meaning":
         return kind_of(d.stored) == "meaning"
     return True

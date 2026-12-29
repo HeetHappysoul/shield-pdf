@@ -88,8 +88,14 @@ def differences(page, words) -> tuple[list[Clued], match.Comparison]:
 
 
 def clue_up(comparison, drawn) -> tuple[list[Clued], match.Comparison]:
+    changed = sum(d.kind == "changed" for d in comparison.differences)
     clued = [
-        clues_for(d, picture.ink_under(drawn, d.box)) for d in comparison.differences
+        clues_for(
+            d,
+            picture.ink_under(drawn, d.box),
+            nearby=changed - (d.kind == "changed"),
+        )
+        for d in comparison.differences
     ]
     return clued, comparison
 

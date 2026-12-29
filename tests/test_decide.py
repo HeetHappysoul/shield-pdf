@@ -31,6 +31,10 @@ def test_every_size_of_change_to_an_amount_is_serious(stored):
         ("Rs. 4.90 Lakh", "Rs. 4.90 Crore"),
         ("The client is eligible", "The client is not eligible"),
         ("Valid until 31.03.2028", "Valid until 31.03.2026"),
+        ("Rs. 21,56,137/-", "Rs. 21,56,173/-"),
+        ("Loan account is open", "Loan account is closed"),
+        ("Paid within 6 years", "Paid within 6 months"),
+        ("Name Tarini Shah", "Name Meenal Shah"),
     ],
 )
 def test_units_dates_and_a_missing_not_are_serious(stored, seen):
@@ -42,6 +46,11 @@ def test_units_dates_and_a_missing_not_are_serious(stored, seen):
 )
 def test_ordinary_misread_words_are_ignored(stored, seen):
     assert judged(stored, seen) is None
+
+
+def test_a_number_that_was_cut_short_is_not_serious():
+    found = judged("Total 349.81", "Total 17,349.81")
+    assert found is None or found.level is Result.LOOK
 
 
 def test_nothing_is_serious_when_most_of_the_page_does_not_line_up():
