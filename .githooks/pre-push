@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stops the push if a commit holds a key. See tools/no_secrets.py.
+exec uv run --no-sync python tools/no_secrets.py

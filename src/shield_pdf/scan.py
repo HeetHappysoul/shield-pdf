@@ -3,6 +3,8 @@
 import time
 from pathlib import Path
 
+from pypdfium2 import PdfiumError
+
 from shield_pdf import decide, hidden, match, picture, scoring, textlayer
 from shield_pdf.clues import Clued, clues_for
 from shield_pdf.opening import CannotCheck, open_pdf
@@ -30,9 +32,15 @@ def _scan_pages(name: str, document, scorer: scoring.Scorer) -> Report:
     findings: list[Finding] = []
     pages: list[PageReport] = []
     failed: list[str] = []
+    any_text = False
     for number, page in enumerate(document, start=1):
         started = time.perf_counter()
-        words = textlayer.stored_words(page)
+        try:
+            words = textlayer.stored_words(page)
+        except PdfiumError:
+            failed.append(f"page {number} is damaged.")
+            continue
+        any_text = any_text or bool(words)
         report = PageReport(number=number, kind=textlayer.page_kind(page, words))
         if report.kind == "scan-with-text":
             clued, comparison = differences(page, words)
@@ -55,12 +63,16 @@ def _scan_pages(name: str, document, scorer: scoring.Scorer) -> Report:
             failed.append(f"page {number} has no text layer to compare.")
         report.seconds = round(time.perf_counter() - started, 2)
         pages.append(report)
+    if not any_text and not failed:
+        failed.append("there is no text in this file.")
     findings.sort(key=lambda f: (f.level is not Result.SERIOUS, -(f.score or 1)))
     result = decide.overall(findings, bool(failed))
     return Report(
         file=name,
         result=result,
-        summary=decide.summary(result, findings, failed),
+        summary=decide.summary(
+            result, findings, failed, any(p.compared for p in pages)
+        ),
         findings=findings,
         checks=_checks(pages, failed),
         pages=pages,

@@ -45,5 +45,7 @@ day of searching. It doesn't prove that nobody has.
    ours. It says less about a real forger.
 3. **Leaks.** If changed files differ from honest ones in some other way, the model learns
    that instead. Step 3 tests for it.
-4. **AI apps may read the picture.** Then the trick doesn't work on them. Step 1 measures it.
+4. **AI apps may read the picture.** Then the trick doesn't work on them. Step 1
+   measured it: Gemini 3.5 Flash-Lite wasn't fooled by the PDF or a picture, only by
+   extracted text.
 5. **OCR can be wrong too.** Shield reads every page twice and says so when it isn't sure.

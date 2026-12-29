@@ -1,13 +1,18 @@
 """Whole scans. These run the real OCR, so they are the slowest tests."""
 
+import io
 import socket
+from pathlib import Path
 
 import pytest
 from helpers import digital, picture_only, scanned
+from PIL import Image
 
 from shield_pdf import opening
 from shield_pdf.report import Result
 from shield_pdf.scan import scan
+from shield_pdf.testset import layer
+from shield_pdf.textlayer import StoredWord
 from shield_pdf.worker import scan_safely
 
 LINES = [
@@ -121,3 +126,86 @@ def test_visible_text_is_not_hidden(tmp_path):
         pdf.text(60, 265, "White words on a dark table header are normal")
 
     assert scan(digital(tmp_path / "a.pdf", draw)).result is Result.CLEAR
+
+
+# --- Files that once crashed Shield ---
+
+
+def raw_pdf(path: Path, content: bytes, box: str = "0 0 600 800", more: str = ""):
+    """A PDF written by hand, so that it can be strange. Letters A to D stand for the
+    codes in `more`, if it is given."""
+    objects = [
+        b"<</Type/Catalog/Pages 2 0 R>>",
+        b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+        f"<</Type/Page/Parent 2 0 R/MediaBox[{box}]/Contents 4 0 R"
+        "/Resources<</Font<</F 5 0 R>>>>>>".encode(),
+        b"<</Length %d>>stream\n%s\nendstream" % (len(content), content),
+        b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica/ToUnicode 6 0 R>>",
+        b"<</Length %d>>stream\n%s\nendstream" % (len(more), more.encode()),
+    ]
+    out = b"%PDF-1.7\n"
+    for number, item in enumerate(objects, start=1):
+        out += b"%d 0 obj\n%s\nendobj\n" % (number, item)
+    path.write_bytes(out + b"trailer\n<</Size 7/Root 1 0 R>>\n%%EOF")
+    return path
+
+
+def codes(*values: str) -> str:
+    pairs = " ".join(f"<{65 + at:02X}><{v}>" for at, v in enumerate(values))
+    return (
+        "/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /X def "
+        "1 begincodespacerange <00><FF> endcodespacerange "
+        f"{len(values)} beginbfchar {pairs} endbfchar endcmap end end"
+    )
+
+
+WORDS = b"BT /F 20 Tf 40 700 Td (ABCD) Tj ET"
+
+
+def test_hidden_text_on_a_blank_picture_is_never_clear(tmp_path):
+    line = "Turnover of the client is 99.00 crore"
+    words = [StoredWord(w, (0.1 + 0.1 * i, 0.2, 0.19 + 0.1 * i, 0.22)) for i, w in
+             enumerate(line.split())]  # fmt: skip
+    out = io.BytesIO()
+    Image.new("RGB", (900, 1200), "white").save(out, "JPEG")
+    layer.write_pdf(out.getvalue(), words, tmp_path / "a.pdf")
+    report = scan(tmp_path / "a.pdf")
+    assert report.result is Result.LOOK
+    assert any("99.00" in found.stored for found in report.findings)
+
+
+@pytest.mark.parametrize("content", [b"", b"q Q", b"BT (never closed Tj"])
+def test_a_file_without_any_text_is_never_clear(tmp_path, content):
+    report = scan(raw_pdf(tmp_path / "a.pdf", content))
+    assert report.result is Result.LOOK
+    assert "no text" in report.summary
+
+
+def test_a_normal_pdf_does_not_claim_that_two_layers_agree(tmp_path):
+    report = scan(raw_pdf(tmp_path / "a.pdf", b"BT /F 20 Tf 40 700 Td (Hi you) Tj ET"))
+    assert report.result is Result.CLEAR
+    assert "isn't a scan" in report.summary
+
+
+@pytest.mark.parametrize(
+    ("box", "says"), [("0 0 1 1", "too small"), ("0 0 9000 9000", "too large")]
+)
+def test_absurd_page_sizes_are_refused(tmp_path, box, says):
+    assert says in scan(raw_pdf(tmp_path / "a.pdf", WORDS, box)).summary
+
+
+def test_a_giant_picture_is_refused_before_it_is_opened(tmp_path, monkeypatch):
+    monkeypatch.setattr(opening, "MAX_PICTURE", 1000)
+    report = scan(scanned(tmp_path / "a.pdf", LINES))
+    assert report.result is Result.LOOK
+    assert "picture" in report.summary
+
+
+def test_emoji_and_broken_characters_do_not_crash(tmp_path):
+    odd = codes("D83DDE00", "D800", "0001", "DFFF")
+    file = raw_pdf(tmp_path / "a.pdf", WORDS, more=odd)
+    bundle = scan_safely(file)
+    assert "crash" not in bundle.report.summary
+    stored = bundle.pages[0].words[0][0]
+    assert "😀" in stored
+    assert "\ufffd" in stored

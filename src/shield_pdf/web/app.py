@@ -19,6 +19,7 @@ CHOICES = {
     "poor-scan": "A poor scan, harmless mistakes",
 }
 OWN = "own"
+MOST_SHOWN = 200  # a longer list would freeze the page. The JSON report has them all
 DEMO = os.environ.get("SHIELD_DEMO") == "1"
 _WORDS = {"id": "ID", "text": "Text", "order": "Order to an AI", "meaning": "Meaning"}
 _ORDER = {Result.SERIOUS: 0, Result.LOOK: 1}
@@ -82,13 +83,15 @@ def _check(name: str, data: bytes) -> Bundle:
 def _result(bundle: Bundle, key: str) -> None:
     report = bundle.report
     st.html(drawing.banner(report))
-    findings = sorted(report.findings, key=lambda f: _ORDER[f.level])
+    found = sorted(report.findings, key=lambda f: _ORDER[f.level])
+    findings = found[:MOST_SHOWN]
     pages = {page.number: page for page in bundle.pages}
     if findings:
         chosen = findings[0]
         if len(findings) > 1:
             chosen = st.selectbox(
-                f"{len(findings)} places to check",
+                f"{len(found)} places to check"
+                + (f", the first {MOST_SHOWN} are here" if found != findings else ""),
                 findings,
                 format_func=_label,
                 key=f"finding-{key}",

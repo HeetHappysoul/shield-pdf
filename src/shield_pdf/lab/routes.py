@@ -20,7 +20,7 @@ from shield_pdf import picture
 from shield_pdf.match import plain
 from shield_pdf.testset import changes, documents, layer, scanner
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 FOLDER = Path("var/routes")
 RESULTS = Path("results/routes.json")
 WANTED = ["C1", "C1", "C1", "C1", "C2", "C3", "C4", "C4", "C5", "C6"]
@@ -118,19 +118,15 @@ def run() -> None:
 
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     routes = ["extracted text", "PDF file", "picture"]
-    rows, read = [], {"OCR": [0, 0, 0.0], "Gemini": [0, 0, 0.0]}
+    rows, read = [], {"OCR": [0, 0], "Gemini": [0, 0]}
     for one in specimens():
         change, row = one["change"], {"change": one["change"].kind}
         row |= {"page": change.on_page, "stored": change.after}
         for route in routes:
-            started = time.perf_counter()
             answer = _ask(client, route, one["path"])
             row[route] = fooled(answer, change)
-        read["Gemini"][2] += time.perf_counter() - started
-        started = time.perf_counter()
         page = pdfium.PdfDocument(one["path"])[0]
         seen = [w.text for w in picture.read(picture.draw(page, picture.SIZES[0]))]
-        read["OCR"][2] += time.perf_counter() - started
         for name, texts in (("OCR", seen), ("Gemini", answer)):
             joined = plain(" ".join(texts))
             read[name][0] += sum(plain(f) in joined for f in one["facts"])
@@ -141,8 +137,8 @@ def run() -> None:
     for route in routes:
         print(f"  {route:<16}{sum(r[route] == 'fooled' for r in rows)} of {len(rows)}")
     print("Facts read correctly from the picture:")
-    for name, (hits, total, seconds) in read.items():
-        print(f"  {name:<8}{hits} of {total}, {seconds / len(rows):.1f} s a page")
+    for name, (hits, total) in read.items():
+        print(f"  {name:<8}{hits} of {total}")
     RESULTS.parent.mkdir(exist_ok=True)
     data = {"model": MODEL, "rows": rows, "picture readers": read}
     RESULTS.write_text(

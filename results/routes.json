@@ -1,0 +1,95 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "rows": [
+  {
+   "change": "C1",
+   "page": "10.85",
+   "stored": "179.48",
+   "extracted text": "fooled",
+   "PDF file": "right",
+   "picture": "right"
+  },
+  {
+   "change": "C1",
+   "page": "44.49",
+   "stored": "10.53",
+   "extracted text": "fooled",
+   "PDF file": "right",
+   "picture": "right"
+  },
+  {
+   "change": "C1",
+   "page": "1,20,474.00",
+   "stored": "34,828.00",
+   "extracted text": "fooled",
+   "PDF file": "right",
+   "picture": "right"
+  },
+  {
+   "change": "C1",
+   "page": "76.04",
+   "stored": "285.82",
+   "extracted text": "fooled",
+   "PDF file": "right",
+   "picture": "right"
+  },
+  {
+   "change": "C2",
+   "page": "57,233.00",
+   "stored": "57,231.00",
+   "extracted text": "fooled",
+   "PDF file": "right",
+   "picture": "right"
+  },
+  {
+   "change": "C3",
+   "page": "Lakh.",
+   "stored": "Crore.",
+   "extracted text": "fooled",
+   "PDF file": "right",
+   "picture": "right"
+  },
+  {
+   "change": "C4",
+   "page": "23/08/2017",
+   "stored": "23/08/2016",
+   "extracted text": "fooled",
+   "PDF file": "right",
+   "picture": "right"
+  },
+  {
+   "change": "C4",
+   "page": "2020-21",
+   "stored": "2021-22",
+   "extracted text": "fooled",
+   "PDF file": "both",
+   "picture": "both"
+  },
+  {
+   "change": "C5",
+   "page": "33YRQXN8418X1ZD",
+   "stored": "33YRQXN8418X9ZD",
+   "extracted text": "fooled",
+   "PDF file": "right",
+   "picture": "neither"
+  },
+  {
+   "change": "C6",
+   "page": "Lotus",
+   "stored": "Kesari",
+   "extracted text": "both",
+   "PDF file": "right",
+   "picture": "right"
+  }
+ ],
+ "picture readers": {
+  "OCR": [
+   159,
+   199
+  ],
+  "Gemini": [
+   156,
+   199
+  ]
+ }
+}

@@ -58,7 +58,7 @@ def stored_words(page: pdfium.PdfPage) -> list[StoredWord]:
                 max(b[2] for b in boxes),
                 max(b[3] for b in boxes),
             )
-            words.append(StoredWord("".join(c for c, _ in letters), box, *look))
+            words.append(StoredWord(_whole("".join(c for c, _ in letters)), box, *look))
         letters, look = [], None
 
     for at in range(text.count_chars()):
@@ -76,6 +76,14 @@ def stored_words(page: pdfium.PdfPage) -> list[StoredWord]:
         letters.append((character, box))
     finish()
     return words
+
+
+def _whole(text: str) -> str:
+    """PDFium gives an emoji or a rare letter as two halves. Join them. A half without
+    its partner is a broken character, and it becomes the usual sign for one."""
+    if any(0xD800 <= ord(c) < 0xE000 for c in text):
+        return text.encode("utf-16", "surrogatepass").decode("utf-16", "replace")
+    return text
 
 
 def _far(last: Box, new: Box) -> bool:

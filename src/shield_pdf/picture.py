@@ -55,6 +55,8 @@ def read(picture: np.ndarray) -> list[SeenWord]:
     height, width = picture.shape[:2]
     found = _engine()(picture, return_word_box=True, use_cls=False)
     words = []
+    if not found.txts:  # a blank or unreadable picture
+        return words
     for line, pieces in enumerate(found.word_results or ()):
         for text, sure, corners in pieces:
             if not text.strip():

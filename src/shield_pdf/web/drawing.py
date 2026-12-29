@@ -5,8 +5,9 @@ All document text is escaped, because it comes from an untrusted file.
 """
 
 import base64
+import re
 from functools import cache
-from html import escape
+from html import escape as escape_html
 from pathlib import Path
 from statistics import median
 
@@ -40,6 +41,15 @@ _COLOURS = {
     "failed": "#a3182b",
     "skipped": "#51606e",
 }
+
+
+# Characters that a picture (SVG) can't hold. One of them would blank the whole view.
+_BROKEN = re.compile(r"[^\t\n\r\x20-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
+
+
+def escape(text: str, quote: bool = True) -> str:
+    """Make text from an untrusted file safe to show."""
+    return escape_html(_BROKEN.sub("\ufffd", text), quote)
 
 
 def image(svg: str, alt: str = "", css: str = "", size: int | None = None) -> str:
