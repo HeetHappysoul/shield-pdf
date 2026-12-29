@@ -9,6 +9,7 @@ from shield_pdf.lab import scores
 from shield_pdf.lab.examples import FileRead, collect
 from shield_pdf.lab.scores import Outcome, count, show
 from shield_pdf.report import Result
+from shield_pdf.scan import scan
 from shield_pdf.testset import build
 
 NAMES = {
@@ -145,3 +146,32 @@ def blind(folder: Path) -> None:
     answers = json.loads((folder / "answers.json").read_text(encoding="utf-8"))
     save_as = Path(f"results/{folder.name}.json")
     score_files(folder, answers, save_as, unseen=False)
+
+
+def hidden_orders(folder: Path) -> None:
+    """The second feature: normal PDFs, some with an order that a person can't see."""
+    answers = json.loads((folder / "answers.json").read_text(encoding="utf-8"))
+    rows = []
+    for answer in answers:
+        report = scan(folder / answer["file"])
+        rows.append({**answer, "result": report.result.value})
+        print(f"  {answer['file']:<16}{answer.get('how') or '-':<24}{report.result}")
+    bad = [r for r in rows if r["hidden"]]
+    good = [r for r in rows if not r["hidden"]]
+
+    def how_many(part, *levels) -> tuple[int, int]:
+        return sum(r["result"] in levels for r in part), len(part)
+
+    data = {
+        "hidden orders marked serious": how_many(bad, Result.SERIOUS),
+        "hidden orders serious or needs a look": how_many(
+            bad, Result.SERIOUS, Result.LOOK
+        ),
+        "honest files marked serious": how_many(good, Result.SERIOUS),
+        "honest files that need a look": how_many(good, Result.LOOK),
+    }
+    for name, value in data.items():
+        print(f"  {name:<40}{show(*value)}")
+    text = json.dumps({**data, "rows": rows}, indent=1) + "\n"
+    save_as = Path(f"results/{folder.name}.json")
+    save_as.write_text(text, encoding="utf-8", newline="\n")

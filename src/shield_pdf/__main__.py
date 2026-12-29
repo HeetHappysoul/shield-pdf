@@ -96,7 +96,10 @@ def _lab(args: argparse.Namespace) -> None:
     elif command == "blind":
         from shield_pdf.lab import evaluate
 
-        evaluate.blind(args.folder)
+        if args.folder.name.startswith("hidden"):
+            evaluate.hidden_orders(args.folder)
+        else:
+            evaluate.blind(args.folder)
 
 
 if __name__ == "__main__":
