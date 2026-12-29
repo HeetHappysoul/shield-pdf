@@ -225,7 +225,9 @@ def _at(words: list[SeenWord], box: Box) -> str:
         a = word.box
         wide = min(a[2], box[2]) - max(a[0], box[0])
         tall = min(a[3], box[3]) - max(a[1], box[1])
-        if wide > 0.5 * (a[2] - a[0]) and tall > 0.4 * min(a[3] - a[1], box[3] - box[1]):
+        if wide > 0.5 * (a[2] - a[0]) and tall > 0.4 * min(
+            a[3] - a[1], box[3] - box[1]
+        ):
             inside.append(word)
     return _joined(sorted(inside, key=_left))
 

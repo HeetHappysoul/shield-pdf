@@ -3,7 +3,7 @@
 import time
 from pathlib import Path
 
-from shield_pdf import decide, match, picture, scoring, textlayer
+from shield_pdf import decide, hidden, match, picture, scoring, textlayer
 from shield_pdf.clues import Clued, clues_for
 from shield_pdf.opening import CannotCheck, open_pdf
 from shield_pdf.report import Check, Finding, PageReport, Report, Result
@@ -43,6 +43,9 @@ def _scan_pages(name: str, document, scorer: scoring.Scorer) -> Report:
                     findings.append(found)
                 else:
                     report.harmless += 1
+        elif report.kind == "normal" and words:
+            drawn = picture.draw(page, picture.SIZES[0])
+            findings += hidden.find(words, drawn, number)
         elif report.kind == "scan-without-text":
             failed.append(f"page {number} has no text layer to compare.")
         report.seconds = round(time.perf_counter() - started, 2)
@@ -78,12 +81,23 @@ def clue_up(comparison, drawn) -> tuple[list[Clued], match.Comparison]:
 
 
 def _checks(pages: list[PageReport], failed: list[str]) -> list[Check]:
-    compared = [p for p in pages if p.kind == "scan-with-text"]
-    name = "Compare the page with its text layer"
+    scans = [p for p in pages if p.kind == "scan-with-text"]
+    normal = [p for p in pages if p.kind == "normal"]
+    compare = Check(name="Compare each scan with its text layer", status="skipped")
     if failed:
-        return [Check(name=name, status="failed", note=" ".join(failed))]
-    if not compared:
-        return [Check(name=name, status="skipped", note="No scanned pages.")]
-    places = sum(p.compared for p in compared)
-    note = f"{places} places on {len(compared)} scanned page(s)."
-    return [Check(name=name, status="done", note=note)]
+        compare.status, compare.note = "failed", " ".join(failed).capitalize()
+    elif scans:
+        places = sum(p.compared for p in scans)
+        compare.status = "done"
+        compare.note = f"{places} places on {len(scans)} scanned page(s)."
+    else:
+        compare.note = "No scanned pages with a text layer."
+    orders = Check(name="Look for hidden orders to an AI", status="done")
+    if not scans and not normal:
+        orders.status, orders.note = "skipped", "There is no stored text."
+    never = Check(
+        name="Prove that the document is genuine",
+        status="skipped",
+        note="Shield can't do this.",
+    )
+    return [compare, orders, never]

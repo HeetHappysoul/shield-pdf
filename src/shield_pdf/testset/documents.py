@@ -253,8 +253,8 @@ def _invoice(rng, t):
             ],
         ],
         paragraphs=[
-            "In short: Rs. {amount:%.2f} {unit:%s}."
-            % ((total + tax) / 1e5, "Lakh" if t % 2 else "Lakhs"),
+            f"In short: Rs. {{amount:{(total + tax) / 1e5:.2f}}} "
+            f"{{unit:{'Lakh' if t % 2 else 'Lakhs'}}}.",
             _pick(
                 t,
                 "Goods once sold are {meaning:not returnable} without written "
@@ -527,7 +527,9 @@ def _form(page: Page, c: Content) -> None:
     page.text(110, 260, c.issuer, bold=True)
     y, middle = 330, 620
     for label, value in c.fields:
-        page.draw.rectangle([90, y, WIDTH - 90, y + s * 2.1], outline="#555555", width=2)
+        page.draw.rectangle(
+            [90, y, WIDTH - 90, y + s * 2.1], outline="#555555", width=2
+        )
         page.draw.line([(middle, y), (middle, y + s * 2.1)], fill="#555555", width=2)
         page.text(110, y + s * 0.45, label)
         page.text(middle + 20, y + s * 0.45, value)
@@ -591,7 +593,9 @@ def _numbered(page: Page, c: Content) -> None:
         end = page.text(160, y, f"{at}. {label}")
         start = 760
         for x in range(int(end) + 15, start - 15, 14):
-            page.draw.ellipse([x, y + s * 0.95, x + 3, y + s * 0.95 + 3], fill="#666666")
+            page.draw.ellipse(
+                [x, y + s * 0.95, x + 3, y + s * 0.95 + 3], fill="#666666"
+            )
         page.text(start, y, value)
         y += s * 1.9
     y = _table(page, c.table, 160, y + 25, WIDTH - 320, lines="none")

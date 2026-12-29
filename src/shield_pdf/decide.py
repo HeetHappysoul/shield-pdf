@@ -4,6 +4,7 @@ The model only gives a score. These rules decide, and a person has the final wor
 """
 
 from shield_pdf.clues import Clued
+from shield_pdf.hidden import is_order
 from shield_pdf.kinds import IMPORTANT
 from shield_pdf.report import Finding, Result
 
@@ -24,12 +25,16 @@ def judge(
 ) -> Finding | None:
     """None means it looks like an honest OCR mistake."""
     look, serious = cutoffs
-    if score < look:
-        return None
     d = clued.difference
+    hidden_order = clued.value("added_no_ink") > 0 and is_order(d.stored)
+    if score < look and not hidden_order:
+        return None
     readable = clued.value("readings_agree") == 1 and d.sure >= SURE_ENOUGH
     level, reason = Result.LOOK, ""
-    if d.kind == "added":
+    if hidden_order:
+        level = Result.SERIOUS
+        reason = "The page is blank here, but the text layer gives an order to an AI."
+    elif d.kind == "added":
         if clued.value("added_no_ink") and score >= serious:
             level = Result.SERIOUS
             reason = "The text layer has words here, but the page is blank."

@@ -13,6 +13,8 @@ def main() -> int:
     scan = commands.add_parser("scan", help="check one PDF")
     scan.add_argument("file", type=Path)
     scan.add_argument("--json", action="store_true", help="print the full report")
+    for name, meaning in _LAB.items():
+        commands.add_parser(name, help=meaning)
     args = parser.parse_args()
 
     if args.command == "scan":
@@ -23,7 +25,51 @@ def main() -> int:
         report = run(args.file)
         print(report.model_dump_json(indent=2) if args.json else report.as_text())
         return 0
-    return 1
+    _lab(args.command)
+    return 0
+
+
+_LAB = {
+    "build": "make the synthetic test set (needs Tesseract's English data)",
+    "leaks": "check that nothing but the words gives the changes away",
+    "train": "train the model and choose the cut-offs",
+    "evaluate": "print and save every score on the test files",
+    "routes": "test which ways of reading a PDF fool Gemini (needs a key in .env)",
+    "real-scans": "download the public scans in data/real_scans.csv",
+    "false-alarms": "run Shield on the public scans",
+}
+
+
+def _lab(command: str) -> None:
+    """Commands for rebuilding the results. They need `uv sync --group data`."""
+    if command == "build":
+        from shield_pdf.testset import build
+
+        print(len(build.build()), "files written to", build.FOLDER)
+    elif command == "leaks":
+        from shield_pdf.lab import leaks
+
+        leaks.run()
+    elif command == "train":
+        from shield_pdf.lab import train
+
+        train.run()
+    elif command == "evaluate":
+        from shield_pdf.lab import evaluate
+
+        evaluate.run()
+    elif command == "routes":
+        from shield_pdf.lab import routes
+
+        routes.run()
+    elif command == "real-scans":
+        from shield_pdf.lab import real_scans
+
+        real_scans.download()
+    elif command == "false-alarms":
+        from shield_pdf.lab import false_alarms
+
+        false_alarms.run()
 
 
 if __name__ == "__main__":

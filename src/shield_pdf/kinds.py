@@ -142,7 +142,8 @@ def id_check(text: str) -> bool | None:
     bare = re.sub(r"\W", "", text)
     if len(bare) == 15 and bare[:2].isdigit():
         return bool(GSTIN.fullmatch(bare)) and _gstin_digit(bare[:14]) == bare[14]
-    if len(bare) == 10 and bare[:3].isalpha():
+    digits = sum(c.isdigit() for c in bare)
+    if len(bare) == 10 and bare[:3].isalpha() and digits <= 5:
         return bool(PAN.fullmatch(bare))
     if len(bare) == 11 and bare[:4].isalpha():
         return bool(IFSC.fullmatch(bare))

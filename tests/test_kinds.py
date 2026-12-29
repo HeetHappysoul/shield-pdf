@@ -1,0 +1,62 @@
+import pytest
+
+from shield_pdf.kinds import id_check, kind_of, value_in, well_formed
+from shield_pdf.testset import facts
+
+
+@pytest.mark.parametrize(
+    ("text", "kind"),
+    [
+        ("4.90", "amount"),
+        ("Rs. 4,90,00,000", "amount"),
+        ("Crore", "unit"),
+        ("31/03/2027", "date"),
+        ("2024-25", "date"),
+        ("17 May 2025", "date"),
+        ("ABCXE1234F", "id"),
+        ("9900123456789", "id"),
+        ("not", "meaning"),
+        ("ineligible", "meaning"),
+        ("certificate", "text"),
+        ("", "text"),
+        ("()", "text"),
+    ],
+)
+def test_kind(text, kind):
+    assert kind_of(text) == kind
+
+
+def test_a_name_is_known_from_the_words_around_it():
+    assert kind_of("Aarohi", after="Textiles Private Limited") == "name"
+    assert kind_of("Meera", before="Employee:") == "name"
+    assert kind_of("Meera") == "text"
+
+
+def test_the_same_value_written_in_two_ways():
+    assert value_in("4,90,00,000") == value_in("4.90 Cr") == 49_000_000
+
+
+@pytest.mark.parametrize(
+    ("text", "kind", "good"),
+    [
+        ("4,90,000.00", "amount", True),
+        ("490,000", "amount", True),
+        ("391,96.00", "amount", False),
+        ("4.9O", "amount", False),
+        ("31/02/2025", "date", False),
+        ("28/02/2025", "date", True),
+        ("22ZXB0915031", "id", True),
+        ("Textiles", "name", True),
+        ("Text1les", "name", False),
+    ],
+)
+def test_well_formed(text, kind, good):
+    assert well_formed(text, kind) is good
+
+
+def test_gstin_check_digit(rng):
+    good = facts.gstin(rng, facts.pan(rng))
+    assert id_check(good) is True
+    last = "A" if good[-1] != "A" else "B"
+    assert id_check(good[:-1] + last) is False
+    assert id_check("INV1234567") is None
