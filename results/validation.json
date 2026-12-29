@@ -3,14 +3,14 @@
   "test set version": "1",
   "seed": 0,
   "strength": 0.001,
-  "training differences": 3704,
+  "training differences": 3647,
   "that matter": 957,
   "limits on honest validation files": [
-   0.02,
+   0.03,
    0.15
   ],
-  "gap to the NumPy version": 4.2e-05,
-  "shuffled answers, average ranking": 0.503
+  "gap to the NumPy version": 3.8e-05,
+  "shuffled answers, average ranking": 0.478
  },
  "models": {
   "hand-written rules": {
@@ -29,10 +29,10 @@
    ],
    "right place marked": [
     356,
-    364
+    365
    ],
    "false alarms on honest files": [
-    9,
+    10,
     150
    ],
    "needs a look on honest files": [
@@ -41,25 +41,25 @@
    ]
   },
   "logistic regression (NumPy)": {
-   "ranking": 0.9780754554541408,
+   "ranking": 0.976242063827444,
    "cutoffs": [
-    0.32,
-    0.86
+    0.36,
+    0.84
    ],
    "caught as serious": [
-    323,
+    338,
     450
    ],
    "caught or sent to a person": [
-    433,
+    436,
     450
    ],
    "right place marked": [
-    323,
-    327
+    338,
+    342
    ],
    "false alarms on honest files": [
-    3,
+    4,
     150
    ],
    "needs a look on honest files": [
@@ -68,25 +68,25 @@
    ]
   },
   "logistic regression": {
-   "ranking": 0.9780754554541408,
+   "ranking": 0.976242063827444,
    "cutoffs": [
-    0.32,
-    0.86
+    0.36,
+    0.84
    ],
    "caught as serious": [
-    323,
+    338,
     450
    ],
    "caught or sent to a person": [
-    433,
+    436,
     450
    ],
    "right place marked": [
-    323,
-    327
+    338,
+    342
    ],
    "false alarms on honest files": [
-    3,
+    4,
     150
    ],
    "needs a look on honest files": [
@@ -95,13 +95,13 @@
    ]
   },
   "boosted trees": {
-   "ranking": 0.9857764061257397,
+   "ranking": 0.9851469680555451,
    "cutoffs": [
-    0.16,
-    0.99
+    0.12,
+    0.94
    ],
    "caught as serious": [
-    156,
+    324,
     450
    ],
    "caught or sent to a person": [
@@ -109,15 +109,15 @@
     450
    ],
    "right place marked": [
-    156,
-    157
+    324,
+    330
    ],
    "false alarms on honest files": [
-    1,
+    4,
     150
    ],
    "needs a look on honest files": [
-    21,
+    22,
     150
    ]
   }

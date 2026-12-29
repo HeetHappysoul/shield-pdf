@@ -31,7 +31,11 @@ def outcome(answer: dict, read: FileRead, scorer: Scorer) -> Outcome:
         findings.append((page, False))
     for example in read.examples:
         found = decide.judge(
-            example.clued, scorer.score(example.clued), scorer.cutoffs, 1
+            example.clued,
+            scorer.score(example.clued),
+            scorer.cutoffs,
+            page=1,
+            share=read.comparison.share,
         )
         if found:
             hit = is_the_change(example.clued, answer["change"])

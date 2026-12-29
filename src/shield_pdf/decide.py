@@ -5,10 +5,17 @@ The model only gives a score. These rules decide, and a person has the final wor
 
 from shield_pdf.clues import Clued
 from shield_pdf.hidden import is_order
-from shield_pdf.kinds import IMPORTANT, is_not, turns_meaning, unit_swapped
+from shield_pdf.kinds import (
+    IMPORTANT,
+    is_not,
+    other_script,
+    turns_meaning,
+    unit_swapped,
+)
 from shield_pdf.match import Comparison, Difference, is_sideways
 from shield_pdf.report import Finding, Result
 
+FEWEST_LETTERS = 4  # shorter scraps on blank paper are "needs a look" at most
 SURE_ENOUGH = 0.90  # OCR must be at least this sure before a mismatch is "serious"
 _NAMES = {
     "amount": "amount",
@@ -21,10 +28,18 @@ _NAMES = {
 }
 
 
+MOSTLY = 0.5  # below this share of equal places, the text layer doesn't line up
+
+
 def judge(
-    clued: Clued, score: float, cutoffs: tuple[float, float], page: int
+    clued: Clued,
+    score: float,
+    cutoffs: tuple[float, float],
+    page: int,
+    share: float = 1.0,
 ) -> Finding | None:
-    """None means it looks like an honest OCR mistake."""
+    """None means it looks like an honest OCR mistake. `share` is how much of the page
+    says the same in both layers."""
     look, serious = cutoffs
     d = clued.difference
     hidden_order = clued.value("added_on_blank") > 0 and is_order(d.stored)
@@ -37,12 +52,16 @@ def judge(
         level = Result.SERIOUS
         reason = "The page is blank here, but the text layer gives an order to an AI."
     elif d.kind == "added":
+        blank = clued.value("added_on_blank") > 0
+        letters = sum(c.isalnum() for c in d.stored)
         if is_sideways(d.box, d.stored):
             reason = "The text layer has sideways text here. We can't check it."
-        elif clued.value("added_on_blank") and score >= serious:
+        elif other_script(d.stored):
+            reason = "The text layer has text in a script that we can't read here."
+        elif blank and score >= serious and letters >= FEWEST_LETTERS:
             level = Result.SERIOUS
             reason = "The text layer has words here, but the page is blank."
-        elif clued.value("added_on_blank"):
+        elif blank:
             reason = "The text layer has a few letters where the page looks blank."
         else:
             reason = "Something is printed here, but we couldn't read it clearly."
@@ -61,6 +80,9 @@ def judge(
         reason = f"The {_NAMES[clued.kind]} on the page and in the text layer differ."
     else:
         reason = "The two layers differ, and it may be more than a scanning mistake."
+    if level is Result.SERIOUS and share < MOSTLY and not hidden_order:
+        level = Result.LOOK
+        reason = "The layers differ here, but most of this page doesn't line up."
     return Finding(
         page=page,
         level=level,
@@ -82,12 +104,9 @@ def never_a_slip(d: Difference) -> bool:
     return d.kind == "changed" and unit_swapped(d.stored, d.seen)
 
 
-MOSTLY = 0.5  # below this share of equal places, the text layer is not usable
-
-
 def judge_page(comparison: Comparison, page: int) -> Finding | None:
     """A text layer that hardly matches its page is a problem of its own."""
-    share = comparison.same / max(comparison.places, 1)
+    share = comparison.share
     if share >= MOSTLY:
         return None
     return Finding(

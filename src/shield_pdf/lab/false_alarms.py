@@ -61,7 +61,9 @@ def judge(pages: list[dict], scorer: scoring.Scorer) -> list[dict]:
     rows = []
     for page in pages:
         found = [
-            decide.judge(clued, score, scorer.cutoffs, page["page"])
+            decide.judge(
+                clued, score, scorer.cutoffs, page["page"], page["comparison"].share
+            )
             for clued, score in zip(
                 page["clued"], scorer.score_many(page["clued"]), strict=True
             )

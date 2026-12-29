@@ -26,7 +26,8 @@ RESULTS = Path("results/validation.json")
 STRENGTH = 0.001  # how strongly large weights are held back
 
 # The cut-offs are the lowest ones that keep honest validation files inside these.
-MOST_FALSE_ALARMS = 0.02
+# With 2%, the cut-off lands on a cliff: 0.86 catches 322 changes and 0.88 only 171.
+MOST_FALSE_ALARMS = 0.03
 MOST_LOOKS = 0.15
 
 

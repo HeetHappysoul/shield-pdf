@@ -40,7 +40,10 @@ def _scan_pages(name: str, document, scorer: scoring.Scorer) -> Report:
             if found := decide.judge_page(comparison, number):
                 findings.append(found)
             for item in clued:
-                found = decide.judge(item, scorer.score(item), scorer.cutoffs, number)
+                score = scorer.score(item)
+                found = decide.judge(
+                    item, score, scorer.cutoffs, number, comparison.share
+                )
                 if found:
                     findings.append(found)
                 else:

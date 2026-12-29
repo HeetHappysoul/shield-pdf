@@ -38,6 +38,10 @@ class Comparison:
     places: int  # how many places were compared
     same: int  # how many of them said the same
 
+    @property
+    def share(self) -> float:
+        return self.same / max(self.places, 1)
+
 
 def compare(
     stored: list[StoredWord], first: list[SeenWord], second: list[SeenWord]
@@ -89,7 +93,23 @@ def plain(text: str) -> str:
     text = re.sub(r"\s+", "", text)
     text = re.sub(r"[^\w.,/%₹-]|_", "", text)
     text = re.sub(r"(?<!\d)[.,/-]+|[.,/-]+(?!\d)", "", text)
-    return text
+    return _NUMBER.sub(_same_way, text)
+
+
+# A number on its own. A part of a date or of a longer ID doesn't count.
+_NUMBER = re.compile(
+    r"(?:(?<![\w.,/-])|(?<=rs)|(?<=inr))\d[\d,]*(?:\.\d+)?(?!\d|[.,/-]\d)"
+)
+_GROUPED = re.compile(r"\d{1,3}(?:,\d{2,3})*,\d{3}")
+
+
+def _same_way(found: re.Match) -> str:
+    """8,25,583.00 and 825,583 become 825583, because they are the same value."""
+    whole, _, rest = found[0].partition(".")
+    if _GROUPED.fullmatch(whole):
+        whole = whole.replace(",", "")
+    rest = rest.rstrip("0")
+    return f"{whole}.{rest}" if rest else whole
 
 
 # --- Putting words together ---
@@ -221,32 +241,56 @@ def _line_to_extend(result: list[Difference], new: Difference) -> int | None:
 
 
 def _slipped(d: Difference, stored: list[StoredWord], seen: list[SeenWord]) -> bool:
-    """In some files the whole text layer sits a little too high or too low. If the
-    same words are on the other side within about two lines, nothing really differs."""
-    if d.kind == "changed":
-        return False
-    text, others = (d.stored, seen) if d.kind == "added" else (d.seen, stored)
+    """In some files the text layer sits a little too high, too low or at an angle. If
+    all the words are on the other side within about two lines, nothing really differs.
+
+    A changed value never counts as slipped, even if the stored value is printed close
+    by, because swapping two values is a real change."""
     left, top, right, bottom = d.box
     tall = bottom - top
-    near = [
-        w
-        for w in others
-        if w.box[3] > top - 2 * tall
-        and w.box[1] < bottom + 2 * tall
-        and w.box[2] > left - 3 * tall
-        and w.box[0] < right + 3 * tall
-    ]
-    rows: dict[int, list] = {}
-    for word in near:
-        middle = (word.box[1] + word.box[3]) / 2
-        rows.setdefault(round((middle - top) / max(tall, 1e-6)), []).append(word)
-    lines = [_joined(sorted(row, key=_left)) for row in rows.values()]
-    wanted = plain(text)
-    return len(wanted) >= 4 and any(
-        fuzz.partial_ratio(wanted, plain(line)) >= 85
-        and len(plain(line)) >= len(wanted)
-        for line in lines
-    )
+
+    def near(words) -> list[str]:
+        return [
+            plain(w.text)
+            for w in words
+            if w.box[3] > top - 2 * tall
+            and w.box[1] < bottom + 2 * tall
+            and w.box[2] > left - 3 * tall
+            and w.box[0] < right + 3 * tall
+        ]
+
+    if d.kind == "changed":
+        extra = _parts(d.stored)
+        for word in _parts(d.seen):
+            if word not in extra:
+                return False
+            extra.remove(word)
+        if any(c.isdigit() for word in extra for c in word):
+            return False
+        return bool(extra) and _all_in(extra, near(seen))
+    text, others = (d.stored, seen) if d.kind == "added" else (d.seen, stored)
+    if len(plain(text)) < 4:
+        return False
+    return _all_in(_parts(text), near(others))
+
+
+def _parts(text: str) -> list[str]:
+    return [p for word in text.split() if (p := plain(word))]
+
+
+def _all_in(words: list[str], printed: list[str]) -> bool:
+    """Numbers must be equal. Ordinary words may have a scanning mistake."""
+    whole = "".join(printed)
+    for word in words:
+        if any(c.isdigit() for c in word):
+            if word not in printed:
+                return False
+        elif len(word) < 4:
+            if word not in printed and word not in whole:
+                return False
+        elif not any(fuzz.partial_ratio(word, p) >= 80 for p in printed if len(p) > 2):
+            return False
+    return bool(words)
 
 
 def is_sideways(box: Box, text: str) -> bool:

@@ -3,6 +3,7 @@ that turns the meaning around, or ordinary text."""
 
 import datetime as dt
 import re
+import unicodedata
 
 IMPORTANT = ("amount", "unit", "date", "id", "name", "meaning")
 
@@ -81,6 +82,12 @@ def kind_of(text: str, before: str = "", after: str = "") -> str:
 def turns_meaning(text: str) -> bool:
     """Does it have a word like "not"? Losing one turns a sentence around."""
     return any(w.strip(".,:;()\"'").casefold() in _TURNS for w in text.split())
+
+
+def other_script(text: str) -> bool:
+    """Is it mostly in a script that our OCR can't read, such as Hindi or Gujarati?"""
+    letters = [c for c in text if c.isalpha() or unicodedata.category(c) in "MnMc"]
+    return sum(ord(c) > 0x24F for c in letters) > len(letters) / 2
 
 
 _NOT = {"not", "never", "without", "cannot"}  # "no" is left out: "no." means number
