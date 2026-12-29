@@ -20,9 +20,13 @@ class Finding(BaseModel):
     kind: str  # amount, unit, date, id, name, meaning or text
     on_page: str
     stored: str
+    unit: str = ""  # the word after an amount, such as "Cr", when both layers have it
     reason: str
     box: Box  # left, top, right, bottom, as shares of the page
     score: float | None = None  # the model's score, if it looked at this one
+
+    def with_unit(self, text: str) -> str:
+        return f"{text} {self.unit}" if text and self.unit else text
 
 
 class Check(BaseModel):
@@ -56,8 +60,8 @@ class Report(BaseModel):
             lines += [
                 "",
                 f"{mark[found.level]} Page {found.page}, {found.kind}, at {place}",
-                f"    On the page:  {found.on_page or '(nothing)'}",
-                f"    An AI reads:  {found.stored or '(nothing)'}",
+                f"    On the page:  {found.with_unit(found.on_page) or '(nothing)'}",
+                f"    An AI reads:  {found.with_unit(found.stored) or '(nothing)'}",
                 f"    Why:          {found.reason}",
             ]
         lines += ["", "Checks:"]

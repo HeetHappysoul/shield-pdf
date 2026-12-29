@@ -91,7 +91,7 @@ def _checks(pages: list[PageReport], failed: list[str]) -> list[Check]:
     elif scans:
         places = sum(p.compared for p in scans)
         compare.status = "done"
-        compare.note = f"{places} places on {len(scans)} scanned page(s)."
+        compare.note = f"{places} places on {len(scans)} page{'s' * (len(scans) > 1)}."
     else:
         compare.note = "No scanned pages with a text layer."
     orders = Check(name="Look for hidden orders to an AI", status="done")

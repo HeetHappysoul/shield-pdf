@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 from helpers import row
 
@@ -91,3 +93,15 @@ def test_two_swapped_values_are_still_changes():
         ("changed", "50,000", "90,000"),
         ("changed", "90,000", "50,000"),
     ]
+
+
+def test_an_added_not_is_seen_even_beside_the_word_notice():
+    stored = row(StoredWord, "is not serving a notice period")
+    printed = row(SeenWord, "is not serving a notice period")
+    left = printed.pop(1).box[
+        0
+    ]  # the forger squeezed "not" into the place of "serving"
+    _, top, right, bottom = printed[1].box
+    printed[1] = replace(printed[1], box=(left, top, right, bottom))
+    found = compare(stored, printed, printed).differences
+    assert any("not" in d.stored.split() for d in found)

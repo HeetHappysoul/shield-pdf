@@ -5,6 +5,8 @@ import datetime as dt
 import re
 import unicodedata
 
+from rapidfuzz import fuzz
+
 IMPORTANT = ("amount", "unit", "date", "id", "name", "meaning")
 
 UNITS = {
@@ -96,6 +98,40 @@ _NOT = {"not", "never", "without", "cannot"}  # "no" is left out: "no." means nu
 def is_not(text: str) -> bool:
     """Is it one word that turns a sentence around, such as "not"?"""
     return text.strip(".,:;()\"'").casefold() in _NOT
+
+
+def point_moved(stored: str, seen: str) -> bool:
+    """Is it the same digits with the decimal point elsewhere, such as "4.11" and
+    "41.1"? Both must have a point, because scanners often lose one."""
+    a, b = (re.sub(r"[^\d.]", "", t).strip(".") for t in (stored, seen))
+    if stored.count(",") != seen.count(",") or " " in stored:  # a broken reading
+        return False
+    same = a.replace(".", "") == b.replace(".", "")
+    return same and a.count(".") == b.count(".") == 1 and a != b
+
+
+def not_lost_or_added(stored: str, seen: str) -> bool:
+    """Is a "not" the only thing that differs, as in "not eligible" and "eligible", or
+    "cannot" and "can"?"""
+
+    def split(text: str) -> tuple[list[str], int]:
+        words = re.findall(r"[^\W_]+", text.casefold().replace("cannot", "can not"))
+        return [w for w in words if w not in _NOT], sum(w in _NOT for w in words)
+
+    (a, nots_a), (b, nots_b) = split(stored), split(seen)
+    return bool(a) and a == b and nots_a != nots_b
+
+
+_WORD = re.compile(r"[^\W\d_]{4,}")
+
+
+def other_word(stored: str, seen: str) -> bool:
+    """Is it a whole different word, such as "Meenal" and "Tarini"? A scanner that
+    misreads keeps most of the letters."""
+    a, b = (t.strip(".,:;()\"'").casefold() for t in (stored, seen))
+    if not (_WORD.fullmatch(a) and _WORD.fullmatch(b)):
+        return False
+    return fuzz.ratio(a, b) < 50 and well_formed(stored, "text")
 
 
 def unit_swapped(stored: str, seen: str) -> bool:

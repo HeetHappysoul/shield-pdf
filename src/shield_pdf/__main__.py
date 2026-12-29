@@ -21,7 +21,7 @@ def main() -> int:
         lab = commands.add_parser(name, help=meaning)
         if name == "false-alarms":
             lab.add_argument("which", choices=["practice", "first", "fresh"])
-        elif name == "blind":
+        elif name in ("blind", "compare"):
             lab.add_argument("folder", type=Path, help="files plus answers.json")
     args = parser.parse_args()
 
@@ -47,6 +47,7 @@ def main() -> int:
 
 _LAB = {
     "build": "make the synthetic test set (needs Tesseract's English data)",
+    "samples": "make the three example files for the web page",
     "leaks": "check that nothing but the words gives the changes away",
     "train": "train the model and choose the cut-offs",
     "evaluate": "print and save every score on the test files",
@@ -54,6 +55,8 @@ _LAB = {
     "real-scans": "download the public scans in data/real_scans.csv",
     "false-alarms": "run Shield on one set of the public scans",
     "blind": "score the blind files that were made by a separate agent",
+    "speed": "measure the seconds a page on this computer",
+    "compare": "run hidden-text-detector on the same files",
 }
 
 
@@ -64,6 +67,10 @@ def _lab(args: argparse.Namespace) -> None:
         from shield_pdf.testset import build
 
         print(len(build.build()), "files written to", build.FOLDER)
+    elif command == "samples":
+        from shield_pdf.testset import samples
+
+        samples.run()
     elif command == "leaks":
         from shield_pdf.lab import leaks
 
@@ -91,7 +98,18 @@ def _lab(args: argparse.Namespace) -> None:
     elif command == "blind":
         from shield_pdf.lab import evaluate
 
-        evaluate.blind(args.folder)
+        if args.folder.name.startswith("hidden"):
+            evaluate.hidden_orders(args.folder)
+        else:
+            evaluate.blind(args.folder)
+    elif command == "speed":
+        from shield_pdf.lab import speed_test
+
+        speed_test.run()
+    elif command == "compare":
+        from shield_pdf.lab import other_tool
+
+        other_tool.run(args.folder)
 
 
 if __name__ == "__main__":

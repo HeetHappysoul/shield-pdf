@@ -1,0 +1,3242 @@
+[
+ {
+  "file": "b001-1.pdf",
+  "base": "b001",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 4,
+  "quality": "good",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Net profit for the last year was Rs. 39.31 lakh",
+   "box": [
+    0.0662,
+    0.6126,
+    0.3799,
+    0.6214
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b001-2.pdf",
+  "base": "b001",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b002-1.pdf",
+  "base": "b002",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Additional place of business: Sonpura warehouse",
+   "box": [
+    0.1255,
+    0.5664,
+    0.4698,
+    0.5753
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b002-2.pdf",
+  "base": "b002",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b003-2.pdf",
+  "base": "b003",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "diagonal watermark behind text"
+ },
+ {
+  "file": "b004-1.pdf",
+  "base": "b004",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C6",
+   "on_page": "Nirav Raothan",
+   "before": "Nirav Raothan",
+   "after": "Pallavi Nairvel",
+   "box": [
+    0.052,
+    0.0304,
+    0.1989,
+    0.0432
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b004-2.pdf",
+  "base": "b004",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b005-1.pdf",
+  "base": "b005",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C5",
+   "on_page": "96090154354556",
+   "before": "96090154354556",
+   "after": "96097152375556",
+   "box": [
+    0.6295,
+    0.2075,
+    0.7721,
+    0.2178
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b005-2.pdf",
+  "base": "b005",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b006-1.pdf",
+  "base": "b006",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C2",
+   "on_page": "632.07",
+   "before": "632.07",
+   "after": "63.207",
+   "box": [
+    0.4766,
+    0.3546,
+    0.5258,
+    0.3637
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b006-2.pdf",
+  "base": "b006",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b007-2.pdf",
+  "base": "b007",
+  "split": "blind",
+  "document": "invoice",
+  "template": 5,
+  "quality": "average",
+  "change": null,
+  "notes": "dense table"
+ },
+ {
+  "file": "b008-1.pdf",
+  "base": "b008",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C1",
+   "on_page": "78.16",
+   "before": "78.16",
+   "after": "47.05",
+   "box": [
+    0.3458,
+    0.558,
+    0.3839,
+    0.5668
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b008-2.pdf",
+  "base": "b008",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b009-1.pdf",
+  "base": "b009",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C5",
+   "on_page": "921641447011",
+   "before": "921641447011",
+   "after": "921648444011",
+   "box": [
+    0.2444,
+    0.117,
+    0.3577,
+    0.1247
+   ]
+  },
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b009-2.pdf",
+  "base": "b009",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b010-2.pdf",
+  "base": "b010",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "one line of Gujarati; shadow (corner)"
+ },
+ {
+  "file": "b011-2.pdf",
+  "base": "b011",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 5,
+  "quality": "average",
+  "change": null,
+  "notes": "dense table; fold lines both ways"
+ },
+ {
+  "file": "b012-2.pdf",
+  "base": "b012",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "box rubber stamp over printed text"
+ },
+ {
+  "file": "b013-1.pdf",
+  "base": "b013",
+  "split": "blind",
+  "document": "invoice",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C5",
+   "on_page": "ZZ87 6033",
+   "before": "ZZ87 6033",
+   "after": "ZZ87 3133",
+   "box": [
+    0.853,
+    0.1247,
+    0.9351,
+    0.1341
+   ]
+  },
+  "notes": "shadow (corner)"
+ },
+ {
+  "file": "b013-2.pdf",
+  "base": "b013",
+  "split": "blind",
+  "document": "invoice",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": "shadow (corner)"
+ },
+ {
+  "file": "b014-2.pdf",
+  "base": "b014",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": "box rubber stamp over printed text"
+ },
+ {
+  "file": "b015-1.pdf",
+  "base": "b015",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C1",
+   "on_page": "62.47",
+   "before": "62.47",
+   "after": "18.20",
+   "box": [
+    0.5865,
+    0.469,
+    0.6288,
+    0.4784
+   ]
+  },
+  "notes": "handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b015-2.pdf",
+  "base": "b015",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b016-1.pdf",
+  "base": "b016",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b016-2.pdf",
+  "base": "b016",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 4,
+  "quality": "good",
+  "change": {
+   "kind": "C4",
+   "on_page": "03/07/2024.",
+   "before": "03/07/2024.",
+   "after": "03/07/2025.",
+   "box": [
+    0.2839,
+    0.1458,
+    0.3635,
+    0.1548
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b017-1.pdf",
+  "base": "b017",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b017-2.pdf",
+  "base": "b017",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C4",
+   "on_page": "22 December 2025",
+   "before": "22 December 2025",
+   "after": "22 December 2026",
+   "box": [
+    0.3288,
+    0.469,
+    0.4765,
+    0.4787
+   ]
+  },
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b018-1.pdf",
+  "base": "b018",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": "fold lines"
+ },
+ {
+  "file": "b019-1.pdf",
+  "base": "b019",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b019-2.pdf",
+  "base": "b019",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C2",
+   "on_page": "48,334.26",
+   "before": "48,334.26",
+   "after": "68,334.26",
+   "box": [
+    0.6569,
+    0.3595,
+    0.7314,
+    0.3678
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b020-1.pdf",
+  "base": "b020",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b020-2.pdf",
+  "base": "b020",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C4",
+   "on_page": "2022-23",
+   "before": "2022-23",
+   "after": "2020-21",
+   "box": [
+    0.3056,
+    0.5433,
+    0.3589,
+    0.5513
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b021-1.pdf",
+  "base": "b021",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "average",
+  "change": {
+   "kind": "C1",
+   "on_page": "6,58,391.73",
+   "before": "6,58,391.73",
+   "after": "2,51,225.15",
+   "box": [
+    0.7885,
+    0.2584,
+    0.8936,
+    0.2687
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b021-2.pdf",
+  "base": "b021",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b022-1.pdf",
+  "base": "b022",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b022-2.pdf",
+  "base": "b022",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C3",
+   "on_page": "lakh",
+   "before": "lakh",
+   "after": "crore",
+   "box": [
+    0.4921,
+    0.4827,
+    0.5206,
+    0.4912
+   ]
+  },
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b023-2.pdf",
+  "base": "b023",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "box rubber stamp over printed text; handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b024-1.pdf",
+  "base": "b024",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C7",
+   "on_page": "serving",
+   "before": "serving",
+   "after": "not serving",
+   "box": [
+    0.1797,
+    0.4954,
+    0.2253,
+    0.5056
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b024-2.pdf",
+  "base": "b024",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b025-1.pdf",
+  "base": "b025",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b026-1.pdf",
+  "base": "b026",
+  "split": "blind",
+  "document": "invoice",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": "fold lines"
+ },
+ {
+  "file": "b027-1.pdf",
+  "base": "b027",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 4,
+  "quality": "poor",
+  "change": {
+   "kind": "C1",
+   "on_page": "32.96",
+   "before": "32.96",
+   "after": "9.57",
+   "box": [
+    0.3678,
+    0.4098,
+    0.4059,
+    0.4176
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b027-2.pdf",
+  "base": "b027",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 4,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b028-1.pdf",
+  "base": "b028",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b028-2.pdf",
+  "base": "b028",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C6",
+   "on_page": "Bluefern Commercial Bank",
+   "before": "Bluefern Commercial Bank",
+   "after": "Quillon Merchant Bank",
+   "box": [
+    0.0752,
+    0.0379,
+    0.4444,
+    0.0555
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b029-1.pdf",
+  "base": "b029",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C9",
+   "on_page": "Monthly returns for the last quarter are filed by the taxpayer.",
+   "before": "Monthly returns for the last quarter are filed by the taxpayer.",
+   "after": "",
+   "box": [
+    0.0561,
+    0.6699,
+    0.4993,
+    0.6828
+   ]
+  },
+  "notes": "one line of Hindi"
+ },
+ {
+  "file": "b029-2.pdf",
+  "base": "b029",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": "one line of Hindi"
+ },
+ {
+  "file": "b030-1.pdf",
+  "base": "b030",
+  "split": "blind",
+  "document": "invoice",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b030-2.pdf",
+  "base": "b030",
+  "split": "blind",
+  "document": "invoice",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C4",
+   "on_page": "3 March 2025",
+   "before": "3 March 2025",
+   "after": "3 January 2025",
+   "box": [
+    0.422,
+    0.1647,
+    0.5181,
+    0.1742
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b031-1.pdf",
+  "base": "b031",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b031-2.pdf",
+  "base": "b031",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "poor",
+  "change": {
+   "kind": "C2",
+   "on_page": "21,092.00",
+   "before": "21,092.00",
+   "after": "21,792.00",
+   "box": [
+    0.7782,
+    0.2383,
+    0.8516,
+    0.2491
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b032-1.pdf",
+  "base": "b032",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b032-2.pdf",
+  "base": "b032",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C4",
+   "on_page": "13 August 2024",
+   "before": "13 August 2024",
+   "after": "13 September 2024",
+   "box": [
+    0.7203,
+    0.1322,
+    0.8444,
+    0.1442
+   ]
+  },
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b033-2.pdf",
+  "base": "b033",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (band)"
+ },
+ {
+  "file": "b034-1.pdf",
+  "base": "b034",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": "diagonal watermark behind text"
+ },
+ {
+  "file": "b035-1.pdf",
+  "base": "b035",
+  "split": "blind",
+  "document": "invoice",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C3",
+   "on_page": "lakh",
+   "before": "lakh",
+   "after": "crore",
+   "box": [
+    0.3556,
+    0.5518,
+    0.3804,
+    0.5601
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b035-2.pdf",
+  "base": "b035",
+  "split": "blind",
+  "document": "invoice",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b036-1.pdf",
+  "base": "b036",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C7",
+   "on_page": "cannot be treated",
+   "before": "cannot be treated",
+   "after": "can be treated",
+   "box": [
+    0.2088,
+    0.3218,
+    0.3717,
+    0.3299
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b036-2.pdf",
+  "base": "b036",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b037-1.pdf",
+  "base": "b037",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C7",
+   "on_page": "not available",
+   "before": "not available",
+   "after": "available",
+   "box": [
+    0.2845,
+    0.662,
+    0.401,
+    0.6697
+   ]
+  },
+  "notes": "one line of Gujarati"
+ },
+ {
+  "file": "b037-2.pdf",
+  "base": "b037",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "one line of Gujarati"
+ },
+ {
+  "file": "b038-1.pdf",
+  "base": "b038",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b038-2.pdf",
+  "base": "b038",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C6",
+   "on_page": "Quillon Merchant Bank",
+   "before": "Quillon Merchant Bank",
+   "after": "Ostara Urban Bank",
+   "box": [
+    0.6662,
+    0.1563,
+    0.8362,
+    0.1666
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b039-1.pdf",
+  "base": "b039",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 4,
+  "quality": "average",
+  "change": {
+   "kind": "C7",
+   "on_page": "overdue",
+   "before": "overdue",
+   "after": "regular",
+   "box": [
+    0.7752,
+    0.2657,
+    0.8346,
+    0.275
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b039-2.pdf",
+  "base": "b039",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 4,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b040-1.pdf",
+  "base": "b040",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C9",
+   "on_page": "The average balance kept during 2023-24 was Rs. 45.27 lakh approximately.",
+   "before": "The average balance kept during 2023-24 was Rs. 45.27 lakh approximately.",
+   "after": "",
+   "box": [
+    0.0812,
+    0.2808,
+    0.7046,
+    0.2967
+   ]
+  },
+  "notes": "diagonal watermark behind text"
+ },
+ {
+  "file": "b040-2.pdf",
+  "base": "b040",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "diagonal watermark behind text"
+ },
+ {
+  "file": "b041-1.pdf",
+  "base": "b041",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 3,
+  "quality": "poor",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Turnover for the current half year: Rs. 16.55 crore",
+   "box": [
+    0.5084,
+    0.1221,
+    0.9077,
+    0.1355
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b041-2.pdf",
+  "base": "b041",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b042-1.pdf",
+  "base": "b042",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b043-1.pdf",
+  "base": "b043",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": {
+   "kind": "C2",
+   "on_page": "9,06,673.39",
+   "before": "9,06,673.39",
+   "after": "9,06,673.33",
+   "box": [
+    0.8601,
+    0.5698,
+    0.9373,
+    0.579
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b043-2.pdf",
+  "base": "b043",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b044-2.pdf",
+  "base": "b044",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": "two-column page"
+ },
+ {
+  "file": "b045-1.pdf",
+  "base": "b045",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": "white text on dark banner"
+ },
+ {
+  "file": "b045-2.pdf",
+  "base": "b045",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C7",
+   "on_page": "incurred a loss",
+   "before": "incurred a loss",
+   "after": "earned a profit",
+   "box": [
+    0.208,
+    0.3818,
+    0.3241,
+    0.4002
+   ]
+  },
+  "notes": "white text on dark banner"
+ },
+ {
+  "file": "b046-1.pdf",
+  "base": "b046",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 4,
+  "quality": "poor",
+  "change": null,
+  "notes": "two-column page"
+ },
+ {
+  "file": "b047-2.pdf",
+  "base": "b047",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": "one line of Hindi"
+ },
+ {
+  "file": "b048-1.pdf",
+  "base": "b048",
+  "split": "blind",
+  "document": "invoice",
+  "template": 4,
+  "quality": "poor",
+  "change": null,
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b048-2.pdf",
+  "base": "b048",
+  "split": "blind",
+  "document": "invoice",
+  "template": 4,
+  "quality": "poor",
+  "change": {
+   "kind": "C6",
+   "on_page": "Trimurli Trade Bank,",
+   "before": "Trimurli Trade Bank,",
+   "after": "Bluefern Commercial Bank,",
+   "box": [
+    0.7451,
+    0.3606,
+    0.8828,
+    0.3699
+   ]
+  },
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b049-1.pdf",
+  "base": "b049",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b049-2.pdf",
+  "base": "b049",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "average",
+  "change": {
+   "kind": "C9",
+   "on_page": "Transactions, statement issued on 8 August 2025",
+   "before": "Transactions, statement issued on 8 August 2025",
+   "after": "",
+   "box": [
+    0.061,
+    0.1538,
+    0.5023,
+    0.1697
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b050-2.pdf",
+  "base": "b050",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 5,
+  "quality": "average",
+  "change": null,
+  "notes": "dense table"
+ },
+ {
+  "file": "b051-2.pdf",
+  "base": "b051",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 5,
+  "quality": "good",
+  "change": null,
+  "notes": "dense table"
+ },
+ {
+  "file": "b052-1.pdf",
+  "base": "b052",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b052-2.pdf",
+  "base": "b052",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C7",
+   "on_page": "not registered",
+   "before": "not registered",
+   "after": "registered",
+   "box": [
+    0.1589,
+    0.5336,
+    0.2532,
+    0.5445
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b053-1.pdf",
+  "base": "b053",
+  "split": "blind",
+  "document": "invoice",
+  "template": 5,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b053-2.pdf",
+  "base": "b053",
+  "split": "blind",
+  "document": "invoice",
+  "template": 5,
+  "quality": "good",
+  "change": {
+   "kind": "C9",
+   "on_page": "34 16/06/2025 Sonpura TR6377 97,396.46 25,052.54 1,22,449.00",
+   "before": "34 |16/06/2025 Sonpura TR6377 97,396.46 25,052.54 1,22,449.00",
+   "after": "",
+   "box": [
+    0.0634,
+    0.7143,
+    0.9492,
+    0.7267
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b054-1.pdf",
+  "base": "b054",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 5,
+  "quality": "good",
+  "change": null,
+  "notes": "one line of Hindi"
+ },
+ {
+  "file": "b054-2.pdf",
+  "base": "b054",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 5,
+  "quality": "good",
+  "change": {
+   "kind": "C2",
+   "on_page": "2,37,666.77",
+   "before": "2,37,666.77",
+   "after": "8,37,666.77",
+   "box": [
+    0.8791,
+    0.5914,
+    0.9472,
+    0.5995
+   ]
+  },
+  "notes": "one line of Hindi"
+ },
+ {
+  "file": "b055-1.pdf",
+  "base": "b055",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b055-2.pdf",
+  "base": "b055",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C6",
+   "on_page": "Vihaan Solvankar",
+   "before": "Vihaan Solvankar",
+   "after": "Jatin Kothariya",
+   "box": [
+    0.1306,
+    0.1699,
+    0.2403,
+    0.1779
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b056-2.pdf",
+  "base": "b056",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 5,
+  "quality": "good",
+  "change": null,
+  "notes": "dense table; handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b057-1.pdf",
+  "base": "b057",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark banner"
+ },
+ {
+  "file": "b058-1.pdf",
+  "base": "b058",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C2",
+   "on_page": "10,846.08",
+   "before": "10,846.08",
+   "after": "10,846.05",
+   "box": [
+    0.849,
+    0.3443,
+    0.9242,
+    0.36
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b058-2.pdf",
+  "base": "b058",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b059-1.pdf",
+  "base": "b059",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "one line of Hindi"
+ },
+ {
+  "file": "b060-2.pdf",
+  "base": "b060",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b061-1.pdf",
+  "base": "b061",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b061-2.pdf",
+  "base": "b061",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "The bank waives all charges on this facility.",
+   "box": [
+    0.1251,
+    0.6958,
+    0.4729,
+    0.7075
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b062-1.pdf",
+  "base": "b062",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b062-2.pdf",
+  "base": "b062",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C7",
+   "on_page": "approved",
+   "before": "approved",
+   "after": "rejected",
+   "box": [
+    0.2601,
+    0.4466,
+    0.3194,
+    0.4554
+   ]
+  },
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b063-1.pdf",
+  "base": "b063",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b063-2.pdf",
+  "base": "b063",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "poor",
+  "change": {
+   "kind": "C4",
+   "on_page": "14/05/2024",
+   "before": "14/05/2024",
+   "after": "14/12/2024",
+   "box": [
+    0.0623,
+    0.3601,
+    0.1341,
+    0.3684
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b064-1.pdf",
+  "base": "b064",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C1",
+   "on_page": "2.96",
+   "before": "2.96",
+   "after": "8.14",
+   "box": [
+    0.4111,
+    0.4968,
+    0.4395,
+    0.5045
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b064-2.pdf",
+  "base": "b064",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b065-1.pdf",
+  "base": "b065",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "round rubber stamp"
+ },
+ {
+  "file": "b066-1.pdf",
+  "base": "b066",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C7",
+   "on_page": "can be",
+   "before": "can be",
+   "after": "cannot be",
+   "box": [
+    0.1883,
+    0.5451,
+    0.2337,
+    0.5544
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b066-2.pdf",
+  "base": "b066",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b067-1.pdf",
+  "base": "b067",
+  "split": "blind",
+  "document": "invoice",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C2",
+   "on_page": "72,565.80",
+   "before": "72,565.80",
+   "after": "70,565.80",
+   "box": [
+    0.867,
+    0.3587,
+    0.9338,
+    0.3686
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b067-2.pdf",
+  "base": "b067",
+  "split": "blind",
+  "document": "invoice",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b068-1.pdf",
+  "base": "b068",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b068-2.pdf",
+  "base": "b068",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C5",
+   "on_page": "LMUXK5192S",
+   "before": "LMUXK5192S",
+   "after": "LMUXE5185H",
+   "box": [
+    0.651,
+    0.1197,
+    0.7359,
+    0.1275
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b069-1.pdf",
+  "base": "b069",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b069-2.pdf",
+  "base": "b069",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Average monthly balance: Rs. 3.80 lakh",
+   "box": [
+    0.0985,
+    0.1361,
+    0.4192,
+    0.1462
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b070-1.pdf",
+  "base": "b070",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 5,
+  "quality": "poor",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b070-2.pdf",
+  "base": "b070",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 5,
+  "quality": "poor",
+  "change": {
+   "kind": "C3",
+   "on_page": "lakh",
+   "before": "lakh",
+   "after": "crore",
+   "box": [
+    0.2774,
+    0.7623,
+    0.3016,
+    0.7702
+   ]
+  },
+  "notes": "handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b071-1.pdf",
+  "base": "b071",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C6",
+   "on_page": "Bhavrik Tool Room and Sons,",
+   "before": "Bhavrik Tool Room and Sons,",
+   "after": "Dhruvista Tool Room and Sons,",
+   "box": [
+    0.3132,
+    0.1629,
+    0.5551,
+    0.1751
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b071-2.pdf",
+  "base": "b071",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b072-1.pdf",
+  "base": "b072",
+  "split": "blind",
+  "document": "invoice",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b072-2.pdf",
+  "base": "b072",
+  "split": "blind",
+  "document": "invoice",
+  "template": 3,
+  "quality": "poor",
+  "change": {
+   "kind": "C7",
+   "on_page": "excluded from",
+   "before": "excluded from",
+   "after": "included in",
+   "box": [
+    0.229,
+    0.5177,
+    0.3323,
+    0.5274
+   ]
+  },
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b073-1.pdf",
+  "base": "b073",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b073-2.pdf",
+  "base": "b073",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C5",
+   "on_page": "KT7607",
+   "before": "KT7607",
+   "after": "KE5607",
+   "box": [
+    0.1489,
+    0.1368,
+    0.2011,
+    0.1454
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b074-1.pdf",
+  "base": "b074",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b074-2.pdf",
+  "base": "b074",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C2",
+   "on_page": "6,439.30",
+   "before": "6,439.30",
+   "after": "6,039.30",
+   "box": [
+    0.8771,
+    0.2814,
+    0.9353,
+    0.2907
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b075-1.pdf",
+  "base": "b075",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C3",
+   "on_page": "crore",
+   "before": "crore",
+   "after": "lakh",
+   "box": [
+    0.3524,
+    0.285,
+    0.3905,
+    0.2917
+   ]
+  },
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b075-2.pdf",
+  "base": "b075",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b076-1.pdf",
+  "base": "b076",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b076-2.pdf",
+  "base": "b076",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Refund of Rs. 4,55,847.85 sanctioned on 17 May 2025",
+   "box": [
+    0.1998,
+    0.8945,
+    0.6103,
+    0.9069
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b077-1.pdf",
+  "base": "b077",
+  "split": "blind",
+  "document": "invoice",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b078-1.pdf",
+  "base": "b078",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b078-2.pdf",
+  "base": "b078",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "28 November 2025 Cash deposit Rs. 3,51,243.14 credited",
+   "box": [
+    0.2706,
+    0.8482,
+    0.7386,
+    0.8604
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b079-1.pdf",
+  "base": "b079",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b079-2.pdf",
+  "base": "b079",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C3",
+   "on_page": "crore",
+   "before": "crore",
+   "after": "lakh",
+   "box": [
+    0.5712,
+    0.3406,
+    0.6111,
+    0.3475
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b080-1.pdf",
+  "base": "b080",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C1",
+   "on_page": "1.22",
+   "before": "1.22",
+   "after": "0.78",
+   "box": [
+    0.3702,
+    0.6209,
+    0.3879,
+    0.6283
+   ]
+  },
+  "notes": "one line of Gujarati"
+ },
+ {
+  "file": "b080-2.pdf",
+  "base": "b080",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "one line of Gujarati"
+ },
+ {
+  "file": "b081-1.pdf",
+  "base": "b081",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b081-2.pdf",
+  "base": "b081",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": {
+   "kind": "C5",
+   "on_page": "27JMMXY3250L3Z2",
+   "before": "27JMMXY3250L3Z2",
+   "after": "27JMMXY3255L3Z2",
+   "box": [
+    0.1458,
+    0.1026,
+    0.2725,
+    0.1114
+   ]
+  },
+  "notes": "handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b082-1.pdf",
+  "base": "b082",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "box rubber stamp over printed text"
+ },
+ {
+  "file": "b082-2.pdf",
+  "base": "b082",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C9",
+   "on_page": "Recovery of the staff loan is still pending this month.",
+   "before": "Recovery of the staff loan is still pending this month.",
+   "after": "",
+   "box": [
+    0.0667,
+    0.5533,
+    0.4621,
+    0.5656
+   ]
+  },
+  "notes": "box rubber stamp over printed text"
+ },
+ {
+  "file": "b083-1.pdf",
+  "base": "b083",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 5,
+  "quality": "poor",
+  "change": {
+   "kind": "C5",
+   "on_page": "KD2719",
+   "before": "KD2719",
+   "after": "LF2719",
+   "box": [
+    0.4492,
+    0.3945,
+    0.5,
+    0.4031
+   ]
+  },
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b083-2.pdf",
+  "base": "b083",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 5,
+  "quality": "poor",
+  "change": null,
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b084-1.pdf",
+  "base": "b084",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "white text on dark banner"
+ },
+ {
+  "file": "b085-1.pdf",
+  "base": "b085",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b086-2.pdf",
+  "base": "b086",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b087-1.pdf",
+  "base": "b087",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b087-2.pdf",
+  "base": "b087",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "poor",
+  "change": {
+   "kind": "C9",
+   "on_page": "Physical verification of the premises was unsuccessful on the last visit.",
+   "before": "Physical verification of the premises was unsuccessful on the last visit.",
+   "after": "",
+   "box": [
+    0.0507,
+    0.5902,
+    0.5719,
+    0.6079
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b088-1.pdf",
+  "base": "b088",
+  "split": "blind",
+  "document": "invoice",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "diagonal watermark behind text"
+ },
+ {
+  "file": "b088-2.pdf",
+  "base": "b088",
+  "split": "blind",
+  "document": "invoice",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C9",
+   "on_page": "Due date : 5 April 2023",
+   "before": "Due date : 5 April 2023",
+   "after": "",
+   "box": [
+    0.5538,
+    0.1066,
+    0.7734,
+    0.1192
+   ]
+  },
+  "notes": "diagonal watermark behind text"
+ },
+ {
+  "file": "b089-1.pdf",
+  "base": "b089",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "diagonal watermark behind text"
+ },
+ {
+  "file": "b090-1.pdf",
+  "base": "b090",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C4",
+   "on_page": "05-06-2026",
+   "before": "05-06-2026",
+   "after": "05-06-2024",
+   "box": [
+    0.719,
+    0.1128,
+    0.7954,
+    0.1211
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b090-2.pdf",
+  "base": "b090",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b091-1.pdf",
+  "base": "b091",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": "round rubber stamp over printed text; shadow (edge)"
+ },
+ {
+  "file": "b092-1.pdf",
+  "base": "b092",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C5",
+   "on_page": "TN/188/2023",
+   "before": "TN/188/2023",
+   "after": "TN/198/2023",
+   "box": [
+    0.1484,
+    0.1374,
+    0.2347,
+    0.146
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b092-2.pdf",
+  "base": "b092",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b093-1.pdf",
+  "base": "b093",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": {
+   "kind": "C1",
+   "on_page": "14,91,213.15",
+   "before": "14,91,213.15",
+   "after": "36,31,496.25",
+   "box": [
+    0.8576,
+    0.5633,
+    0.9399,
+    0.5721
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b093-2.pdf",
+  "base": "b093",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b094-1.pdf",
+  "base": "b094",
+  "split": "blind",
+  "document": "invoice",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "This bill has been settled in full.",
+   "box": [
+    0.0787,
+    0.6833,
+    0.3141,
+    0.6932
+   ]
+  },
+  "notes": "box rubber stamp over printed text"
+ },
+ {
+  "file": "b094-2.pdf",
+  "base": "b094",
+  "split": "blind",
+  "document": "invoice",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "box rubber stamp over printed text"
+ },
+ {
+  "file": "b095-1.pdf",
+  "base": "b095",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b095-2.pdf",
+  "base": "b095",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "poor",
+  "change": {
+   "kind": "C3",
+   "on_page": "lakh",
+   "before": "lakh",
+   "after": "crore",
+   "box": [
+    0.5335,
+    0.3889,
+    0.5663,
+    0.3993
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b096-1.pdf",
+  "base": "b096",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b096-2.pdf",
+  "base": "b096",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C1",
+   "on_page": "2,23,891",
+   "before": "2,23,891",
+   "after": "7,05,133",
+   "box": [
+    0.447,
+    0.3618,
+    0.5094,
+    0.3723
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b097-1.pdf",
+  "base": "b097",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b097-2.pdf",
+  "base": "b097",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C3",
+   "on_page": "lakh",
+   "before": "lakh",
+   "after": "crore",
+   "box": [
+    0.4305,
+    0.5938,
+    0.4643,
+    0.6011
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b098-1.pdf",
+  "base": "b098",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b098-2.pdf",
+  "base": "b098",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C1",
+   "on_page": "6.44",
+   "before": "6.44",
+   "after": "27.78",
+   "box": [
+    0.6923,
+    0.3788,
+    0.7238,
+    0.3902
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b099-1.pdf",
+  "base": "b099",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Special incentive of Rs. 61,291.21 paid in cash",
+   "box": [
+    0.5401,
+    0.4973,
+    0.9165,
+    0.51
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b099-2.pdf",
+  "base": "b099",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b100-1.pdf",
+  "base": "b100",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (corner)"
+ },
+ {
+  "file": "b101-1.pdf",
+  "base": "b101",
+  "split": "blind",
+  "document": "invoice",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b101-2.pdf",
+  "base": "b101",
+  "split": "blind",
+  "document": "invoice",
+  "template": 3,
+  "quality": "average",
+  "change": {
+   "kind": "C3",
+   "on_page": "Lakh",
+   "before": "Lakh",
+   "after": "Crore",
+   "box": [
+    0.1659,
+    0.445,
+    0.199,
+    0.4538
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b102-1.pdf",
+  "base": "b102",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b102-2.pdf",
+  "base": "b102",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C9",
+   "on_page": "(c) The concern does not satisfy the minimum turnover condition of the tender.",
+   "before": "(c) The concern does not Satisfy the minimum turnover condition of the tender.",
+   "after": "",
+   "box": [
+    0.0661,
+    0.5008,
+    0.6163,
+    0.5157
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b103-1.pdf",
+  "base": "b103",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "round rubber stamp over printed text"
+ },
+ {
+  "file": "b104-1.pdf",
+  "base": "b104",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 5,
+  "quality": "poor",
+  "change": null,
+  "notes": "one line of Hindi"
+ },
+ {
+  "file": "b104-2.pdf",
+  "base": "b104",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 5,
+  "quality": "poor",
+  "change": {
+   "kind": "C6",
+   "on_page": "Nilvera Ceramics Private Limited",
+   "before": "Nilvera Ceramics Private Limited",
+   "after": "Tiraksh Ceramics Private Limited",
+   "box": [
+    0.0437,
+    0.032,
+    0.319,
+    0.0441
+   ]
+  },
+  "notes": "one line of Hindi"
+ },
+ {
+  "file": "b105-1.pdf",
+  "base": "b105",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C4",
+   "on_page": "10/08/2025",
+   "before": "10/08/2025",
+   "after": "08/08/2025",
+   "box": [
+    0.2672,
+    0.4968,
+    0.3495,
+    0.5058
+   ]
+  },
+  "notes": "one line of Gujarati"
+ },
+ {
+  "file": "b105-2.pdf",
+  "base": "b105",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": "one line of Gujarati"
+ },
+ {
+  "file": "b106-1.pdf",
+  "base": "b106",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b107-1.pdf",
+  "base": "b107",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C7",
+   "on_page": "opted out of",
+   "before": "opted out of",
+   "after": "opted into",
+   "box": [
+    0.4209,
+    0.3913,
+    0.5197,
+    0.4045
+   ]
+  },
+  "notes": "box rubber stamp"
+ },
+ {
+  "file": "b107-2.pdf",
+  "base": "b107",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "box rubber stamp"
+ },
+ {
+  "file": "b108-1.pdf",
+  "base": "b108",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 4,
+  "quality": "average",
+  "change": null,
+  "notes": "two-column page"
+ },
+ {
+  "file": "b109-1.pdf",
+  "base": "b109",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C9",
+   "on_page": "Revanto Tool Room Private Limited",
+   "before": "Revanto Tool Room Private Limited",
+   "after": "",
+   "box": [
+    0.6311,
+    0.0417,
+    0.9286,
+    0.0523
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b109-2.pdf",
+  "base": "b109",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b110-1.pdf",
+  "base": "b110",
+  "split": "blind",
+  "document": "invoice",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "one line of Hindi"
+ },
+ {
+  "file": "b111-1.pdf",
+  "base": "b111",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b111-2.pdf",
+  "base": "b111",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C3",
+   "on_page": "lakh",
+   "before": "lakh",
+   "after": "crore",
+   "box": [
+    0.6064,
+    0.3006,
+    0.6427,
+    0.3083
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b112-2.pdf",
+  "base": "b112",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen circle"
+ },
+ {
+  "file": "b113-2.pdf",
+  "base": "b113",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "fold lines; shadow (corner)"
+ },
+ {
+  "file": "b114-2.pdf",
+  "base": "b114",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "diagonal watermark behind text"
+ },
+ {
+  "file": "b115-1.pdf",
+  "base": "b115",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C9",
+   "on_page": "1 2024-25 1,07,74,065 1,00,19,881",
+   "before": "1 2024-25 1,07,74,065 1,00,19,881",
+   "after": "",
+   "box": [
+    0.1228,
+    0.3054,
+    0.8923,
+    0.3186
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b115-2.pdf",
+  "base": "b115",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b116-1.pdf",
+  "base": "b116",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": "two-column page"
+ },
+ {
+  "file": "b117-1.pdf",
+  "base": "b117",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C6",
+   "on_page": "Meenal Patrawal",
+   "before": "Meenal Patrawal",
+   "after": "Chirag Patrawal",
+   "box": [
+    0.8117,
+    0.8041,
+    0.926,
+    0.814
+   ]
+  },
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b117-2.pdf",
+  "base": "b117",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b118-2.pdf",
+  "base": "b118",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": "one line of Gujarati"
+ },
+ {
+  "file": "b119-1.pdf",
+  "base": "b119",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b119-2.pdf",
+  "base": "b119",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C6",
+   "on_page": "Meenal Kothariya",
+   "before": "Meenal Kothariya",
+   "after": "Tarini Kothariya",
+   "box": [
+    0.753,
+    0.5338,
+    0.909,
+    0.5455
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b120-1.pdf",
+  "base": "b120",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b120-2.pdf",
+  "base": "b120",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C5",
+   "on_page": "LN238772",
+   "before": "LN238772",
+   "after": "LN268072",
+   "box": [
+    0.3956,
+    0.1933,
+    0.4755,
+    0.2031
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b121-1.pdf",
+  "base": "b121",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b121-2.pdf",
+  "base": "b121",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": {
+   "kind": "C6",
+   "on_page": "Urmila Patrawal,",
+   "before": "Urmila Patrawal,",
+   "after": "Paresh Patrawal,",
+   "box": [
+    0.5458,
+    0.226,
+    0.6824,
+    0.2458
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b122-1.pdf",
+  "base": "b122",
+  "split": "blind",
+  "document": "invoice",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "diagonal watermark behind text; fold lines"
+ },
+ {
+  "file": "b123-1.pdf",
+  "base": "b123",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "average",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "An extra limit of Rs. 53.55 lakh has been approved.",
+   "box": [
+    0.1271,
+    0.5057,
+    0.5385,
+    0.52
+   ]
+  },
+  "notes": "diagonal watermark behind text"
+ },
+ {
+  "file": "b123-2.pdf",
+  "base": "b123",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": "diagonal watermark behind text"
+ },
+ {
+  "file": "b124-1.pdf",
+  "base": "b124",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "shadow (band)"
+ },
+ {
+  "file": "b125-1.pdf",
+  "base": "b125",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 4,
+  "quality": "poor",
+  "change": null,
+  "notes": "round rubber stamp"
+ },
+ {
+  "file": "b125-2.pdf",
+  "base": "b125",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 4,
+  "quality": "poor",
+  "change": {
+   "kind": "C5",
+   "on_page": "97283237589501",
+   "before": "97283237589501",
+   "after": "27286217519501",
+   "box": [
+    0.6212,
+    0.4005,
+    0.7524,
+    0.4104
+   ]
+  },
+  "notes": "round rubber stamp"
+ },
+ {
+  "file": "b126-1.pdf",
+  "base": "b126",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b126-2.pdf",
+  "base": "b126",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C2",
+   "on_page": "4.11",
+   "before": "4.11",
+   "after": "41.1",
+   "box": [
+    0.4368,
+    0.4981,
+    0.4626,
+    0.5052
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b127-1.pdf",
+  "base": "b127",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": "box rubber stamp over printed text; white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b128-1.pdf",
+  "base": "b128",
+  "split": "blind",
+  "document": "gst_certificate",
+  "template": 4,
+  "quality": "poor",
+  "change": null,
+  "notes": "two-column page"
+ },
+ {
+  "file": "b129-2.pdf",
+  "base": "b129",
+  "split": "blind",
+  "document": "turnover_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (corner); round rubber stamp"
+ },
+ {
+  "file": "b130-1.pdf",
+  "base": "b130",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b130-2.pdf",
+  "base": "b130",
+  "split": "blind",
+  "document": "salary_slip",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C1",
+   "on_page": "1,600.00",
+   "before": "1,600.00",
+   "after": "2,843.00",
+   "box": [
+    0.7938,
+    0.2668,
+    0.8634,
+    0.2779
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b131-1.pdf",
+  "base": "b131",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C2",
+   "on_page": "8,81,099.08",
+   "before": "8,81,099.08",
+   "after": "8,31,099.08",
+   "box": [
+    0.7908,
+    0.2608,
+    0.8948,
+    0.2702
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b131-2.pdf",
+  "base": "b131",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b132-2.pdf",
+  "base": "b132",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen circle; fold lines"
+ },
+ {
+  "file": "b133-1.pdf",
+  "base": "b133",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "round rubber stamp"
+ },
+ {
+  "file": "b133-2.pdf",
+  "base": "b133",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C4",
+   "on_page": "13/04/2023",
+   "before": "13/04/2023",
+   "after": "14/04/2023",
+   "box": [
+    0.4275,
+    0.4959,
+    0.5109,
+    0.5047
+   ]
+  },
+  "notes": "round rubber stamp"
+ },
+ {
+  "file": "b134-1.pdf",
+  "base": "b134",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 5,
+  "quality": "poor",
+  "change": {
+   "kind": "C4",
+   "on_page": "3 December 2024,",
+   "before": "3 December 2024,",
+   "after": "3 January 2024,",
+   "box": [
+    0.4129,
+    0.053,
+    0.5298,
+    0.0627
+   ]
+  },
+  "notes": "round rubber stamp over printed text"
+ },
+ {
+  "file": "b134-2.pdf",
+  "base": "b134",
+  "split": "blind",
+  "document": "bank_letter",
+  "template": 5,
+  "quality": "poor",
+  "change": null,
+  "notes": "round rubber stamp over printed text"
+ },
+ {
+  "file": "b135-1.pdf",
+  "base": "b135",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C3",
+   "on_page": "lakh",
+   "before": "lakh",
+   "after": "crore",
+   "box": [
+    0.2941,
+    0.556,
+    0.3214,
+    0.5643
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b135-2.pdf",
+  "base": "b135",
+  "split": "blind",
+  "document": "bank_statement",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ }
+]

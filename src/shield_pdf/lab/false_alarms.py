@@ -153,5 +153,5 @@ def run(which: str) -> None:
             writer.writeheader()
             writer.writerows(lines)
     Path(f"results/real_scans_{which}.json").write_text(
-        json.dumps(summary, indent=1) + "\n", encoding="utf-8"
+        json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n"
     )

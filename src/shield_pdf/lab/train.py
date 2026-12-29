@@ -166,7 +166,7 @@ def save(scorer: scoring.Logistic, about: dict) -> None:
         "about": about,
     }
     text = json.dumps(data, indent=1) + "\n"
-    scoring.MODEL_FILE.write_text(text, encoding="utf-8")
+    scoring.MODEL_FILE.write_text(text, encoding="utf-8", newline="\n")
     scoring.load.cache_clear()
 
 
@@ -232,4 +232,5 @@ def fit_all(answers: list[dict], every: dict[str, FileRead]) -> None:
     }
     save(chosen, about)
     RESULTS.parent.mkdir(exist_ok=True)
-    RESULTS.write_text(json.dumps({"about": about, "models": results}, indent=1) + "\n")
+    text = json.dumps({"about": about, "models": results}, indent=1) + "\n"
+    RESULTS.write_text(text, encoding="utf-8", newline="\n")

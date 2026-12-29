@@ -1,0 +1,12 @@
+[project]
+name = "shield-blind"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fpdf2>=2.9.0",
+    "numpy>=2.6.0",
+    "pillow>=13.0.0",
+    "pypdf>=7.4.2",
+    "pypdfium2>=5.16.1",
+    "tesserocr>=2.13.0",
+]

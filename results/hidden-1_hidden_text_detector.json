@@ -1,0 +1,60 @@
+{
+ "bad files flagged": [
+  12,
+  12
+ ],
+ "honest files flagged": [
+  0,
+  12
+ ],
+ "flags": {
+  "h01.pdf": [],
+  "h02.pdf": [
+   "Text positioned outside the page"
+  ],
+  "h03.pdf": [],
+  "h04.pdf": [],
+  "h05.pdf": [],
+  "h06.pdf": [],
+  "h07.pdf": [
+   "Text in invisible render mode (mode 3)"
+  ],
+  "h08.pdf": [
+   "Text in invisible render mode (mode 3)"
+  ],
+  "h09.pdf": [
+   "Text not visible in the rendered page"
+  ],
+  "h10.pdf": [
+   "Text not visible in the rendered page"
+  ],
+  "h11.pdf": [],
+  "h12.pdf": [],
+  "h13.pdf": [],
+  "h14.pdf": [
+   "Text positioned outside the page"
+  ],
+  "h15.pdf": [
+   "Transparent text"
+  ],
+  "h16.pdf": [],
+  "h17.pdf": [
+   "Sub-legible font size"
+  ],
+  "h18.pdf": [
+   "Transparent text"
+  ],
+  "h19.pdf": [],
+  "h20.pdf": [
+   "Sub-legible font size"
+  ],
+  "h21.pdf": [
+   "Text not visible in the rendered page"
+  ],
+  "h22.pdf": [
+   "Text not visible in the rendered page"
+  ],
+  "h23.pdf": [],
+  "h24.pdf": []
+ }
+}

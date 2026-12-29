@@ -56,3 +56,20 @@ def test_text_in_a_script_that_ocr_cannot_read_is_never_serious():
     model = scoring.load()
     found = decide.judge(clued, model.score(clued), model.cutoffs, 1)
     assert found.level is Result.LOOK
+
+
+@pytest.mark.parametrize(
+    ("stored", "seen"),
+    [
+        ("The client is not eligible", "The client is eligible"),
+        ("The client can", "The client cannot"),
+        ("Interest of 41.1 paid", "Interest of 4.11 paid"),
+    ],
+)
+def test_a_lost_not_and_a_moved_point_are_serious(stored, seen):
+    assert judged(stored, seen).level is Result.SERIOUS
+
+
+def test_a_whole_different_word_needs_a_look():
+    found = judged("Payable to Tarini Kothariya", "Payable to Meenal Kothariya")
+    assert found is not None and found.stored == "Tarini"

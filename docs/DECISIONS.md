@@ -16,3 +16,7 @@ Small choices, and why. Newest at the bottom.
 | 29 Dec 2026 | The cut-offs come from a trade-off: one false alarm costs as much as five missed "serious" marks | A fixed limit of 2% landed on a cliff, where a small step halved the catches |
 | 29 Dec 2026 | 100 more real scans, collected after the fixes | The first 100 showed mistakes that I then fixed, so they can't give the published number |
 | 29 Dec 2026 | The program asks Windows not to slow it down | Windows kept it on the slow cores, and one reading took 29 seconds instead of 4 to 5 |
+| 29 Dec 2026 | After blind test 1: "not available" against "available", a moved decimal point and a whole different word are caught by fixed rules | Blind test 1 missed 8 of 10 names and 8 of 10 meanings. A different word is only "needs a look", because old scans do this too |
+| 29 Dec 2026 | A second blind set for the fixed version, and no third one | After a fix, the old files can't give a fair number. Testing again and again until the score looks good would make it worthless |
+| 29 Dec 2026 | An honest file marked "serious" counts as a false alarm, even when its stored value is truly wrong | It is the stricter way to count. The other number is reported beside it |
+| 29 Dec 2026 | The real-scan files and blind PDFs aren't in Git, only their hashes | The real ones belong to others, and the blind ones are 160 MB |

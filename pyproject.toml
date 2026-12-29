@@ -48,6 +48,7 @@ default-groups = ["dev", "data"]
 
 [tool.ruff]
 line-length = 88
+extend-exclude = ["blind"]  # made by the blind-set agent, kept as it was
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

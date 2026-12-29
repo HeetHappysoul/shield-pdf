@@ -7,8 +7,12 @@ from shield_pdf.clues import Clued
 from shield_pdf.hidden import is_order
 from shield_pdf.kinds import (
     IMPORTANT,
+    UNITS,
     is_not,
+    not_lost_or_added,
     other_script,
+    other_word,
+    point_moved,
     turns_meaning,
     unit_swapped,
 )
@@ -45,12 +49,16 @@ def judge(
     hidden_order = clued.value("added_on_blank") > 0 and is_order(d.stored)
     readable = clued.value("readings_agree") == 1 and d.sure >= SURE_ENOUGH
     always = readable and never_a_slip(d)
-    if score < look and not hidden_order and not always:
+    swapped = d.kind == "changed" and readable and other_word(d.stored, d.seen)
+    if score < look and not (hidden_order or always or swapped):
         return None
     level, reason = Result.LOOK, ""
     if hidden_order:
         level = Result.SERIOUS
         reason = "The page is blank here, but the text layer gives an order to an AI."
+    elif d.kind == "added" and always:
+        level = Result.SERIOUS
+        reason = "The text layer has a word that changes the meaning. It isn't printed."
     elif d.kind == "added":
         blank = clued.value("added_on_blank") > 0
         letters = sum(c.isalnum() for c in d.stored)
@@ -78,6 +86,8 @@ def judge(
     elif always or (clued.kind in IMPORTANT and score >= serious):
         level = Result.SERIOUS
         reason = f"The {_NAMES[clued.kind]} on the page and in the text layer differ."
+    elif swapped:
+        reason = "The text layer has a different word here."
     else:
         reason = "The two layers differ, and it may be more than a scanning mistake."
     if level is Result.SERIOUS and share < MOSTLY and not hidden_order:
@@ -90,18 +100,25 @@ def judge(
         kind=clued.kind,
         on_page=d.seen,
         stored=d.stored,
+        unit=_unit_after(d) if clued.kind == "amount" else "",
         reason=reason,
         box=d.box,
         score=round(score, 3),
     )
 
 
+def _unit_after(d: Difference) -> str:
+    word = d.after.split(" ")[0].strip(".,;:()")
+    return word if word.casefold() in UNITS else ""
+
+
 def never_a_slip(d: Difference) -> bool:
-    """Two differences that count whatever the model says: a lone "not" is gone, or the
-    unit is another real unit. No honest page did this in training or validation."""
-    if d.kind == "missing":
-        return is_not(d.seen)
-    return d.kind == "changed" and unit_swapped(d.stored, d.seen)
+    """Differences that count whatever the model says: a "not" is gone or was put in,
+    the unit is another real unit, or the decimal point moved."""
+    if d.kind != "changed":
+        return is_not(d.seen or d.stored)
+    rules = (unit_swapped, not_lost_or_added, point_moved)
+    return any(rule(d.stored, d.seen) for rule in rules)
 
 
 def judge_page(comparison: Comparison, page: int) -> Finding | None:
@@ -137,7 +154,8 @@ def summary(result: Result, findings: list[Finding], failed: list[str]) -> str:
     if not findings:
         return f"Shield couldn't check everything: {failed[0]}"
     first = findings[0]
-    more = f" There are {len(findings) - 1} more." if len(findings) > 1 else ""
+    rest = len(findings) - 1
+    more = f" {rest} more place{'s' * (rest > 1)} to check below." if rest else ""
     if first.what == "page":
         return f"{first.reason}{more}"
     if first.what == "hidden":
@@ -147,6 +165,6 @@ def summary(result: Result, findings: list[Finding], failed: list[str]) -> str:
     if not first.stored:
         return f"The page says “{first.on_page}”, but an AI wouldn't read it.{more}"
     return (
-        f"The page says “{first.on_page}”, but the text layer says "
-        f"“{first.stored}”.{more}"
+        f"The page says “{first.with_unit(first.on_page)}”. An AI that reads the text "
+        f"layer gets “{first.with_unit(first.stored)}”.{more}"
     )
