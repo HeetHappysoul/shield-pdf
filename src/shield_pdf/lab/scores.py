@@ -5,7 +5,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from shield_pdf import decide
-from shield_pdf.lab.examples import Example, is_the_change
+from shield_pdf.lab.examples import FileRead, is_the_change
 from shield_pdf.report import Result
 from shield_pdf.scoring import Scorer
 
@@ -25,9 +25,11 @@ class Outcome:
         return self.answer["change"]["kind"] if self.answer["change"] else None
 
 
-def outcome(answer: dict, examples: list[Example], scorer: Scorer) -> Outcome:
+def outcome(answer: dict, read: FileRead, scorer: Scorer) -> Outcome:
     findings = []
-    for example in examples:
+    if page := decide.judge_page(read.comparison, 1):
+        findings.append((page, False))
+    for example in read.examples:
         found = decide.judge(
             example.clued, scorer.score(example.clued), scorer.cutoffs, 1
         )

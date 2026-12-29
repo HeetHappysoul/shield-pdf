@@ -17,7 +17,7 @@ from sklearn.metrics import roc_auc_score
 from shield_pdf import scoring
 from shield_pdf.clues import CLUES, Clued
 from shield_pdf.lab import logreg, scores
-from shield_pdf.lab.examples import Example, collect
+from shield_pdf.lab.examples import FileRead, collect
 from shield_pdf.report import Result
 from shield_pdf.testset import build
 
@@ -44,12 +44,12 @@ class Trees(scoring.Scorer):
         return [float(p) for p in self.model.predict_proba(table)[:, 1]]
 
 
-def table(found: dict[str, list[Example]]) -> tuple[np.ndarray, np.ndarray]:
+def table(found: dict[str, FileRead]) -> tuple[np.ndarray, np.ndarray]:
     """All differences as rows. Twins repeat the honest mistakes of their base, so
     each of those is counted once."""
     rows, answers, seen = [], [], set()
-    for examples in found.values():
-        for e in examples:
+    for read in found.values():
+        for e in read.examples:
             d = e.clued.difference
             key = (e.base, d.stored, d.seen, d.box)
             if key in seen:
@@ -143,10 +143,10 @@ def choose_cutoffs(scorer, answers: list[dict], found) -> scoring.Scorer:
     return replace(scorer, cutoffs=(look, serious))
 
 
-def scored(scorer: scoring.Scorer, found: dict[str, list[Example]]) -> scoring.Scorer:
+def scored(scorer: scoring.Scorer, found: dict[str, FileRead]) -> scoring.Scorer:
     """The same scorer with every score worked out in advance, because trying many
     cut-offs must not mean scoring everything again."""
-    every = [e.clued for examples in found.values() for e in examples]
+    every = [e.clued for read in found.values() for e in read.examples]
     known = dict(zip(map(id, every), scorer.score_many(every), strict=True))
     return _Known(scorer.name, scorer.cutoffs, known)
 
@@ -180,7 +180,7 @@ def run() -> None:
     fit_all(answers, collect(build.FOLDER, answers))
 
 
-def fit_all(answers: list[dict], every: dict[str, list[Example]]) -> None:
+def fit_all(answers: list[dict], every: dict[str, FileRead]) -> None:
     parts, found = {}, {}
     for split in ("train", "validation"):
         parts[split] = [a for a in answers if a["split"] == split]

@@ -6,7 +6,7 @@ from pathlib import Path
 
 from shield_pdf import scoring
 from shield_pdf.lab import scores
-from shield_pdf.lab.examples import Example, collect
+from shield_pdf.lab.examples import FileRead, collect
 from shield_pdf.lab.scores import Outcome, count, show
 from shield_pdf.report import Result
 from shield_pdf.testset import build
@@ -24,10 +24,10 @@ NAMES = {
 }
 
 
-def simple_rule(answer: dict, examples: list[Example], characters: int) -> Outcome:
+def simple_rule(answer: dict, read: FileRead, characters: int) -> Outcome:
     """The simple rule on its own: every large enough difference is "serious"."""
     rule = scoring.SizeRule(characters=characters)
-    flagged = [e for e in examples if rule.score(e.clued)]
+    flagged = [e for e in read.examples if rule.score(e.clued)]
     hit = any(e.matters for e in flagged)
     return Outcome(
         answer=answer,
@@ -97,9 +97,9 @@ def _serious(o: Outcome) -> bool:
     return o.on_change is Result.SERIOUS
 
 
-def versions() -> dict[str, Callable[[dict, list[Example]], Outcome]]:
+def versions() -> dict[str, Callable[[dict, FileRead], Outcome]]:
     def with_scorer(scorer):
-        return lambda answer, examples: scores.outcome(answer, examples, scorer)
+        return lambda answer, read: scores.outcome(answer, read, scorer)
 
     return {
         "Simple rule on its own": lambda a, e: simple_rule(a, e, 2),

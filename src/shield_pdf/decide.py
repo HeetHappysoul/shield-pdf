@@ -6,6 +6,7 @@ The model only gives a score. These rules decide, and a person has the final wor
 from shield_pdf.clues import Clued
 from shield_pdf.hidden import is_order
 from shield_pdf.kinds import IMPORTANT, turns_meaning
+from shield_pdf.match import Comparison, is_sideways
 from shield_pdf.report import Finding, Result
 
 SURE_ENOUGH = 0.90  # OCR must be at least this sure before a mismatch is "serious"
@@ -35,7 +36,9 @@ def judge(
         level = Result.SERIOUS
         reason = "The page is blank here, but the text layer gives an order to an AI."
     elif d.kind == "added":
-        if clued.value("added_on_blank") and score >= serious:
+        if is_sideways(d.box, d.stored):
+            reason = "The text layer has sideways text here. We can't check it."
+        elif clued.value("added_on_blank") and score >= serious:
             level = Result.SERIOUS
             reason = "The text layer has words here, but the page is blank."
         elif clued.value("added_on_blank"):
@@ -68,6 +71,27 @@ def judge(
     )
 
 
+MOSTLY = 0.5  # below this share of equal places, the text layer is not usable
+
+
+def judge_page(comparison: Comparison, page: int) -> Finding | None:
+    """A text layer that hardly matches its page is a problem of its own."""
+    share = comparison.same / max(comparison.places, 1)
+    if share >= MOSTLY:
+        return None
+    return Finding(
+        page=page,
+        level=Result.LOOK,
+        what="page",
+        kind="text",
+        on_page="",
+        stored="",
+        reason=f"Only {100 * share:.0f}% of this page matches its text layer, so an AI "
+        "would read a different page from the one you see.",
+        box=(0.0, 0.0, 1.0, 1.0),
+    )
+
+
 def overall(findings: list[Finding], something_failed: bool) -> Result:
     if any(f.level is Result.SERIOUS for f in findings):
         return Result.SERIOUS
@@ -84,6 +108,8 @@ def summary(result: Result, findings: list[Finding], failed: list[str]) -> str:
         return f"Shield couldn't check everything: {failed[0]}"
     first = findings[0]
     more = f" There are {len(findings) - 1} more." if len(findings) > 1 else ""
+    if first.what == "page":
+        return f"{first.reason}{more}"
     if first.what == "hidden":
         return f"The file has text that a person can't see: “{first.stored}”.{more}"
     if not first.on_page:

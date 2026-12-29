@@ -37,6 +37,8 @@ def _scan_pages(name: str, document, scorer: scoring.Scorer) -> Report:
         if report.kind == "scan-with-text":
             clued, comparison = differences(page, words)
             report.compared = comparison.places
+            if found := decide.judge_page(comparison, number):
+                findings.append(found)
             for item in clued:
                 found = decide.judge(item, scorer.score(item), scorer.cutoffs, number)
                 if found:

@@ -29,6 +29,14 @@ class Example:
     matters: bool
 
 
+@dataclass(frozen=True)
+class FileRead:
+    """Everything found on the page of one test file."""
+
+    examples: list[Example]
+    comparison: match.Comparison
+
+
 def readings(page, keep: Path = READINGS) -> tuple[list, list, object]:
     """Both OCR readings of a page, from the disk if this picture was read before."""
     drawn = picture.draw(page, picture.SIZES[0])
@@ -79,22 +87,21 @@ def is_the_change(clued: Clued, change: dict | None) -> bool:
     return d.kind != "missing"
 
 
-def _one_file(folder: Path, answer: dict) -> list[Example]:
+def _one_file(folder: Path, answer: dict) -> FileRead:
     os.environ.setdefault("SHIELD_THREADS", "3")
-    clued, _ = differences_in(folder / answer["file"])
-    return [
+    clued, comparison = differences_in(folder / answer["file"])
+    examples = [
         Example(c, answer["file"], answer["base"], is_the_change(c, answer["change"]))
         for c in clued
     ]
+    return FileRead(examples, comparison)
 
 
-def _one_base(folder: Path, answers: list[dict]) -> list[list[Example]]:
+def _one_base(folder: Path, answers: list[dict]) -> list[FileRead]:
     return [_one_file(folder, a) for a in answers]
 
 
-def collect(
-    folder: Path, answers: list[dict], workers: int = 4
-) -> dict[str, list[Example]]:
+def collect(folder: Path, answers: list[dict], workers: int = 4) -> dict[str, FileRead]:
     """Every difference in every file. Files of the same base go to one worker."""
     groups: dict[str, list[dict]] = {}
     for answer in answers:

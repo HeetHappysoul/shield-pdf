@@ -10,6 +10,7 @@ import unicodedata
 from dataclasses import dataclass
 
 import numpy as np
+from rapidfuzz import fuzz
 
 from shield_pdf.picture import SeenWord
 from shield_pdf.textlayer import Box, StoredWord
@@ -64,7 +65,13 @@ def compare(
                 after=_beside(first, box, +1),
             )
         )
-    differences = _join_lines(differences)
+    joined, differences = _join_lines(differences), []
+    for d in joined:
+        if _slipped(d, stored, first):
+            same += len((d.stored or d.seen).split())
+        else:
+            differences.append(d)
+    same = min(same, len(groups))
     return Comparison(differences, len(groups), same)
 
 
@@ -211,6 +218,40 @@ def _line_to_extend(result: list[Difference], new: Difference) -> int | None:
         ):
             return at
     return None
+
+
+def _slipped(d: Difference, stored: list[StoredWord], seen: list[SeenWord]) -> bool:
+    """In some files the whole text layer sits a little too high or too low. If the
+    same words are on the other side within about two lines, nothing really differs."""
+    if d.kind == "changed":
+        return False
+    text, others = (d.stored, seen) if d.kind == "added" else (d.seen, stored)
+    left, top, right, bottom = d.box
+    tall = bottom - top
+    near = [
+        w
+        for w in others
+        if w.box[3] > top - 2 * tall
+        and w.box[1] < bottom + 2 * tall
+        and w.box[2] > left - 3 * tall
+        and w.box[0] < right + 3 * tall
+    ]
+    rows: dict[int, list] = {}
+    for word in near:
+        middle = (word.box[1] + word.box[3]) / 2
+        rows.setdefault(round((middle - top) / max(tall, 1e-6)), []).append(word)
+    lines = [_joined(sorted(row, key=_left)) for row in rows.values()]
+    wanted = plain(text)
+    return len(wanted) >= 4 and any(
+        fuzz.partial_ratio(wanted, plain(line)) >= 85
+        and len(plain(line)) >= len(wanted)
+        for line in lines
+    )
+
+
+def is_sideways(box: Box, text: str) -> bool:
+    """Text that runs up or down the edge of a page. OCR doesn't read it."""
+    return len(text) >= 4 and (box[3] - box[1]) * 1.41 > 1.5 * (box[2] - box[0])
 
 
 # --- Small helpers ---

@@ -44,8 +44,7 @@ def pages_of(one: dict) -> list[dict]:
                     "source": one["source"],
                     "page": number,
                     "clued": clued,
-                    "places": comparison.places,
-                    "same": comparison.same,
+                    "comparison": comparison,
                 }
             )
     return pages
@@ -62,9 +61,12 @@ def judge(pages: list[dict], scorer: scoring.Scorer) -> list[dict]:
     rows = []
     for page in pages:
         found = [
-            decide.judge(c, scorer.score(c), scorer.cutoffs, page["page"])
-            for c in page["clued"]
+            decide.judge(clued, score, scorer.cutoffs, page["page"])
+            for clued, score in zip(
+                page["clued"], scorer.score_many(page["clued"]), strict=True
+            )
         ]
+        found.append(decide.judge_page(page["comparison"], page["page"]))
         kept = [f for f in found if f]
         rows.append({**page, "findings": kept, "result": decide.overall(kept, False)})
     return rows
@@ -106,8 +108,10 @@ def summarise(rows: list[dict]) -> dict:
         "files that need a look": count(Result.LOOK, per_file),
         "pages marked serious": count(Result.SERIOUS, pages),
         "pages that need a look": count(Result.LOOK, pages),
-        "places compared": sum(r["places"] for r in rows),
-        "places that differ": sum(r["places"] - r["same"] for r in rows),
+        "places compared": sum(r["comparison"].places for r in rows),
+        "places that differ": sum(
+            r["comparison"].places - r["comparison"].same for r in rows
+        ),
         "places marked serious": sum(
             f.level is Result.SERIOUS for r in rows for f in r["findings"]
         ),

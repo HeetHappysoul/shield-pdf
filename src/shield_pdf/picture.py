@@ -13,6 +13,7 @@ from functools import cache
 import numpy as np
 import pypdfium2 as pdfium
 
+from shield_pdf.speed import full_speed
 from shield_pdf.textlayer import Box
 
 SIZES = (2000, 1500)  # the longest side of the picture in pixels, for each reading
@@ -35,6 +36,7 @@ def draw(page: pdfium.PdfPage, longest: int) -> np.ndarray:
 def _engine():
     from rapidocr import RapidOCR  # slow to load
 
+    full_speed()
     logging.getLogger("RapidOCR").setLevel(logging.ERROR)
     threads = int(os.environ.get("SHIELD_THREADS", "4"))
     return RapidOCR(
