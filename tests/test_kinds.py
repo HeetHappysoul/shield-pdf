@@ -4,6 +4,9 @@ from shield_pdf.kinds import (
     id_check,
     is_not,
     kind_of,
+    not_lost_or_added,
+    other_word,
+    point_moved,
     unit_swapped,
     value_in,
     well_formed,
@@ -89,3 +92,35 @@ def test_only_a_clear_not_counts():
     assert is_not("NOT,")
     assert not is_not("no.")  # "Invoice no."
     assert not is_not("note")
+
+
+@pytest.mark.parametrize(
+    ("stored", "seen", "answer"),
+    [
+        ("available", "not available", True),
+        ("not available", "available", True),
+        ("can be treated", "cannot be treated", True),
+        ("not eligible", "not eligible.", False),
+        ("not payable", "available", False),
+    ],
+)
+def test_a_lost_or_added_not(stored, seen, answer):
+    assert not_lost_or_added(stored, seen) is answer
+
+
+@pytest.mark.parametrize(
+    ("stored", "seen", "answer"),
+    [
+        ("41.1", "4.11", True),
+        ("63.207", "632.07", True),
+        ("411", "4.11", False),  # scanners often lose a point
+        ("8.77500.", "8,775.00", False),
+    ],
+)
+def test_a_moved_decimal_point(stored, seen, answer):
+    assert point_moved(stored, seen) is answer
+
+
+def test_a_misread_word_is_not_another_word():
+    assert other_word("Tarini", "Meenal")
+    assert not other_word("Kothariva", "Kothariya")

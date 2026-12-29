@@ -12,6 +12,7 @@ from dataclasses import dataclass
 import numpy as np
 from rapidfuzz import fuzz
 
+from shield_pdf.kinds import is_not
 from shield_pdf.picture import SeenWord
 from shield_pdf.textlayer import Box, StoredWord
 
@@ -287,6 +288,9 @@ def _all_in(words: list[str], printed: list[str]) -> bool:
     whole = "".join(printed)
     for word in words:
         if any(c.isdigit() for c in word):
+            if word not in printed:
+                return False
+        elif is_not(word):  # "not" is also a part of "notice"
             if word not in printed:
                 return False
         elif len(word) < 4:
