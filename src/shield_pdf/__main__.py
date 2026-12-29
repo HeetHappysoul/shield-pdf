@@ -21,7 +21,7 @@ def main() -> int:
         lab = commands.add_parser(name, help=meaning)
         if name == "false-alarms":
             lab.add_argument("which", choices=["practice", "first", "fresh"])
-        elif name == "blind":
+        elif name in ("blind", "compare"):
             lab.add_argument("folder", type=Path, help="files plus answers.json")
     args = parser.parse_args()
 
@@ -55,6 +55,7 @@ _LAB = {
     "real-scans": "download the public scans in data/real_scans.csv",
     "false-alarms": "run Shield on one set of the public scans",
     "blind": "score the blind files that were made by a separate agent",
+    "compare": "run hidden-text-detector on the same files",
 }
 
 
@@ -100,6 +101,10 @@ def _lab(args: argparse.Namespace) -> None:
             evaluate.hidden_orders(args.folder)
         else:
             evaluate.blind(args.folder)
+    elif command == "compare":
+        from shield_pdf.lab import other_tool
+
+        other_tool.run(args.folder)
 
 
 if __name__ == "__main__":
