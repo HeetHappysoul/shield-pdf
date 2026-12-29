@@ -43,6 +43,12 @@ are a little too good.
 
 The trees aren't clearly better, so Shield uses the model that can be explained.
 
+## Blind results
+
+In two blind tests the model had 8 fewer false alarms than the hand-written rules each time
+(29 against 37, and 42 against 50, of 135) and caught about the same number of changes. See
+the [README](../README.md#results).
+
 ## What the model looks at
 
 Largest weights first. They work as a team, so a single weight can mislead.

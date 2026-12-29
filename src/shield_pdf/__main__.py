@@ -55,6 +55,7 @@ _LAB = {
     "real-scans": "download the public scans in data/real_scans.csv",
     "false-alarms": "run Shield on one set of the public scans",
     "blind": "score the blind files that were made by a separate agent",
+    "speed": "measure the seconds a page on this computer",
     "compare": "run hidden-text-detector on the same files",
 }
 
@@ -101,6 +102,10 @@ def _lab(args: argparse.Namespace) -> None:
             evaluate.hidden_orders(args.folder)
         else:
             evaluate.blind(args.folder)
+    elif command == "speed":
+        from shield_pdf.lab import speed_test
+
+        speed_test.run()
     elif command == "compare":
         from shield_pdf.lab import other_tool
 

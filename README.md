@@ -17,7 +17,23 @@ The certificate is made up, like every document in this project.
 
 ## Results
 
-{{B2_README_TABLE}}
+Blind test 2, 29 December 2026: 90 changed and 135 honest scans, made by a separate AI
+agent that never saw this code. Shield was frozen, the answers were committed, and then it
+ran once.
+
+| | Changed files marked serious | Serious or needs a look | **False alarms:** honest files marked serious |
+|---|---|---|---|
+| Simple rule: two or more characters differ | 57 of 90 (53-73%) | 57 of 90 | 96 of 135 (63-78%) |
+| Shield with rules written by hand | 57 of 90 (53-73%) | 73 of 90 | 50 of 135 (29-45%) |
+| **Shield with its model** | **55 of 90 (51-71%)** | **78 of 90 (78-92%)** | **42 of 135 (24-39%)** |
+| hidden-text-detector* | 0 of 90 | 0 of 90 | 0 of 135 |
+| 100 real public scans, Shield with its model | no changed files | | 27 of 100 (19-36%) |
+
+<sub>*It looks for hidden text and wasn't built to compare the two layers. The real scans
+were run with the version before the last fixes. Those fixes change none of these 27.</sub>
+
+**In short: Shield is a warning light, not a judge.** Only 59 of the 135 honest files got
+"No mismatch found", and 34 more needed a look.
 
 "Serious" is the strongest of three results: *No mismatch found*, *Needs a look* and
 *Serious mismatch*. The brackets show the 95% range.
@@ -28,7 +44,21 @@ stored text was wrong. Example: the page says 65,645 and the text layer says 66,
 cheated, but an AI would still read the wrong number. An AI checked these places, not yet
 a person.
 
-{{B2_README_BLIND1}}
+The blind files show the same: in 40 of the 42 falsely marked files, at least one stored
+value was truly wrong.
+
+**What it catches, out of 10 each** (serious, then serious or needs a look):
+
+| Amount | Small amount | Unit | Date | ID | Name | Meaning | Added line | Missing line |
+|---|---|---|---|---|---|---|---|---|
+| 10, 10 | 8, 8 | 6, 9 | 9, 10 | 9, 10 | 2, 8 | 2, 8 | 9, 9 | 0, 6 |
+
+**This was the second blind test.** In the first one, an earlier version marked 61 of 90
+changed files serious, sent 70 to a person, and had 29 false alarms in 135. It missed most
+changed names and meanings. I fixed that, and the fixed version got new files. The second
+set is different, so the two scores can't be compared one to one.
+
+Speed: about 2.5 seconds a page on a laptop (Core i7-12650H, no graphics card).
 
 More detail: [test set](docs/TESTSET.md) · [blind tests](blind/README.md) ·
 [model card](docs/MODEL_CARD.md) · [raw results](results)
@@ -73,15 +103,29 @@ flowchart LR
   found" for that place.
 
 On normal PDFs, Shield also looks for text that a person can't see and marks orders to an
-AI in it. {{HIDDEN}}
+AI in it. In a small blind test of 24 files, all 12 hidden orders were
+found: 3 as serious and 9 as "needs a look". None of the 12 honest files got a flag.
 
 ## Does the model help?
 
-{{B2_README_MODEL}}
+A little. In both blind tests it had 8 fewer false alarms than careful rules written by
+hand (29 against 37, and 42 against 50), and it caught about as many changes. The price: it
+sends more honest files to a person (34 against 8 in the second test).
+
+Against the simple rule the difference is large: 42 false alarms instead of 96.
+
+I also tried boosted trees. They weren't clearly better, so Shield uses the model that can
+be explained on one page: [model card](docs/MODEL_CARD.md).
 
 ## Which AI routes get fooled?
 
-{{ROUTES}}
+Only the ones that read the stored text. A program that turns the page into a picture sees
+what you see.
+
+I tested the first step: in 10 of 10 changed specimens, a common Python PDF reader (pypdf)
+returned the changed value. **I haven't yet tested what an AI service such as Gemini does
+with the same files.** The test is ready (`uv run shield-pdf routes`) and this section will
+get its result. Until then, I make no claim about any AI product.
 
 ## Where it fails
 
@@ -89,7 +133,7 @@ AI in it. {{HIDDEN}}
 - Faint and blurred scans cause most of the false alarms.
 - Small changes between lookalike digits, such as 8 to 3, can get through.
 - A missing line is "Needs a look" at most, because scanners skip lines too.
-- {{B2_README_FAILS}}
+- A changed name or a changed ordinary word is mostly "Needs a look", not "Serious".
 - My changed files were made by a program. I had no real forged files to test.
 
 **Not checked:** fonts that show one letter and store another, Word files, emails, web
