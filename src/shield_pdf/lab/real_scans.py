@@ -24,7 +24,12 @@ from shield_pdf.opening import CannotCheck, open_pdf
 LIST = Path("data/real_scans.csv")
 FOLDER = Path("var/real")
 COLUMNS = ["id", "set", "source", "title", "url", "sha256", "pages"]
-PRACTICE = 25  # looked at while building. The other files are only used once
+# The sets, in the order they were used:
+#   practice  25 files looked at while building
+#   first     100 files. Shield was fixed after we saw its mistakes here
+#   fresh     100 files collected after those fixes, for the number we publish
+SETS = ("practice", "first", "fresh")
+FRESH = {"World Bank": 48, "Gazette": 28, "Annual report": 24}
 _ONE_AT_A_TIME = Lock()  # PDFium must not be used by two threads at once
 _LARGEST = 12 * 2**20
 _AGENT = {"User-Agent": "Mozilla/5.0 (compatible; research script)"}
@@ -127,21 +132,21 @@ def good_pages(path: Path, rng: random.Random, most: int = 2) -> list[int]:
     return sorted(good)
 
 
-def collect() -> list[dict]:
-    """Choose the files by chance, following fixed rules, and write the list."""
-    rng = random.Random(2026)
+def collect(name: str, wanted_from: dict[str, int], seed: int) -> list[dict]:
+    """Add a set. The files are chosen by chance, following fixed rules, and no file
+    can be in two sets."""
+    rng = random.Random(seed)
+    before = load() if LIST.exists() else []
+    gazettes = "collection:gazetteofindia AND year:[1950 TO 2010]"
+    reports = "title:(annual report) AND india"
     places = [
-        (world_bank(rng), 60),
-        (
-            archive(
-                rng, "collection:gazetteofindia AND year:[1950 TO 2010]", "Gazette"
-            ),
-            35,
-        ),
-        (archive(rng, "title:(annual report) AND india", "Annual report"), 30),
+        world_bank(rng),
+        archive(rng, gazettes, "Gazette"),
+        archive(rng, reports, "Annual report"),
     ]
-    rows, known = [], set()
-    for candidates, wanted in places:
+    rows, known = [], {one["sha256"] for one in before}
+    for candidates in places:
+        wanted = wanted_from[candidates[0]["source"]]
         kept: list[dict] = []
         with ThreadPoolExecutor(4) as pool:
             for start in range(0, len(candidates), 12):
@@ -155,15 +160,15 @@ def collect() -> list[dict]:
         print(candidates[0]["source"], len(kept[:wanted]), "files", flush=True)
         rows += kept[:wanted]
     rng.shuffle(rows)
-    for at, one in enumerate(rows):
-        one["id"], one["set"] = f"R{at:03d}", "practice" if at < PRACTICE else "final"
+    for at, one in enumerate(rows, start=len(before)):
+        one["id"], one["set"] = f"R{at:03d}", name
         old = FOLDER / f"{one['sha256'][:16]}.pdf"
         shutil.copy(old, FOLDER / f"{one['id']}.pdf")
     LIST.parent.mkdir(exist_ok=True)
     with LIST.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, COLUMNS, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows(before + rows)
     return rows
 
 

@@ -9,8 +9,8 @@ from dataclasses import dataclass
 
 from rapidfuzz.distance import Levenshtein
 
-from shield_pdf.kinds import IMPORTANT, id_check, kind_of, value_in, well_formed
-from shield_pdf.match import Difference, plain
+from shield_pdf.kinds import IMPORTANT, id_check, kind_of, well_formed
+from shield_pdf.match import Difference, letters, plain
 
 # Letters and digits that scanners often mix up.
 _GROUPS = ["0oqd", "1lit7|", "5s", "8b3", "2z", "6g", "9gq", "4a", "uv", "ce", "nmhr"]
@@ -23,8 +23,7 @@ CLUES = {
     "characters_changed": "Number of characters that differ (log)",
     "lookalikes": "Share of the changes that scanners often make, such as 8 and B",
     "clean_form": "The stored text is a tidy fact of the same form as the printed one",
-    "same_digits": "Only commas, dots or spaces differ",
-    "amount_change": "How many times larger or smaller the amount is (log)",
+    "tidy_change": "Characters that differ between two tidy facts, lookalikes left out",
     "important": "It is an amount, unit, date, ID, name or a word like 'not'",
     "sure": "How sure OCR is about the picture",
     "readings_agree": "Both readings of the picture say the same",
@@ -61,10 +60,9 @@ def kind_of_difference(d: Difference) -> str:
 
 def clues_for(d: Difference, ink: float) -> Clued:
     kind = kind_of_difference(d)
-    stored, seen, second = plain(d.stored), plain(d.seen), plain(d.second)
+    stored, seen = letters(d.stored), letters(d.seen)
     changed, added, missing = (d.kind == k for k in ("changed", "added", "missing"))
     edits = Levenshtein.distance(stored, seen)
-    letters = len(re.sub(r"\W", "", d.stored))
     values = {name: 0.0 for name in CLUES}
     values |= {
         "important": kind in IMPORTANT,
@@ -73,20 +71,20 @@ def clues_for(d: Difference, ink: float) -> Clued:
     }
     if d.seen:
         values["sure"] = _sureness(d.sure)
-        values["readings_agree"] = seen == second
+        values["readings_agree"] = plain(d.seen) == plain(d.second)
     if changed:
         values |= {
             "size_of_change": edits / max(len(stored), len(seen), 1),
             "characters_changed": math.log1p(edits),
             "lookalikes": _lookalike_share(stored, seen),
             "clean_form": _same_form(d, kind),
-            "same_digits": _digits(stored) == _digits(seen) != "",
-            "amount_change": _amount_change(d) if kind == "amount" else 0.0,
-            "second_like_stored": second == stored,
+            "second_like_stored": plain(d.second) == plain(d.stored),
             "id_check_broken": bool(id_check(d.seen)) and id_check(d.stored) is False,
         }
+        if values["clean_form"] and kind in IMPORTANT:
+            values["tidy_change"] = math.log1p(edits) * (1 - values["lookalikes"])
     if added and ink < BLANK:
-        values["added_on_blank"] = math.log1p(letters)
+        values["added_on_blank"] = math.log1p(len(re.sub(r"\W", "", d.stored)))
     if missing:
         values["missing_length"] = math.log1p(len(seen))
     return Clued(d, kind, ink, tuple(float(values[name]) for name in CLUES))
@@ -121,17 +119,6 @@ def _pattern(text: str) -> str:
 def _sureness(sure: float) -> float:
     """0.9 gives 1, 0.99 gives 2 and 0.999 gives 3, because OCR scores crowd near 1."""
     return min(3.0, -math.log10(max(1.0 - sure, 1e-3)))
-
-
-def _digits(text: str) -> str:
-    return re.sub(r"\D", "", text)
-
-
-def _amount_change(d: Difference) -> float:
-    a, b = value_in(d.stored), value_in(d.seen)
-    if not a or not b:
-        return 0.0
-    return min(3.0, abs(math.log10(a / b)))
 
 
 def _lookalike_share(stored: str, seen: str) -> float:

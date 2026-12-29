@@ -136,3 +136,10 @@ def score_files(folder: Path, answers: list[dict], save_as: Path, unseen=True) -
 def run() -> None:
     answers = [a for a in build.load_answers() if a["split"] == "test"]
     score_files(build.FOLDER, answers, Path("results/test.json"))
+
+
+def blind(folder: Path) -> None:
+    """The files and their answers.json come from someone who never saw this code."""
+    answers = json.loads((folder / "answers.json").read_text(encoding="utf-8"))
+    save_as = Path(f"results/{folder.name}.json")
+    score_files(folder, answers, save_as, unseen=False)

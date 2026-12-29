@@ -18,7 +18,11 @@ def main() -> int:
     inner.add_argument("file", type=Path)
     commands.add_parser("web", help="open the web page on this computer")
     for name, meaning in _LAB.items():
-        commands.add_parser(name, help=meaning)
+        lab = commands.add_parser(name, help=meaning)
+        if name == "false-alarms":
+            lab.add_argument("which", choices=["practice", "first", "fresh"])
+        elif name == "blind":
+            lab.add_argument("folder", type=Path, help="files plus answers.json")
     args = parser.parse_args()
 
     if args.command == "scan":
@@ -37,7 +41,7 @@ def main() -> int:
     if args.command == "web":
         app = Path(__file__).parent / "web" / "app.py"
         return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app)])
-    _lab(args.command)
+    _lab(args)
     return 0
 
 
@@ -48,12 +52,14 @@ _LAB = {
     "evaluate": "print and save every score on the test files",
     "routes": "test which ways of reading a PDF fool Gemini (needs a key in .env)",
     "real-scans": "download the public scans in data/real_scans.csv",
-    "false-alarms": "run Shield on the public scans",
+    "false-alarms": "run Shield on one set of the public scans",
+    "blind": "score the blind files that were made by a separate agent",
 }
 
 
-def _lab(command: str) -> None:
+def _lab(args: argparse.Namespace) -> None:
     """Commands for rebuilding the results. They need `uv sync --group data`."""
+    command = args.command
     if command == "build":
         from shield_pdf.testset import build
 
@@ -81,7 +87,11 @@ def _lab(command: str) -> None:
     elif command == "false-alarms":
         from shield_pdf.lab import false_alarms
 
-        false_alarms.run()
+        false_alarms.run(args.which)
+    elif command == "blind":
+        from shield_pdf.lab import evaluate
+
+        evaluate.blind(args.folder)
 
 
 if __name__ == "__main__":

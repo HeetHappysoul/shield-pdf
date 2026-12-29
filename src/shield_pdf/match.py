@@ -87,13 +87,17 @@ _LOOKALIKE = str.maketrans(
 
 
 def plain(text: str) -> str:
+    """What counts when two texts are compared. Two ways to write a value are equal."""
+    return _NUMBER.sub(_same_way, letters(text))
+
+
+def letters(text: str) -> str:
     """The text without spaces, capitals and loose punctuation. Dots, commas, slashes
     and dashes stay only between two digits, where they can change a value."""
     text = unicodedata.normalize("NFKC", text).translate(_LOOKALIKE).casefold()
     text = re.sub(r"\s+", "", text)
     text = re.sub(r"[^\w.,/%₹-]|_", "", text)
-    text = re.sub(r"(?<!\d)[.,/-]+|[.,/-]+(?!\d)", "", text)
-    return _NUMBER.sub(_same_way, text)
+    return re.sub(r"(?<!\d)[.,/-]+|[.,/-]+(?!\d)", "", text)
 
 
 # A number on its own. A part of a date or of a longer ID doesn't count.

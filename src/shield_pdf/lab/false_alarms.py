@@ -1,10 +1,10 @@
 """Runs Shield on real public scans and counts false alarms.
 
-    python -m shield_pdf false-alarms
+    python -m shield_pdf false-alarms fresh
 
 We don't know for certain that these files are clean, so every flag has to be looked
 at on the page. The pictures for that are written to var/review, and the verdicts are
-kept in data/real_scan_verdicts.csv.
+kept in data/real_scan_verdicts_<set>.csv.
 """
 
 import csv
@@ -23,8 +23,6 @@ from shield_pdf.opening import open_pdf
 from shield_pdf.report import Finding, Result
 
 REVIEW = Path("var/review")
-VERDICTS = Path("data/real_scan_verdicts.csv")
-RESULTS = Path("results/real_scans.json")
 
 
 def pages_of(one: dict) -> list[dict]:
@@ -120,21 +118,22 @@ def summarise(rows: list[dict]) -> dict:
     }
 
 
-def run() -> None:
-    rows = judge(collect("final"), scoring.load())
+def run(which: str) -> None:
+    file_of_verdicts = Path(f"data/real_scan_verdicts_{which}.csv")
+    rows = judge(collect(which), scoring.load())
     summary = summarise(rows)
     print("Real scans with someone else's text layer:")
     for name, value in summary.items():
         print(f"  {name:<26}{show(*value) if isinstance(value, tuple) else value}")
     serious = [(r, f) for r in rows for f in r["findings"] if f.level is Result.SERIOUS]
     verdicts = {}
-    if VERDICTS.exists():
-        with VERDICTS.open(encoding="utf-8", newline="") as file:
+    if file_of_verdicts.exists():
+        with file_of_verdicts.open(encoding="utf-8", newline="") as file:
             verdicts = {(v["file"], v["flag"]): v for v in csv.DictReader(file)}
     lines = []
     for number, (row, found) in enumerate(serious):
         flag = f"p{row['page']}-{number}"
-        crop(row["id"], row["page"], found, REVIEW / f"{row['id']}-{flag}.png")
+        crop(row["id"], row["page"], found, REVIEW / which / f"{row['id']}-{flag}.png")
         old = verdicts.get((row["id"], flag), {})
         lines.append(
             {
@@ -149,8 +148,10 @@ def run() -> None:
             }
         )
     if lines:
-        with VERDICTS.open("w", encoding="utf-8", newline="") as file:
+        with file_of_verdicts.open("w", encoding="utf-8", newline="") as file:
             writer = csv.DictWriter(file, list(lines[0]))
             writer.writeheader()
             writer.writerows(lines)
-    RESULTS.write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    Path(f"results/real_scans_{which}.json").write_text(
+        json.dumps(summary, indent=1) + "\n", encoding="utf-8"
+    )

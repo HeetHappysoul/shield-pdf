@@ -1,0 +1,54 @@
+file,flag,kind,stored,seen,printed,cause,checked by
+R030,p2-0,date,1988,1968,1968,the text layer is wrong,AI
+R032,p1-1,amount,125-,,,"printed close by, the layer sits in the wrong place",AI
+R032,p1-2,amount,IT13-,,,"printed close by, the layer sits in the wrong place",AI
+R032,p1-3,amount,"100,",,,"printed close by, the layer sits in the wrong place",AI
+R032,p4-4,amount,"349, 339,",,,"printed close by, the layer sits in the wrong place",AI
+R032,p4-5,amount,319,,,"printed close by, the layer sits in the wrong place",AI
+R032,p4-6,amount,"389,",,,"printed close by, the layer sits in the wrong place",AI
+R032,p4-7,amount,"380, 370;",,,"printed close by, the layer sits in the wrong place",AI
+R032,p4-8,amount,369,,,"printed close by, the layer sits in the wrong place",AI
+R032,p4-9,text,ഉത്തരവിൻപ്ര,,,"printed close by, the layer sits in the wrong place",AI
+R039,p9-10,amount,434,,,"printed close by, the layer sits in the wrong place",AI
+R039,p120-11,text,താഴെവിരിക്കുന്ന,,,"printed close by, the layer sits in the wrong place",AI
+R039,p120-12,text,വയ്യഴതാപ്രണ,,,"printed close by, the layer sits in the wrong place",AI
+R040,p28-13,amount,"343,685","242,685","242,685",the text layer is wrong,AI
+R054,p292-14,amount,"40,65,351","49,65,351","49,65,351",the text layer is wrong,AI
+R054,p292-15,amount,"4,73,069","4,73,009","4,73,069",our OCR misread it,AI
+R054,p316-16,amount,"6,000","5,000","5,000",the text layer is wrong,AI
+R054,p316-17,amount,"9,586","9,585","9,585",the text layer is wrong,AI
+R054,p316-18,amount,"6,191","5,191","5,191",the text layer is wrong,AI
+R054,p316-19,amount,"6,661","6,561","6,561",the text layer is wrong,AI
+R055,p35-20,text,വ്യാപിക്കുന്നതും,,,"printed close by, the layer sits in the wrong place",AI
+R055,p35-21,text,നടപ്പാക്കുന്നതി,,,"printed close by, the layer sits in the wrong place",AI
+R060,p30-22,amount,"8,632","8,532","8,532",the text layer is wrong,AI
+R060,p30-23,amount,"312,843","312,813","312,843",our OCR misread it,AI
+R063,p2-24,text,ആവശ്യത്തിനായി,,,"printed close by, the layer sits in the wrong place",AI
+R063,p3-25,text,ഇരട്ടിപ്പിക്കുന്നതിന്,,,"printed close by, the layer sits in the wrong place",AI
+R063,p3-26,text,്ഥകളനുസരിച്ച്,,,"printed close by, the layer sits in the wrong place",AI
+R063,p3-27,text,ബാധകമല്ലെന്ന്,,,"printed close by, the layer sits in the wrong place",AI
+R063,p3-28,date,2/1/1963,,,"printed close by, the layer sits in the wrong place",AI
+R063,p3-29,text,ആവശ്യത്തിനായിഭൂമി,,,"printed close by, the layer sits in the wrong place",AI
+R069,p2-30,amount,217,,,"printed close by, the layer sits in the wrong place",AI
+R069,p2-31,amount,218.0,,,"printed close by, the layer sits in the wrong place",AI
+R073,p26-32,name,Investment of October,Investment,,"printed close by, the layer sits in the wrong place",AI
+R075,p34-33,date,1985.,1984.,1984.,the text layer is wrong,AI
+R075,p40-34,date,1995).,1985).,1985).,the text layer is wrong,AI
+R076,p85-35,text,ATTACHMENT I,,,"printed close by, the layer sits in the wrong place",AI
+R076,p85-36,amount,13Q34,,,"printed close by, the layer sits in the wrong place",AI
+R082,p100-37,text,സമയത്തുംലഭിക്കുന്നതായിരിക്കും.,,,"printed close by, the layer sits in the wrong place",AI
+R082,p101-38,text,പ്രവർത്തനങ്ങൾ,,,"printed close by, the layer sits in the wrong place",AI
+R082,p101-39,text,തിരുവനന്തപുരം.,,,"printed close by, the layer sits in the wrong place",AI
+R084,p2-40,date,may,,,"printed close by, the layer sits in the wrong place",AI
+R087,p32-41,text,"the Secretary, Dhanalekshmi",,,"printed close by, the layer sits in the wrong place",AI
+R088,p1-42,id,LA2-291/77.,LA2-294/77.,LA2-294/77.,the text layer is wrong,AI
+R092,p1-43,amount,12.5,12.50,12.50,"same value, written differently",AI
+R096,p15-44,amount,3.05,3.03,3.03,the text layer is wrong,AI
+R111,p110-45,amount,"6,058","5,058","5,058",the text layer is wrong,AI
+R113,p1-46,date,1968,1956,1956,the text layer is wrong,AI
+R114,p2-47,text,partof the notification,,,"printed close by, the layer sits in the wrong place",AI
+R114,p2-48,text,But is intended to indi,,,"printed close by, the layer sits in the wrong place",AI
+R114,p2-49,text,എന്നതിനുപകരം,,,"printed close by, the layer sits in the wrong place",AI
+R114,p2-50,text,്ക്കെടുക്കുന്നതു 6,,,"printed close by, the layer sits in the wrong place",AI
+R118,p30-51,amount,"67,199","57,199","57,199",the text layer is wrong,AI
+R120,p1-52,date,1987 .,1967.,1967.,the text layer is wrong,AI

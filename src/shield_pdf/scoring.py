@@ -56,7 +56,7 @@ class HandRules(Scorer):
             return 0.0
         if clued.value("missing"):
             return 1.0 if turns_meaning(clued.difference.seen) else 0.0
-        if clued.value("second_like_stored") or clued.value("same_digits"):
+        if clued.value("second_like_stored"):
             return 0.0
         if not clued.value("clean_form"):
             return 0.0

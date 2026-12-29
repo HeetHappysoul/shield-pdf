@@ -18,17 +18,17 @@ from shield_pdf import scoring
 from shield_pdf.clues import CLUES, Clued
 from shield_pdf.lab import logreg, scores
 from shield_pdf.lab.examples import FileRead, collect
-from shield_pdf.report import Result
 from shield_pdf.testset import build
 
 SEED = 0
 RESULTS = Path("results/validation.json")
 STRENGTH = 0.001  # how strongly large weights are held back
 
-# The cut-offs are the lowest ones that keep honest validation files inside these.
-# With 2%, the cut-off lands on a cliff: 0.86 catches 322 changes and 0.88 only 171.
-MOST_FALSE_ALARMS = 0.03
-MOST_LOOKS = 0.15
+# How the cut-offs are chosen, on the validation files only. A false alarm on an honest
+# file costs as much as this many missed "serious" marks. A fixed limit on false alarms
+# was tried first, but it could land on a cliff, where a small step halves the catches.
+COST_OF_FALSE_ALARM = 5
+MOST_LOOKS = 0.15  # at most this share of honest files may be sent to a person
 
 
 @dataclass(frozen=True)
@@ -116,32 +116,26 @@ def shuffled_ranking(clues, answers, val_clues, val_answers, tries=40) -> list[f
 
 
 def choose_cutoffs(scorer, answers: list[dict], found) -> scoring.Scorer:
-    """The lowest cut-offs that keep honest validation files within the limits."""
-    honest = [a for a in answers if not a["change"]]
+    """The best trade-off between changes caught and false alarms."""
     quick = scored(scorer, found)
 
-    def share(look, serious, level):
+    def numbers(look, serious) -> tuple[float, float, float]:
         trial = replace(quick, cutoffs=(look, serious))
-        results = [scores.outcome(a, found[a["file"]], trial).result for a in honest]
-        return sum(r is level for r in results) / len(results)
+        s = scores.summary(
+            [scores.outcome(a, found[a["file"]], trial) for a in answers]
+        )
+        names = ("caught as serious", "false alarms on honest files")
+        shares = [s[n][0] / s[n][1] for n in (*names, "needs a look on honest files")]
+        return tuple(shares)
 
-    grid = [round(float(x), 2) for x in np.arange(0.02, 1.0, 0.02)] + [
-        0.99,
-        0.995,
-        0.999,
-    ]
-    serious = next(
-        (c for c in grid if share(c, c, Result.SERIOUS) <= MOST_FALSE_ALARMS), 1.0
-    )
-    look = next(
-        (
-            c
-            for c in grid
-            if c <= serious and share(c, serious, Result.LOOK) <= MOST_LOOKS
-        ),
-        serious,
-    )
-    return replace(scorer, cutoffs=(look, serious))
+    def worth(cutoff) -> float:
+        caught, alarms, _ = numbers(cutoff, cutoff)
+        return caught - COST_OF_FALSE_ALARM * alarms
+
+    grid = [round(float(x), 2) for x in np.arange(0.02, 1.0, 0.02)]
+    serious = max(grid, key=lambda c: (worth(c), c))
+    calm = (c for c in grid if c < serious and numbers(c, serious)[2] <= MOST_LOOKS)
+    return replace(scorer, cutoffs=(next(calm, serious), serious))
 
 
 def scored(scorer: scoring.Scorer, found: dict[str, FileRead]) -> scoring.Scorer:
@@ -231,7 +225,8 @@ def fit_all(answers: list[dict], every: dict[str, FileRead]) -> None:
         "strength": STRENGTH,
         "training differences": len(truth),
         "that matter": int(truth.sum()),
-        "limits on honest validation files": [MOST_FALSE_ALARMS, MOST_LOOKS],
+        "cost of a false alarm": COST_OF_FALSE_ALARM,
+        "most looks on honest files": MOST_LOOKS,
         "gap to the NumPy version": round(gap, 6),
         "shuffled answers, average ranking": round(chance, 3),
     }
