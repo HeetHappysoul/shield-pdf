@@ -29,3 +29,9 @@ Small choices, and why. Newest at the bottom.
 | 29 Dec 2026 | A small Starlette server and plain HTML, CSS and JavaScript replace Streamlit | Streamlit can't lay one picture over another and move it. Shield also needs far fewer packages now, and nothing has to be built |
 | 29 Dec 2026 | The page may only load its own files (Content-Security-Policy), and text from a PDF is never used as HTML | The text comes from an untrusted file |
 | 29 Dec 2026 | The logo is the lettering S.H.I.E.L.D, drawn from the page's own font with violet dots. The product name stays Shield | My choice. It is original lettering, with no artwork from anyone else |
+| 29 Dec 2026 | A third blind test after all | I had written "no third one" for the same version. This is a new version with new files, and the older version ran on them too. All three results stay published |
+| 29 Dec 2026 | Shield learns from the files of blind tests 1 and 2 | They can't give a fair score any more, and they have changes that my own files lack |
+| 29 Dec 2026 | A table of digit slips, counted in honest scans only | Reading 1 as 4 was the most common slip by far. A change that looks like a typical slip is weaker evidence |
+| 29 Dec 2026 | The model may look at the number of other mistakes on the page, but two tidy facts that differ always get "needs a look" | Without that rule, Shield said nothing about 97 of 291 amounts that I changed on real scans. With it, 25 |
+| 29 Dec 2026 | Cut-offs from fixed limits: 10% of honest files serious, 33% a look | Easier to explain than "one false alarm costs as much as five misses". The scores no longer jump near the limit |
+| 29 Dec 2026 | The real scans are not used for training | They stay a check on files that the model never learned from |

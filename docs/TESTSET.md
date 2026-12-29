@@ -74,7 +74,7 @@ uv run shield-pdf leaks
 
 ## The other two sets
 
-- **Blind set** (`blind/`): made by a separate AI agent that never saw this code or its
+- **Blind set** (`blind/`): made by separate AI agents that never saw this code or its
   results. See `blind/README.md`.
 - **Real scans** (`data/real_scans.csv`): 225 public documents with someone else's text
   layer. Only the web address, file hash and page numbers are published here, not the

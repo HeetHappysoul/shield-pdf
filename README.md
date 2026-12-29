@@ -17,46 +17,53 @@ The certificate is made up, like every document in this project.
 
 ## Results
 
-Blind test 2, 29 December 2026: 90 changed and 135 honest scans, made by a separate AI
+Blind test 3, 29 December 2026: 90 changed and 135 honest scans, made by a separate AI
 agent that never saw this code. Shield was frozen, the answers were committed, and then it
 ran once.
 
 | | Changed files marked serious | Serious or needs a look | **False alarms:** honest files marked serious |
 |---|---|---|---|
-| Simple rule: two or more characters differ | 57 of 90 (53-73%) | 57 of 90 | 96 of 135 (63-78%) |
-| Shield with rules written by hand | 57 of 90 (53-73%) | 73 of 90 | 50 of 135 (29-45%) |
-| **Shield with its model** | **55 of 90 (51-71%)** | **78 of 90 (78-92%)** | **42 of 135 (24-39%)** |
+| Simple rule: two or more characters differ | 50 of 90 (45-65%) | 50 of 90 | 107 of 135 (72-85%) |
+| Shield with rules written by hand | 60 of 90 (56-76%) | 78 of 90 | 54 of 135 (32-48%) |
+| **Shield with its model** | **61 of 90 (58-77%)** | **83 of 90 (85-96%)** | **9 of 135 (4-12%)** |
+| The version before this one, on the same files | 52 of 90 (47-67%) | 80 of 90 | 44 of 135 (25-41%) |
 | hidden-text-detector* | 0 of 90 | 0 of 90 | 0 of 135 |
-| 100 real public scans, Shield with its model | no changed files | | 27 of 100 (19-36%) |
 
-<sub>*It looks for hidden text and wasn't built to compare the two layers. The real scans
-were run with the version before the last fixes. Those fixes change none of these 27.</sub>
+<sub>*It looks for hidden text and wasn't built to compare the two layers.</sub>
 
-**In short: Shield is a warning light, not a judge.** Only 59 of the 135 honest files got
-"No mismatch found", and 34 more needed a look.
+**In short: Shield is a warning light, not a judge.** 61 more of the 135 honest files got
+"Needs a look", and 65 got "No mismatch found".
 
 "Serious" is the strongest of three results: *No mismatch found*, *Needs a look* and
 *Serious mismatch*. The brackets show the 95% range.
-
-**Most false alarms are real reading mistakes.** Scanners also store wrong numbers by
-accident. In the 100 real scans, 66 places were marked serious, and in 55 of them the
-stored text was wrong. Example: the page says 65,645 and the text layer says 66,645. Nobody
-cheated, but an AI would still read the wrong number. An AI checked these places, not yet
-a person.
-
-The blind files show the same: in 40 of the 42 falsely marked files, at least one stored
-value was truly wrong.
 
 **What it catches, out of 10 each** (serious, then serious or needs a look):
 
 | Amount | Small amount | Unit | Date | ID | Name | Meaning | Added line | Missing line |
 |---|---|---|---|---|---|---|---|---|
-| 10, 10 | 8, 8 | 6, 9 | 9, 10 | 9, 10 | 2, 8 | 2, 8 | 9, 9 | 0, 6 |
+| 9, 9 | 4, 9 | 9, 10 | 8, 9 | 8, 10 | 5, 10 | 8, 9 | 10, 10 | 0, 7 |
 
-**This was the second blind test.** In the first one, an earlier version marked 61 of 90
-changed files serious, sent 70 to a person, and had 29 false alarms in 135. It missed most
-changed names and meanings. I fixed that, and the fixed version got new files. The second
-set is different, so the two scores can't be compared one to one.
+**This was the third blind test, and all three are published.** After each one I fixed what
+it showed, so the next version needed new files. The sets differ, so the scores can't be
+compared one to one. That is why the older version also ran on the new files.
+
+| Blind test | Serious | Serious or a look | False alarms |
+|---|---|---|---|
+| 1 | 61 of 90 | 70 of 90 | 29 of 135 |
+| 2 | 55 of 90 | 78 of 90 | 42 of 135 |
+| **3** | **61 of 90** | **83 of 90** | **9 of 135** |
+
+**What changed before test 3.** Scanners keep making the same few mistakes. They read 1 as
+4, or they cut off the start of a number. Shield now counts these slips in honest scans and
+trusts them less as a sign of a change. It also learned from the files of tests 1 and 2.
+
+**On real scans.** I have 200 public documents with someone else's text layer.
+
+- In the 100 that I kept for checking, 2 files are marked serious and 59 need a look. With
+  the version before, it was 27 and 34. I had already seen these files, so this isn't a
+  blind result.
+- I changed one digit of one amount on 291 of the real pages. Shield flagged 266 of them,
+  114 as serious. On the messiest pages it never says "serious", only "Needs a look".
 
 Speed: about 2.5 seconds a page on a laptop (Core i7-12650H, no graphics card).
 
@@ -89,7 +96,7 @@ flowchart LR
     A --> C[OCR: words in the picture, read twice]
     B --> D[Match by place on the page]
     C --> D
-    D --> E[14 clues for each difference]
+    D --> E[18 clues for each difference]
     E --> F[Small trained model: a score]
     F --> G[Fixed rules: one of three results]
     G --> H[A person decides]
@@ -108,11 +115,11 @@ found: 3 as serious and 9 as "needs a look". None of the 12 honest files got a f
 
 ## Does the model help?
 
-A little. In both blind tests it had 8 fewer false alarms than careful rules written by
-hand (29 against 37, and 42 against 50), and it caught about as many changes. The price: it
-sends more honest files to a person (34 against 8 in the second test).
+Yes, since it learned the typical slips. In blind test 3 it had 9 false alarms, against 54
+for careful rules written by hand, and it caught as many changes (61 against 60). The price:
+it sends more honest files to a person (61 against 11).
 
-Against the simple rule the difference is large: 42 false alarms instead of 96.
+In the first two tests it had only 8 fewer false alarms than those rules.
 
 I also tried boosted trees. They weren't clearly better, so Shield uses the model that can
 be explained on one page: [model card](docs/MODEL_CARD.md).
@@ -139,11 +146,13 @@ ID. [Raw result](results/routes.json).
 
 ## Where it fails
 
-- It can't tell a forger from a bad scanner. Many honest files get a flag.
-- Faint and blurred scans cause most of the false alarms.
-- Small changes between lookalike digits, such as 8 to 3, can get through.
+- It can't tell a forger from a bad scanner. Almost half of the honest files need a look.
+- A number that lost its first or last digits looks like a scanner mistake. Blind test 3
+  had 44,895.14 changed to 4,895.14, and Shield said nothing.
+- Small changes, such as 8 to 3, are often only "Needs a look".
+- On a messy page Shield is less sure, so someone could hide a change among many mistakes.
+  It is then "Needs a look", not "Serious".
 - A missing line is "Needs a look" at most, because scanners skip lines too.
-- A changed name or a changed ordinary word is mostly "Needs a look", not "Serious".
 - My changed files were made by a program. I had no real forged files to test.
 
 **Not checked:** fonts that show one letter and store another, Word files, emails, web
