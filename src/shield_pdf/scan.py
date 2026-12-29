@@ -73,19 +73,10 @@ def differences(page, words) -> tuple[list[Clued], match.Comparison]:
 
 
 def clue_up(comparison, drawn) -> tuple[list[Clued], match.Comparison]:
-    found = comparison.differences
-    clued = []
-    for difference in found:
-        ink = picture.ink_under(drawn, difference.box)
-        rest = (len(found) - 1) / max(comparison.places - 1, 1)
-        line = sum(_same_line(difference.box, other.box) for other in found) - 1
-        clued.append(clues_for(difference, ink, rest, line))
+    clued = [
+        clues_for(d, picture.ink_under(drawn, d.box)) for d in comparison.differences
+    ]
     return clued, comparison
-
-
-def _same_line(a, b) -> bool:
-    middle = (b[1] + b[3]) / 2
-    return a[1] <= middle <= a[3]
 
 
 def _checks(pages: list[PageReport], failed: list[str]) -> list[Check]:

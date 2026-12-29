@@ -9,8 +9,8 @@
    0.02,
    0.15
   ],
-  "gap to the NumPy version": 4.7e-05,
-  "shuffled answers, average ranking": 0.505
+  "gap to the NumPy version": 4.2e-05,
+  "shuffled answers, average ranking": 0.503
  },
  "models": {
   "hand-written rules": {
@@ -41,13 +41,13 @@
    ]
   },
   "logistic regression (NumPy)": {
-   "ranking": 0.9812151766974803,
+   "ranking": 0.9780754554541408,
    "cutoffs": [
-    0.38,
-    0.9
+    0.32,
+    0.86
    ],
    "caught as serious": [
-    322,
+    323,
     450
    ],
    "caught or sent to a person": [
@@ -55,26 +55,26 @@
     450
    ],
    "right place marked": [
-    322,
-    326
+    323,
+    327
    ],
    "false alarms on honest files": [
     3,
     150
    ],
    "needs a look on honest files": [
-    22,
+    20,
     150
    ]
   },
   "logistic regression": {
-   "ranking": 0.9812151766974803,
+   "ranking": 0.9780754554541408,
    "cutoffs": [
-    0.38,
-    0.9
+    0.32,
+    0.86
    ],
    "caught as serious": [
-    322,
+    323,
     450
    ],
    "caught or sent to a person": [
@@ -82,26 +82,26 @@
     450
    ],
    "right place marked": [
-    322,
-    326
+    323,
+    327
    ],
    "false alarms on honest files": [
     3,
     150
    ],
    "needs a look on honest files": [
-    22,
+    20,
     150
    ]
   },
   "boosted trees": {
-   "ranking": 0.9934031805789635,
+   "ranking": 0.9857764061257397,
    "cutoffs": [
-    0.26,
-    0.94
+    0.16,
+    0.99
    ],
    "caught as serious": [
-    355,
+    156,
     450
    ],
    "caught or sent to a person": [
@@ -109,11 +109,11 @@
     450
    ],
    "right place marked": [
-    355,
-    358
+    156,
+    157
    ],
    "false alarms on honest files": [
-    3,
+    1,
     150
    ],
    "needs a look on honest files": [

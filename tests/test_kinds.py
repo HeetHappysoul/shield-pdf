@@ -1,6 +1,13 @@
 import pytest
 
-from shield_pdf.kinds import id_check, kind_of, value_in, well_formed
+from shield_pdf.kinds import (
+    id_check,
+    is_not,
+    kind_of,
+    unit_swapped,
+    value_in,
+    well_formed,
+)
 from shield_pdf.testset import facts
 
 
@@ -60,3 +67,25 @@ def test_gstin_check_digit(rng):
     last = "A" if good[-1] != "A" else "B"
     assert id_check(good[:-1] + last) is False
     assert id_check("INV1234567") is None
+
+
+@pytest.mark.parametrize(
+    ("stored", "seen", "swapped"),
+    [
+        ("Crore", "Lakh", True),
+        ("4.90 Cr", "4.90 Lakh", True),
+        ("Cr", "Crore", False),
+        ("Crove", "Crore", False),
+        ("4.90 Cr", "4.90 Cr", False),
+        ("9.90 Cr", "4.90 Lakh", False),
+    ],
+)
+def test_a_swapped_unit(stored, seen, swapped):
+    assert unit_swapped(stored, seen) is swapped
+
+
+def test_only_a_clear_not_counts():
+    assert is_not("not")
+    assert is_not("NOT,")
+    assert not is_not("no.")  # "Invoice no."
+    assert not is_not("note")

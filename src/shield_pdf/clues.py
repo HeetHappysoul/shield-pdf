@@ -29,8 +29,6 @@ CLUES = {
     "sure": "How sure OCR is about the picture",
     "readings_agree": "Both readings of the picture say the same",
     "second_like_stored": "The second reading agrees with the stored text",
-    "rest_differs": "Share of the rest of the page that also differs",
-    "line_differs": "Other differences on the same line (log)",
     "id_check_broken": "An ID rule passes on the page but fails in the stored text",
     "added": "The stored text has words that OCR doesn't see on the page",
     "added_on_blank": "Number of those letters, if the paper is blank there (log)",
@@ -61,9 +59,7 @@ def kind_of_difference(d: Difference) -> str:
     return kind
 
 
-def clues_for(
-    d: Difference, ink: float, rest_differs: float, line_differs: int
-) -> Clued:
+def clues_for(d: Difference, ink: float) -> Clued:
     kind = kind_of_difference(d)
     stored, seen, second = plain(d.stored), plain(d.seen), plain(d.second)
     changed, added, missing = (d.kind == k for k in ("changed", "added", "missing"))
@@ -72,8 +68,6 @@ def clues_for(
     values = {name: 0.0 for name in CLUES}
     values |= {
         "important": kind in IMPORTANT,
-        "rest_differs": rest_differs,
-        "line_differs": math.log1p(line_differs),
         "added": added,
         "missing": missing,
     }

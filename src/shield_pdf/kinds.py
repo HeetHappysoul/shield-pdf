@@ -83,6 +83,26 @@ def turns_meaning(text: str) -> bool:
     return any(w.strip(".,:;()\"'").casefold() in _TURNS for w in text.split())
 
 
+_NOT = {"not", "never", "without", "cannot"}  # "no" is left out: "no." means number
+
+
+def is_not(text: str) -> bool:
+    """Is it one word that turns a sentence around, such as "not"?"""
+    return text.strip(".,:;()\"'").casefold() in _NOT
+
+
+def unit_swapped(stored: str, seen: str) -> bool:
+    """Is it the same text with another unit, such as "4.90 Cr" and "4.90 Lakh"?"""
+    a, b = (re.findall(r"[a-z]+|[^a-z\s]+", t.casefold()) for t in (stored, seen))
+    if len(a) != len(b):
+        return False
+    other = [(x, y) for x, y in zip(a, b, strict=True) if x != y]
+    return bool(other) and all(
+        x in UNITS and y in UNITS and _UNIT_VALUE[x[:2]] != _UNIT_VALUE[y[:2]]
+        for x, y in other
+    )
+
+
 def _state(word: str) -> str | None:
     for start in ("", "un", "in", "non", "dis", "ir"):
         if word.startswith(start) and word[len(start) :].lstrip("-") in _STATES:

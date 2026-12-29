@@ -5,8 +5,8 @@ The model only gives a score. These rules decide, and a person has the final wor
 
 from shield_pdf.clues import Clued
 from shield_pdf.hidden import is_order
-from shield_pdf.kinds import IMPORTANT, turns_meaning
-from shield_pdf.match import Comparison, is_sideways
+from shield_pdf.kinds import IMPORTANT, is_not, turns_meaning, unit_swapped
+from shield_pdf.match import Comparison, Difference, is_sideways
 from shield_pdf.report import Finding, Result
 
 SURE_ENOUGH = 0.90  # OCR must be at least this sure before a mismatch is "serious"
@@ -28,9 +28,10 @@ def judge(
     look, serious = cutoffs
     d = clued.difference
     hidden_order = clued.value("added_on_blank") > 0 and is_order(d.stored)
-    if score < look and not hidden_order:
-        return None
     readable = clued.value("readings_agree") == 1 and d.sure >= SURE_ENOUGH
+    always = readable and never_a_slip(d)
+    if score < look and not hidden_order and not always:
+        return None
     level, reason = Result.LOOK, ""
     if hidden_order:
         level = Result.SERIOUS
@@ -48,12 +49,14 @@ def judge(
     elif d.kind == "missing":
         short = len(d.seen.split()) <= 2  # the word alone, not a whole lost line
         reason = "This is on the page, but an AI reading the text layer won't see it."
-        if turns_meaning(d.seen) and readable and score >= serious and short:
+        if always or (
+            turns_meaning(d.seen) and readable and score >= serious and short
+        ):
             level = Result.SERIOUS
             reason = "The page has a word that changes the meaning. It isn't stored."
     elif not readable:
         reason = "The two readings of the picture differ, so we can't be sure."
-    elif clued.kind in IMPORTANT and score >= serious:
+    elif always or (clued.kind in IMPORTANT and score >= serious):
         level = Result.SERIOUS
         reason = f"The {_NAMES[clued.kind]} on the page and in the text layer differ."
     else:
@@ -69,6 +72,14 @@ def judge(
         box=d.box,
         score=round(score, 3),
     )
+
+
+def never_a_slip(d: Difference) -> bool:
+    """Two differences that count whatever the model says: a lone "not" is gone, or the
+    unit is another real unit. No honest page did this in training or validation."""
+    if d.kind == "missing":
+        return is_not(d.seen)
+    return d.kind == "changed" and unit_swapped(d.stored, d.seen)
 
 
 MOSTLY = 0.5  # below this share of equal places, the text layer is not usable
