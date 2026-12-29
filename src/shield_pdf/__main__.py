@@ -65,6 +65,7 @@ _LAB = {
     "build": "make the synthetic test set (needs Tesseract's English data)",
     "samples": "make the three example files for the web page",
     "leaks": "check that nothing but the words gives the changes away",
+    "planted": "change one amount on real scans and see if Shield notices",
     "train": "train the model and choose the cut-offs",
     "evaluate": "print and save every score on the test files",
     "routes": "test which ways of reading a PDF fool Gemini (needs a key in .env)",
@@ -118,6 +119,10 @@ def _lab(args: argparse.Namespace) -> None:
             evaluate.hidden_orders(args.folder)
         else:
             evaluate.blind(args.folder)
+    elif command == "planted":
+        from shield_pdf.lab import planted
+
+        planted.run()
     elif command == "speed":
         from shield_pdf.lab import speed_test
 

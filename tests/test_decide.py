@@ -11,10 +11,12 @@ from shield_pdf.report import Result
 from shield_pdf.textlayer import StoredWord
 
 
-def judged(stored: str, seen: str, ink: float = 0.2, share: float = 1.0):
+def judged(
+    stored: str, seen: str, ink: float = 0.2, share: float = 1.0, nearby: int = 0
+):
     printed = row(SeenWord, seen)
     (d,) = compare(row(StoredWord, stored), printed, printed).differences
-    clued = clues_for(d, ink)
+    clued = clues_for(d, ink, nearby)
     model = scoring.load()
     return decide.judge(clued, model.score(clued), model.cutoffs, 1, share)
 
@@ -31,6 +33,10 @@ def test_every_size_of_change_to_an_amount_is_serious(stored):
         ("Rs. 4.90 Lakh", "Rs. 4.90 Crore"),
         ("The client is eligible", "The client is not eligible"),
         ("Valid until 31.03.2028", "Valid until 31.03.2026"),
+        ("Rs. 21,56,137/-", "Rs. 21,56,173/-"),
+        ("Loan account is open", "Loan account is closed"),
+        ("Paid within 6 years", "Paid within 6 months"),
+        ("Name Tarini Shah", "Name Meenal Shah"),
     ],
 )
 def test_units_dates_and_a_missing_not_are_serious(stored, seen):
@@ -42,6 +48,16 @@ def test_units_dates_and_a_missing_not_are_serious(stored, seen):
 )
 def test_ordinary_misread_words_are_ignored(stored, seen):
     assert judged(stored, seen) is None
+
+
+def test_a_number_that_was_cut_short_is_not_serious():
+    found = judged("Total 349.81", "Total 17,349.81")
+    assert found is None or found.level is Result.LOOK
+
+
+def test_a_changed_amount_on_a_very_messy_page_still_gets_a_look():
+    found = judged("Rs. 7,250.00", "Rs. 5,250.00", nearby=200)
+    assert found.level is Result.LOOK
 
 
 def test_nothing_is_serious_when_most_of_the_page_does_not_line_up():

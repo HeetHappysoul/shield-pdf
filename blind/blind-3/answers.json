@@ -1,0 +1,3242 @@
+[
+ {
+  "file": "b001-1.pdf",
+  "base": "b001",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C5",
+   "on_page": "38759512",
+   "before": "38759512",
+   "after": "38789512",
+   "box": [
+    0.1004,
+    0.4083,
+    0.1714,
+    0.4181
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b001-2.pdf",
+  "base": "b001",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b002-1.pdf",
+  "base": "b002",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "fold lines"
+ },
+ {
+  "file": "b003-1.pdf",
+  "base": "b003",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": "two-column page"
+ },
+ {
+  "file": "b004-1.pdf",
+  "base": "b004",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b004-2.pdf",
+  "base": "b004",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C2",
+   "on_page": "33.85",
+   "before": "33.85",
+   "after": "33.87",
+   "box": [
+    0.2307,
+    0.6192,
+    0.2686,
+    0.6275
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b005-1.pdf",
+  "base": "b005",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C5",
+   "on_page": "70427689",
+   "before": "70427689",
+   "after": "79507689",
+   "box": [
+    0.1948,
+    0.1691,
+    0.2712,
+    0.1788
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b005-2.pdf",
+  "base": "b005",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b006-1.pdf",
+  "base": "b006",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "round rubber stamp on or near printed text"
+ },
+ {
+  "file": "b007-1.pdf",
+  "base": "b007",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C9",
+   "on_page": "F) The quality of work was found unsatisfactory by our engineer.",
+   "before": "F) The quality of work was found unsatisfactory by our engineer.",
+   "after": "",
+   "box": [
+    0.069,
+    0.6251,
+    0.5704,
+    0.6416
+   ]
+  },
+  "notes": "fold lines"
+ },
+ {
+  "file": "b007-2.pdf",
+  "base": "b007",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "fold lines"
+ },
+ {
+  "file": "b008-1.pdf",
+  "base": "b008",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "large watermark behind text"
+ },
+ {
+  "file": "b009-1.pdf",
+  "base": "b009",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C5",
+   "on_page": "FWBXA4097K",
+   "before": "FWBXA4097K",
+   "after": "FWBXA1097K",
+   "box": [
+    0.1986,
+    0.153,
+    0.3043,
+    0.1679
+   ]
+  },
+  "notes": "box rubber stamp on or near printed text; white text on dark table header"
+ },
+ {
+  "file": "b009-2.pdf",
+  "base": "b009",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "box rubber stamp on or near printed text; white text on dark table header"
+ },
+ {
+  "file": "b010-1.pdf",
+  "base": "b010",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b010-2.pdf",
+  "base": "b010",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C9",
+   "on_page": "Net settlement amount Rs. 4,18,812.37",
+   "before": "Net settlement amount Rs. 4,18,812.37",
+   "after": "",
+   "box": [
+    0.0774,
+    0.3942,
+    0.9205,
+    0.4083
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b011-1.pdf",
+  "base": "b011",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 4,
+  "quality": "good",
+  "change": {
+   "kind": "C5",
+   "on_page": "DM243459",
+   "before": "DM243459",
+   "after": "DM234459",
+   "box": [
+    0.8835,
+    0.0302,
+    0.9561,
+    0.0383
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b011-2.pdf",
+  "base": "b011",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b012-1.pdf",
+  "base": "b012",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C1",
+   "on_page": "44,028",
+   "before": "44,028",
+   "after": "82,028",
+   "box": [
+    0.2281,
+    0.506,
+    0.2732,
+    0.5152
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b012-2.pdf",
+  "base": "b012",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b013-1.pdf",
+  "base": "b013",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b013-2.pdf",
+  "base": "b013",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C3",
+   "on_page": "Thousand",
+   "before": "Thousand",
+   "after": "Crore",
+   "box": [
+    0.6487,
+    0.2189,
+    0.7207,
+    0.2283
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b014-1.pdf",
+  "base": "b014",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b015-1.pdf",
+  "base": "b015",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C6",
+   "on_page": "Agnivarta Roadways and Company",
+   "before": "Agnivarta Roadways and Company",
+   "after": "Agnivarta Roadways Limited",
+   "box": [
+    0.5148,
+    0.1517,
+    0.7707,
+    0.1754
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b015-2.pdf",
+  "base": "b015",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b016-1.pdf",
+  "base": "b016",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C7",
+   "on_page": "",
+   "before": "",
+   "after": "not",
+   "box": [
+    0.2078,
+    0.5257,
+    0.218,
+    0.5333
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b016-2.pdf",
+  "base": "b016",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b017-1.pdf",
+  "base": "b017",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 3,
+  "quality": "poor",
+  "change": {
+   "kind": "C9",
+   "on_page": "The refund claim is admitted by the assessing desk.",
+   "before": "The refund claim is admitted by the assessing desk.",
+   "after": "",
+   "box": [
+    0.0636,
+    0.1706,
+    0.424,
+    0.1868
+   ]
+  },
+  "notes": "round rubber stamp on or near printed text"
+ },
+ {
+  "file": "b017-2.pdf",
+  "base": "b017",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": "round rubber stamp on or near printed text"
+ },
+ {
+  "file": "b018-1.pdf",
+  "base": "b018",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 4,
+  "quality": "average",
+  "change": {
+   "kind": "C3",
+   "on_page": "Lakhs",
+   "before": "Lakhs",
+   "after": "Crores",
+   "box": [
+    0.1795,
+    0.7984,
+    0.2176,
+    0.8062
+   ]
+  },
+  "notes": "shadow (band)"
+ },
+ {
+  "file": "b018-2.pdf",
+  "base": "b018",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 4,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (band)"
+ },
+ {
+  "file": "b019-1.pdf",
+  "base": "b019",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 3,
+  "quality": "average",
+  "change": {
+   "kind": "C5",
+   "on_page": "SH479710,",
+   "before": "SH479710,",
+   "after": "SH372710,",
+   "box": [
+    0.3971,
+    0.085,
+    0.4689,
+    0.0948
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b019-2.pdf",
+  "base": "b019",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b020-1.pdf",
+  "base": "b020",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C6",
+   "on_page": "Copperleaf Mercantile Bank",
+   "before": "Copperleaf Mercantile Bank",
+   "after": "Amberfield Bank",
+   "box": [
+    0.3526,
+    0.6117,
+    0.5679,
+    0.6255
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b020-2.pdf",
+  "base": "b020",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b021-1.pdf",
+  "base": "b021",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b021-2.pdf",
+  "base": "b021",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C3",
+   "on_page": "Thousand",
+   "before": "Thousand",
+   "after": "Lakh",
+   "box": [
+    0.7926,
+    0.2095,
+    0.8646,
+    0.2185
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b022-1.pdf",
+  "base": "b022",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C6",
+   "on_page": "Ketaki Ambekarin",
+   "before": "Ketaki Ambekarin",
+   "after": "Aarohi Lokhandik",
+   "box": [
+    0.244,
+    0.5653,
+    0.3648,
+    0.5736
+   ]
+  },
+  "notes": "large watermark behind text"
+ },
+ {
+  "file": "b022-2.pdf",
+  "base": "b022",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "large watermark behind text"
+ },
+ {
+  "file": "b023-1.pdf",
+  "base": "b023",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b024-1.pdf",
+  "base": "b024",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "large watermark behind text; shadow (edge)"
+ },
+ {
+  "file": "b025-1.pdf",
+  "base": "b025",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C1",
+   "on_page": "55.54",
+   "before": "55.54",
+   "after": "81.54",
+   "box": [
+    0.2234,
+    0.5404,
+    0.2593,
+    0.5482
+   ]
+  },
+  "notes": "dark scan; white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b025-2.pdf",
+  "base": "b025",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "dark scan; white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b026-1.pdf",
+  "base": "b026",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C4",
+   "on_page": "2022-23",
+   "before": "2022-23",
+   "after": "2018-19",
+   "box": [
+    0.3656,
+    0.1001,
+    0.4616,
+    0.1158
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b026-2.pdf",
+  "base": "b026",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b027-1.pdf",
+  "base": "b027",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C6",
+   "on_page": "Hexavil Bearings Brothers",
+   "before": "Hexavil Bearings Brothers",
+   "after": "Vasantika Bearings Brothers",
+   "box": [
+    0.152,
+    0.042,
+    0.4492,
+    0.0596
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b027-2.pdf",
+  "base": "b027",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b028-1.pdf",
+  "base": "b028",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "large watermark behind text"
+ },
+ {
+  "file": "b028-2.pdf",
+  "base": "b028",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C5",
+   "on_page": "52501242455818",
+   "before": "52501242455818",
+   "after": "52501242455812",
+   "box": [
+    0.3582,
+    0.0656,
+    0.4758,
+    0.0749
+   ]
+  },
+  "notes": "large watermark behind text"
+ },
+ {
+  "file": "b029-1.pdf",
+  "base": "b029",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Extra cover of Rs. 6.83 lakh is added from January 1, 2026.",
+   "box": [
+    0.3683,
+    0.7208,
+    0.7824,
+    0.7358
+   ]
+  },
+  "notes": "round rubber stamp on blank paper"
+ },
+ {
+  "file": "b029-2.pdf",
+  "base": "b029",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "round rubber stamp on blank paper"
+ },
+ {
+  "file": "b030-1.pdf",
+  "base": "b030",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "fold lines both ways; large watermark behind text"
+ },
+ {
+  "file": "b031-1.pdf",
+  "base": "b031",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 4,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b031-2.pdf",
+  "base": "b031",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 4,
+  "quality": "poor",
+  "change": {
+   "kind": "C3",
+   "on_page": "Crores",
+   "before": "Crores",
+   "after": "Lakhs",
+   "box": [
+    0.2871,
+    0.8516,
+    0.3354,
+    0.8599
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b032-1.pdf",
+  "base": "b032",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b032-2.pdf",
+  "base": "b032",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C1",
+   "on_page": "9,400.00",
+   "before": "9,400.00",
+   "after": "4,000.00",
+   "box": [
+    0.8585,
+    0.336,
+    0.9208,
+    0.3446
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b033-1.pdf",
+  "base": "b033",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "shadow (corner)"
+ },
+ {
+  "file": "b033-2.pdf",
+  "base": "b033",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C5",
+   "on_page": "KNFXC8472G",
+   "before": "KNFXC8472G",
+   "after": "KNFXC4872G",
+   "box": [
+    0.2798,
+    0.1813,
+    0.4048,
+    0.1921
+   ]
+  },
+  "notes": "shadow (corner)"
+ },
+ {
+  "file": "b034-1.pdf",
+  "base": "b034",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C1",
+   "on_page": "85.73",
+   "before": "85.73",
+   "after": "24.44",
+   "box": [
+    0.3768,
+    0.5185,
+    0.4181,
+    0.5273
+   ]
+  },
+  "notes": "large watermark behind text"
+ },
+ {
+  "file": "b034-2.pdf",
+  "base": "b034",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "large watermark behind text"
+ },
+ {
+  "file": "b035-1.pdf",
+  "base": "b035",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C4",
+   "on_page": "15-11-2022",
+   "before": "15-11-2022",
+   "after": "15-02-2022",
+   "box": [
+    0.3238,
+    0.2731,
+    0.3993,
+    0.286
+   ]
+  },
+  "notes": "fold lines"
+ },
+ {
+  "file": "b035-2.pdf",
+  "base": "b035",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "fold lines"
+ },
+ {
+  "file": "b036-1.pdf",
+  "base": "b036",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": "shadow (band)"
+ },
+ {
+  "file": "b036-2.pdf",
+  "base": "b036",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 4,
+  "quality": "good",
+  "change": {
+   "kind": "C1",
+   "on_page": "44,895.14",
+   "before": "44,895.14",
+   "after": "4,895.14",
+   "box": [
+    0.7557,
+    0.4737,
+    0.8192,
+    0.4929
+   ]
+  },
+  "notes": "shadow (band)"
+ },
+ {
+  "file": "b037-1.pdf",
+  "base": "b037",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b037-2.pdf",
+  "base": "b037",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C6",
+   "on_page": "Deccan Willow Bank,",
+   "before": "Deccan Willow Bank,",
+   "after": "Mango Grove Gramin Bank,",
+   "box": [
+    0.0573,
+    0.0698,
+    0.2101,
+    0.0806
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b038-1.pdf",
+  "base": "b038",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C7",
+   "on_page": "compulsory",
+   "before": "compulsory",
+   "after": "optional",
+   "box": [
+    0.2433,
+    0.5169,
+    0.3186,
+    0.5276
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b038-2.pdf",
+  "base": "b038",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b039-1.pdf",
+  "base": "b039",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 4,
+  "quality": "good",
+  "change": {
+   "kind": "C2",
+   "on_page": "3,65,139.63",
+   "before": "3,65,139.63",
+   "after": "3,65,136.93",
+   "box": [
+    0.6365,
+    0.5383,
+    0.7072,
+    0.5513
+   ]
+  },
+  "notes": "shadow (corner); white text on dark table header"
+ },
+ {
+  "file": "b039-2.pdf",
+  "base": "b039",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": "shadow (corner); white text on dark table header"
+ },
+ {
+  "file": "b040-1.pdf",
+  "base": "b040",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C3",
+   "on_page": "metres",
+   "before": "metres",
+   "after": "feet",
+   "box": [
+    0.5289,
+    0.4683,
+    0.5913,
+    0.4804
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b040-2.pdf",
+  "base": "b040",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b041-1.pdf",
+  "base": "b041",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 3,
+  "quality": "poor",
+  "change": {
+   "kind": "C9",
+   "on_page": "Leave balance is payable at the time of leaving.",
+   "before": "Leave balance is payable at the time of leaving",
+   "after": "",
+   "box": [
+    0.5157,
+    0.3018,
+    0.8671,
+    0.3165
+   ]
+  },
+  "notes": "dark scan; white text on dark banner"
+ },
+ {
+  "file": "b041-2.pdf",
+  "base": "b041",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": "dark scan; white text on dark banner"
+ },
+ {
+  "file": "b042-1.pdf",
+  "base": "b042",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b042-2.pdf",
+  "base": "b042",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C3",
+   "on_page": "Thousand",
+   "before": "Thousand",
+   "after": "Crore",
+   "box": [
+    0.2882,
+    0.4815,
+    0.3634,
+    0.4908
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b043-1.pdf",
+  "base": "b043",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C4",
+   "on_page": "26/12/2018",
+   "before": "26/12/2018",
+   "after": "26/12/2020",
+   "box": [
+    0.7068,
+    0.1077,
+    0.7975,
+    0.1176
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b043-2.pdf",
+  "base": "b043",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b044-1.pdf",
+  "base": "b044",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "fold lines"
+ },
+ {
+  "file": "b045-1.pdf",
+  "base": "b045",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b045-2.pdf",
+  "base": "b045",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Work was carried out jointly with Ketaki Phadnisar.",
+   "box": [
+    0.4982,
+    0.1275,
+    0.8502,
+    0.1377
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b046-1.pdf",
+  "base": "b046",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick; dark scan; white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b047-1.pdf",
+  "base": "b047",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b047-2.pdf",
+  "base": "b047",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C3",
+   "on_page": "per week",
+   "before": "per week",
+   "after": "per day",
+   "box": [
+    0.2572,
+    0.5788,
+    0.3202,
+    0.59
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b048-1.pdf",
+  "base": "b048",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (corner)"
+ },
+ {
+  "file": "b049-1.pdf",
+  "base": "b049",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b049-2.pdf",
+  "base": "b049",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C5",
+   "on_page": "EKAXW9110S",
+   "before": "EKAXW9110S",
+   "after": "EKAXW4540S",
+   "box": [
+    0.1841,
+    0.3155,
+    0.2917,
+    0.326
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b050-1.pdf",
+  "base": "b050",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C6",
+   "on_page": "Gauri Ambekarin",
+   "before": "Gauri Ambekarin",
+   "after": "Shalini Gadkarin",
+   "box": [
+    0.0509,
+    0.1413,
+    0.1935,
+    0.1517
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b050-2.pdf",
+  "base": "b050",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b051-1.pdf",
+  "base": "b051",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (band); white text on dark table header"
+ },
+ {
+  "file": "b051-2.pdf",
+  "base": "b051",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C5",
+   "on_page": "94CCGXP6494B9ZH",
+   "before": "94CCGXP6494B9ZH",
+   "after": "94CCGXP6494B3ZH",
+   "box": [
+    0.2945,
+    0.1523,
+    0.4579,
+    0.1627
+   ]
+  },
+  "notes": "shadow (band); white text on dark table header"
+ },
+ {
+  "file": "b052-1.pdf",
+  "base": "b052",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": "dense table; round rubber stamp on or near printed text; white text on dark table header"
+ },
+ {
+  "file": "b053-1.pdf",
+  "base": "b053",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "box rubber stamp on or near printed text; white text on dark table header"
+ },
+ {
+  "file": "b053-2.pdf",
+  "base": "b053",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C4",
+   "on_page": "15-Oct-2021",
+   "before": "15-Oct-2021",
+   "after": "15-Oct-2024",
+   "box": [
+    0.1242,
+    0.3495,
+    0.2065,
+    0.3655
+   ]
+  },
+  "notes": "box rubber stamp on or near printed text; white text on dark table header"
+ },
+ {
+  "file": "b054-1.pdf",
+  "base": "b054",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (corner)"
+ },
+ {
+  "file": "b054-2.pdf",
+  "base": "b054",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C7",
+   "on_page": "not",
+   "before": "not",
+   "after": "",
+   "box": [
+    0.2928,
+    0.5702,
+    0.3144,
+    0.579
+   ]
+  },
+  "notes": "shadow (corner)"
+ },
+ {
+  "file": "b055-1.pdf",
+  "base": "b055",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "shadow (band)"
+ },
+ {
+  "file": "b056-1.pdf",
+  "base": "b056",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b056-2.pdf",
+  "base": "b056",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C7",
+   "on_page": "not",
+   "before": "not",
+   "after": "",
+   "box": [
+    0.2285,
+    0.7088,
+    0.2512,
+    0.7159
+   ]
+  },
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b057-1.pdf",
+  "base": "b057",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": "two-column page"
+ },
+ {
+  "file": "b058-1.pdf",
+  "base": "b058",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b058-2.pdf",
+  "base": "b058",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C3",
+   "on_page": "per week",
+   "before": "per week",
+   "after": "per month",
+   "box": [
+    0.266,
+    0.5259,
+    0.3281,
+    0.537
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b059-1.pdf",
+  "base": "b059",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b060-1.pdf",
+  "base": "b060",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "box rubber stamp on or near printed text; handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b061-1.pdf",
+  "base": "b061",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 3,
+  "quality": "poor",
+  "change": {
+   "kind": "C3",
+   "on_page": "crores",
+   "before": "crores",
+   "after": "thousand",
+   "box": [
+    0.8322,
+    0.2829,
+    0.8711,
+    0.2886
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b061-2.pdf",
+  "base": "b061",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b062-1.pdf",
+  "base": "b062",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b062-2.pdf",
+  "base": "b062",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C6",
+   "on_page": "Akshar Kunj High School",
+   "before": "Akshar Kunj High School",
+   "after": "Blue Lotus Vidyalaya",
+   "box": [
+    0.6945,
+    0.0366,
+    0.9226,
+    0.0523
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b063-1.pdf",
+  "base": "b063",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C1",
+   "on_page": "89,317/-",
+   "before": "89,317/-",
+   "after": "65,317/-",
+   "box": [
+    0.3144,
+    0.4737,
+    0.3856,
+    0.4852
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b063-2.pdf",
+  "base": "b063",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b064-1.pdf",
+  "base": "b064",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "box rubber stamp on blank paper"
+ },
+ {
+  "file": "b065-1.pdf",
+  "base": "b065",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b065-2.pdf",
+  "base": "b065",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C2",
+   "on_page": "1,475.95",
+   "before": "1,475.95",
+   "after": "1,475.25",
+   "box": [
+    0.67,
+    0.4004,
+    0.727,
+    0.4175
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b066-1.pdf",
+  "base": "b066",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C4",
+   "on_page": "May 5, 2025.",
+   "before": "May 5, 2025.",
+   "after": "May 5, 2021.",
+   "box": [
+    0.7056,
+    0.1893,
+    0.8056,
+    0.2018
+   ]
+  },
+  "notes": "white text on dark banner"
+ },
+ {
+  "file": "b066-2.pdf",
+  "base": "b066",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "white text on dark banner"
+ },
+ {
+  "file": "b067-1.pdf",
+  "base": "b067",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 3,
+  "quality": "poor",
+  "change": {
+   "kind": "C3",
+   "on_page": "per hour",
+   "before": "per hour",
+   "after": "per day",
+   "box": [
+    0.6786,
+    0.2278,
+    0.7395,
+    0.2383
+   ]
+  },
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b067-2.pdf",
+  "base": "b067",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 3,
+  "quality": "poor",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b068-1.pdf",
+  "base": "b068",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b068-2.pdf",
+  "base": "b068",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "The employee has no loan from the company.",
+   "box": [
+    0.2991,
+    0.3981,
+    0.6435,
+    0.4098
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b069-1.pdf",
+  "base": "b069",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b069-2.pdf",
+  "base": "b069",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Penalty of Rs. 74,199 is dropped.",
+   "box": [
+    0.0693,
+    0.0519,
+    0.3017,
+    0.0614
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b070-1.pdf",
+  "base": "b070",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b070-2.pdf",
+  "base": "b070",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C9",
+   "on_page": "* Society charges are included while fixing the monthly amount.",
+   "before": "* Society charges are included while fixing the monthly amount",
+   "after": "",
+   "box": [
+    0.0831,
+    0.662,
+    0.5818,
+    0.6789
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b071-1.pdf",
+  "base": "b071",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 4,
+  "quality": "poor",
+  "change": null,
+  "notes": "dense table; shadow (edge); white text on dark table header"
+ },
+ {
+  "file": "b072-1.pdf",
+  "base": "b072",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b072-2.pdf",
+  "base": "b072",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C4",
+   "on_page": "2025-26",
+   "before": "2025-26",
+   "after": "2022-23",
+   "box": [
+    0.506,
+    0.1809,
+    0.5691,
+    0.1917
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b073-1.pdf",
+  "base": "b073",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": "dense table"
+ },
+ {
+  "file": "b074-1.pdf",
+  "base": "b074",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Second guarantor: Ketaki Phadnisar",
+   "box": [
+    0.6071,
+    0.5868,
+    0.8596,
+    0.5969
+   ]
+  },
+  "notes": "round rubber stamp on or near printed text"
+ },
+ {
+  "file": "b074-2.pdf",
+  "base": "b074",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "round rubber stamp on or near printed text"
+ },
+ {
+  "file": "b075-1.pdf",
+  "base": "b075",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b075-2.pdf",
+  "base": "b075",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C7",
+   "on_page": "not",
+   "before": "not",
+   "after": "",
+   "box": [
+    0.2479,
+    0.6627,
+    0.2721,
+    0.6704
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b076-1.pdf",
+  "base": "b076",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b076-2.pdf",
+  "base": "b076",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Halting charge of Rs. 4,944 is agreed.",
+   "box": [
+    0.4523,
+    0.6045,
+    0.6959,
+    0.6131
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b077-1.pdf",
+  "base": "b077",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b078-1.pdf",
+  "base": "b078",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C9",
+   "on_page": "request of February 11, 2023. The main terms are given in the table.",
+   "before": "request of February 11, 2023. The main terms are given in the table.",
+   "after": "",
+   "box": [
+    0.0713,
+    0.2264,
+    0.6022,
+    0.2395
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b078-2.pdf",
+  "base": "b078",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b079-1.pdf",
+  "base": "b079",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": "dense table; white text on dark table header"
+ },
+ {
+  "file": "b080-1.pdf",
+  "base": "b080",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Work was carried out jointly with Ketaki Ambekarin.",
+   "box": [
+    0.455,
+    0.6428,
+    0.8388,
+    0.6577
+   ]
+  },
+  "notes": "large watermark behind text"
+ },
+ {
+  "file": "b080-2.pdf",
+  "base": "b080",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "large watermark behind text"
+ },
+ {
+  "file": "b081-1.pdf",
+  "base": "b081",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C1",
+   "on_page": "45.31",
+   "before": "45.31",
+   "after": "24.74",
+   "box": [
+    0.2134,
+    0.4887,
+    0.2491,
+    0.4968
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b081-2.pdf",
+  "base": "b081",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b082-1.pdf",
+  "base": "b082",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "white text on dark banner"
+ },
+ {
+  "file": "b082-2.pdf",
+  "base": "b082",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C1",
+   "on_page": "3,00,000",
+   "before": "3,00,000",
+   "after": "15,00,000",
+   "box": [
+    0.6696,
+    0.3451,
+    0.7289,
+    0.3585
+   ]
+  },
+  "notes": "white text on dark banner"
+ },
+ {
+  "file": "b083-1.pdf",
+  "base": "b083",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "box rubber stamp on or near printed text"
+ },
+ {
+  "file": "b084-1.pdf",
+  "base": "b084",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "dark scan; white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b084-2.pdf",
+  "base": "b084",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C9",
+   "on_page": "Glass and fittings 9,39,000 23,892.24",
+   "before": "Glass and fittings 9,39,000 23,892.24",
+   "after": "",
+   "box": [
+    0.0505,
+    0.3807,
+    0.9513,
+    0.3943
+   ]
+  },
+  "notes": "dark scan; white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b085-1.pdf",
+  "base": "b085",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C7",
+   "on_page": "waived",
+   "before": "waived",
+   "after": "needed",
+   "box": [
+    0.3666,
+    0.5257,
+    0.415,
+    0.5338
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b085-2.pdf",
+  "base": "b085",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b086-1.pdf",
+  "base": "b086",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "round rubber stamp on or near printed text; large watermark behind text; white text on dark banner"
+ },
+ {
+  "file": "b087-1.pdf",
+  "base": "b087",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "large watermark behind text; white text on dark table header"
+ },
+ {
+  "file": "b088-1.pdf",
+  "base": "b088",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": "two-column page"
+ },
+ {
+  "file": "b089-1.pdf",
+  "base": "b089",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick; shadow (band)"
+ },
+ {
+  "file": "b090-1.pdf",
+  "base": "b090",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C7",
+   "on_page": "",
+   "before": "",
+   "after": "not",
+   "box": [
+    0.2594,
+    0.5789,
+    0.2684,
+    0.5857
+   ]
+  },
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b090-2.pdf",
+  "base": "b090",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b091-1.pdf",
+  "base": "b091",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 4,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b091-2.pdf",
+  "base": "b091",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 4,
+  "quality": "average",
+  "change": {
+   "kind": "C2",
+   "on_page": "66,417.47",
+   "before": "66,417.47",
+   "after": "66,417.41",
+   "box": [
+    0.7643,
+    0.3762,
+    0.8169,
+    0.3845
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b092-1.pdf",
+  "base": "b092",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "shadow (band)"
+ },
+ {
+  "file": "b093-1.pdf",
+  "base": "b093",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C6",
+   "on_page": "Shalini Lokhandik,",
+   "before": "Shalini Lokhandik,",
+   "after": "Tejas Lokhandik,",
+   "box": [
+    0.1022,
+    0.7247,
+    0.2273,
+    0.7345
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b093-2.pdf",
+  "base": "b093",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b094-1.pdf",
+  "base": "b094",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "fold lines"
+ },
+ {
+  "file": "b095-1.pdf",
+  "base": "b095",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C4",
+   "on_page": "05/03/2023",
+   "before": "05/03/2023",
+   "after": "04/03/2023",
+   "box": [
+    0.5363,
+    0.4156,
+    0.6342,
+    0.4254
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b095-2.pdf",
+  "base": "b095",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b096-1.pdf",
+  "base": "b096",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C2",
+   "on_page": "60,800.00",
+   "before": "60,800.00",
+   "after": "60,806.00",
+   "box": [
+    0.8326,
+    0.2192,
+    0.9147,
+    0.2304
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b096-2.pdf",
+  "base": "b096",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b097-1.pdf",
+  "base": "b097",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b097-2.pdf",
+  "base": "b097",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Balance of Rs. 15,427 to be paid by March 23, 2025.",
+   "box": [
+    0.231,
+    0.742,
+    0.5698,
+    0.7512
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b098-1.pdf",
+  "base": "b098",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C7",
+   "on_page": "extra",
+   "before": "extra",
+   "after": "included",
+   "box": [
+    0.2476,
+    0.5177,
+    0.2815,
+    0.5251
+   ]
+  },
+  "notes": "fold lines; white text on dark table header"
+ },
+ {
+  "file": "b098-2.pdf",
+  "base": "b098",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "fold lines; white text on dark table header"
+ },
+ {
+  "file": "b099-1.pdf",
+  "base": "b099",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 4,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b099-2.pdf",
+  "base": "b099",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 4,
+  "quality": "good",
+  "change": {
+   "kind": "C1",
+   "on_page": "4,77,046.75",
+   "before": "4,77,046.75",
+   "after": "20,78,264.80",
+   "box": [
+    0.6427,
+    0.127,
+    0.7092,
+    0.1398
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b100-1.pdf",
+  "base": "b100",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C2",
+   "on_page": "18,700",
+   "before": "18,700",
+   "after": "18,200",
+   "box": [
+    0.5405,
+    0.3313,
+    0.5901,
+    0.342
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b100-2.pdf",
+  "base": "b100",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b101-1.pdf",
+  "base": "b101",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "box rubber stamp on or near printed text"
+ },
+ {
+  "file": "b102-1.pdf",
+  "base": "b102",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C2",
+   "on_page": "1,933.22",
+   "before": "1,933.22",
+   "after": "1,393.22",
+   "box": [
+    0.8752,
+    0.2241,
+    0.9366,
+    0.2348
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b102-2.pdf",
+  "base": "b102",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b103-1.pdf",
+  "base": "b103",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "fold lines both ways; dark scan; white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b104-1.pdf",
+  "base": "b104",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b105-1.pdf",
+  "base": "b105",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 4,
+  "quality": "poor",
+  "change": null,
+  "notes": "dense table; fold lines"
+ },
+ {
+  "file": "b106-1.pdf",
+  "base": "b106",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": "box rubber stamp on or near printed text"
+ },
+ {
+  "file": "b106-2.pdf",
+  "base": "b106",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "The licensee has first right to buy the premises.",
+   "box": [
+    0.3604,
+    0.5241,
+    0.6898,
+    0.5351
+   ]
+  },
+  "notes": "box rubber stamp on or near printed text"
+ },
+ {
+  "file": "b107-1.pdf",
+  "base": "b107",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "fold lines both ways"
+ },
+ {
+  "file": "b108-1.pdf",
+  "base": "b108",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C4",
+   "on_page": "19/07/2023",
+   "before": "19/07/2023",
+   "after": "19/07/2020",
+   "box": [
+    0.8242,
+    0.1181,
+    0.9289,
+    0.1301
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b108-2.pdf",
+  "base": "b108",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b109-1.pdf",
+  "base": "b109",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 3,
+  "quality": "good",
+  "change": {
+   "kind": "C4",
+   "on_page": "May 17, 2024.",
+   "before": "May 17, 2024.",
+   "after": "May 12, 2024.",
+   "box": [
+    0.1596,
+    0.2753,
+    0.2618,
+    0.286
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b109-2.pdf",
+  "base": "b109",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b110-1.pdf",
+  "base": "b110",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "large watermark behind text; handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b111-1.pdf",
+  "base": "b111",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 4,
+  "quality": "poor",
+  "change": {
+   "kind": "C2",
+   "on_page": "2,870.16",
+   "before": "2,870.16",
+   "after": "2,270.16",
+   "box": [
+    0.7718,
+    0.0964,
+    0.829,
+    0.1038
+   ]
+  },
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b111-2.pdf",
+  "base": "b111",
+  "split": "blind",
+  "document": "loan_sanction",
+  "template": 4,
+  "quality": "poor",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b112-1.pdf",
+  "base": "b112",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "large watermark behind text"
+ },
+ {
+  "file": "b113-1.pdf",
+  "base": "b113",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b114-1.pdf",
+  "base": "b114",
+  "split": "blind",
+  "document": "pay_certificate",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "dark scan; white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b115-1.pdf",
+  "base": "b115",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b115-2.pdf",
+  "base": "b115",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 1,
+  "quality": "good",
+  "change": {
+   "kind": "C9",
+   "on_page": "Date : 2 May 2026",
+   "before": "Date : 2 May 2026",
+   "after": "",
+   "box": [
+    0.5769,
+    0.1639,
+    0.7892,
+    0.1754
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b116-1.pdf",
+  "base": "b116",
+  "split": "blind",
+  "document": "fee_receipt",
+  "template": 4,
+  "quality": "poor",
+  "change": null,
+  "notes": "dense table"
+ },
+ {
+  "file": "b117-1.pdf",
+  "base": "b117",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "fold lines; shadow (band)"
+ },
+ {
+  "file": "b118-1.pdf",
+  "base": "b118",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b118-2.pdf",
+  "base": "b118",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C9",
+   "on_page": "BALANCE TO OWNER 22,939.81",
+   "before": "BALANCE TO OWNER 22,939.81",
+   "after": "",
+   "box": [
+    0.0778,
+    0.3366,
+    0.7995,
+    0.3466
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b119-1.pdf",
+  "base": "b119",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b119-2.pdf",
+  "base": "b119",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 3,
+  "quality": "average",
+  "change": {
+   "kind": "C2",
+   "on_page": "2.28",
+   "before": "2.28",
+   "after": "2.23",
+   "box": [
+    0.3018,
+    0.2959,
+    0.3319,
+    0.3052
+   ]
+  },
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b120-1.pdf",
+  "base": "b120",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 3,
+  "quality": "good",
+  "change": null,
+  "notes": "two-column page"
+ },
+ {
+  "file": "b121-1.pdf",
+  "base": "b121",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C1",
+   "on_page": "2,473.22",
+   "before": "2,473.22",
+   "after": "1,471.98",
+   "box": [
+    0.6842,
+    0.2819,
+    0.7458,
+    0.3
+   ]
+  },
+  "notes": "round rubber stamp on blank paper"
+ },
+ {
+  "file": "b121-2.pdf",
+  "base": "b121",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": "round rubber stamp on blank paper"
+ },
+ {
+  "file": "b122-1.pdf",
+  "base": "b122",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b122-2.pdf",
+  "base": "b122",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C6",
+   "on_page": "Ojas Mahajanik",
+   "before": "Ojas Mahajanik",
+   "after": "Hemant Mahajanik",
+   "box": [
+    0.7778,
+    0.5328,
+    0.8856,
+    0.5448
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b123-1.pdf",
+  "base": "b123",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b123-2.pdf",
+  "base": "b123",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C7",
+   "on_page": "declined",
+   "before": "declined",
+   "after": "accepted",
+   "box": [
+    0.2125,
+    0.5368,
+    0.2733,
+    0.5472
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b124-1.pdf",
+  "base": "b124",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 3,
+  "quality": "average",
+  "change": null,
+  "notes": "two-column page"
+ },
+ {
+  "file": "b125-1.pdf",
+  "base": "b125",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b125-2.pdf",
+  "base": "b125",
+  "split": "blind",
+  "document": "completion_certificate",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C7",
+   "on_page": "recommended",
+   "before": "recommended",
+   "after": "barred",
+   "box": [
+    0.2046,
+    0.647,
+    0.3085,
+    0.6571
+   ]
+  },
+  "notes": "white text on dark table header"
+ },
+ {
+  "file": "b126-1.pdf",
+  "base": "b126",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "poor",
+  "change": {
+   "kind": "C2",
+   "on_page": "3.07",
+   "before": "3.07",
+   "after": "3.70",
+   "box": [
+    0.2468,
+    0.5929,
+    0.2573,
+    0.5992
+   ]
+  },
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b126-2.pdf",
+  "base": "b126",
+  "split": "blind",
+  "document": "leave_licence",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "shadow (edge)"
+ },
+ {
+  "file": "b127-1.pdf",
+  "base": "b127",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C4",
+   "on_page": "13/06/2024.",
+   "before": "13/06/2024.",
+   "after": "13/10/2024.",
+   "box": [
+    0.4797,
+    0.604,
+    0.5667,
+    0.6141
+   ]
+  },
+  "notes": "box rubber stamp on or near printed text"
+ },
+ {
+  "file": "b127-2.pdf",
+  "base": "b127",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "box rubber stamp on or near printed text"
+ },
+ {
+  "file": "b128-1.pdf",
+  "base": "b128",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b128-2.pdf",
+  "base": "b128",
+  "split": "blind",
+  "document": "lorry_receipt",
+  "template": 2,
+  "quality": "good",
+  "change": {
+   "kind": "C5",
+   "on_page": "DM244534",
+   "before": "DM244534",
+   "after": "DM424534",
+   "box": [
+    0.2842,
+    0.0881,
+    0.3603,
+    0.0971
+   ]
+  },
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b129-1.pdf",
+  "base": "b129",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "poor",
+  "change": {
+   "kind": "C6",
+   "on_page": "Lomasha Handlooms Syndicate",
+   "before": "Lomasha Handlooms Syndicate",
+   "after": "Lomasha Hydraulics Syndicate",
+   "box": [
+    0.0573,
+    0.0456,
+    0.3411,
+    0.0604
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b129-2.pdf",
+  "base": "b129",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "poor",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b130-1.pdf",
+  "base": "b130",
+  "split": "blind",
+  "document": "tax_challan",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "shadow (band); white text on dark banner"
+ },
+ {
+  "file": "b131-1.pdf",
+  "base": "b131",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "dark scan; white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b132-1.pdf",
+  "base": "b132",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "average",
+  "change": {
+   "kind": "C8",
+   "on_page": "",
+   "before": "",
+   "after": "Advance of Rs. 1,03,283/- has been released on 05/12/2022.",
+   "box": [
+    0.2383,
+    0.5755,
+    0.663,
+    0.5861
+   ]
+  },
+  "notes": ""
+ },
+ {
+  "file": "b132-2.pdf",
+  "base": "b132",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 1,
+  "quality": "average",
+  "change": null,
+  "notes": ""
+ },
+ {
+  "file": "b133-1.pdf",
+  "base": "b133",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "average",
+  "change": {
+   "kind": "C9",
+   "on_page": "Inspection at works is compulsory for each lot.",
+   "before": "Inspection at works is compulsory for each lot.",
+   "after": "",
+   "box": [
+    0.078,
+    0.5502,
+    0.3992,
+    0.5621
+   ]
+  },
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b133-2.pdf",
+  "base": "b133",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "average",
+  "change": null,
+  "notes": "white text on dark banner; white text on dark table header"
+ },
+ {
+  "file": "b134-1.pdf",
+  "base": "b134",
+  "split": "blind",
+  "document": "purchase_order",
+  "template": 2,
+  "quality": "poor",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick"
+ },
+ {
+  "file": "b135-1.pdf",
+  "base": "b135",
+  "split": "blind",
+  "document": "insurance_schedule",
+  "template": 2,
+  "quality": "good",
+  "change": null,
+  "notes": "handwriting-like squiggles and a pen tick; round rubber stamp on blank paper; white text on dark banner"
+ }
+]

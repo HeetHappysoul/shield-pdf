@@ -2,11 +2,13 @@ import pytest
 
 from shield_pdf.kinds import (
     id_check,
+    in_scraps,
     is_not,
     kind_of,
     not_lost_or_added,
     other_word,
     point_moved,
+    turned_around,
     unit_swapped,
     value_in,
     well_formed,
@@ -81,6 +83,9 @@ def test_gstin_check_digit(rng):
         ("Crove", "Crore", False),
         ("4.90 Cr", "4.90 Cr", False),
         ("9.90 Cr", "4.90 Lakh", False),
+        ("12 months", "12 years", True),
+        ("50 kg", "50 tonnes", True),
+        ("50 kgs", "50 kg", False),
     ],
 )
 def test_a_swapped_unit(stored, seen, swapped):
@@ -124,3 +129,33 @@ def test_a_moved_decimal_point(stored, seen, answer):
 def test_a_misread_word_is_not_another_word():
     assert other_word("Tarini", "Meenal")
     assert not other_word("Kothariva", "Kothariya")
+    assert other_word("Kesar Valley", "Silverneem")
+    assert not other_word("pany", "Library")  # a capital letter doesn't turn small
+
+
+@pytest.mark.parametrize(
+    ("stored", "seen", "answer"),
+    [
+        ("closed", "open", True),
+        ("paid", "unpaid", True),
+        ("earned a profit", "earned a loss", True),
+        ("Included", "excluded.", True),
+        ("closed", "close", False),
+        ("closed today", "open", False),
+        ("the", "other", False),
+    ],
+)
+def test_a_word_that_became_its_opposite(stored, seen, answer):
+    assert turned_around(stored, seen) is answer
+
+
+def test_a_name_in_scraps_is_a_broken_reading():
+    assert in_scraps("Pr ive", "Private")
+    assert in_scraps("E", "Enterprises")
+    assert not in_scraps("Tarini", "Meenal")
+    assert not in_scraps("A Shah", "B Shah")
+
+
+def test_an_amount_can_end_with_a_slash_and_a_dash():
+    assert well_formed("21,56,173/-", "amount")
+    assert not well_formed("21,56/173", "amount")

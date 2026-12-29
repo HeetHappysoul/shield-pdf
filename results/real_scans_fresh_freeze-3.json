@@ -1,0 +1,21 @@
+{
+ "files marked serious": [
+  2,
+  100
+ ],
+ "files that need a look": [
+  59,
+  100
+ ],
+ "pages marked serious": [
+  2,
+  182
+ ],
+ "pages that need a look": [
+  79,
+  182
+ ],
+ "places compared": 68501,
+ "places that differ": 10637,
+ "places marked serious": 2
+}

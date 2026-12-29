@@ -1,11 +1,18 @@
 """Trains the model and picks the cut-offs: python -m shield_pdf train
 
-The order is: a simple rule, logistic regression, then boosted trees. The simplest
-one that wins on the validation files is kept. The test files are never used here.
+It learns from our own training and validation files and from the blind sets that were
+already used. Those can't give a fair score any more, so they are free to learn from.
+Every candidate is compared on files that it did not learn from: the files are split
+into five parts, and each part is scored by a model trained on the other four.
+
+The order is: hand-written rules, logistic regression, then boosted trees. The test
+files, the real scans and any new blind set are never used here.
 """
 
 import json
+import os
 import time
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
@@ -14,21 +21,29 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
-from shield_pdf import scoring
-from shield_pdf.clues import CLUES, Clued
+from shield_pdf import scoring, slips
+from shield_pdf.clues import CLUES, Clued, letters
 from shield_pdf.lab import logreg, scores
 from shield_pdf.lab.examples import FileRead, collect
+from shield_pdf.match import plain
 from shield_pdf.testset import build
 
 SEED = 0
+FOLDS = 5
 RESULTS = Path("results/validation.json")
 STRENGTH = 0.001  # how strongly large weights are held back
 
-# How the cut-offs are chosen, on the validation files only. A false alarm on an honest
-# file costs as much as this many missed "serious" marks. A fixed limit on false alarms
-# was tried first, but it could land on a cliff, where a small step halves the catches.
-COST_OF_FALSE_ALARM = 5
-MOST_LOOKS = 0.15  # at most this share of honest files may be sent to a person
+# The PDFs of the used blind sets are too large for Git. See blind/README.md.
+USED_BLIND = Path(os.environ.get("SHIELD_BLIND", "../shield-blind"))
+USED_SETS = ("blind-1", "blind-2")
+BLIND_WEIGHT = 3  # they are few, but someone else wrote them, so they count more
+
+# How the cut-offs are chosen: on the used blind files, each scored by a model that
+# didn't learn from it.
+MOST_ALARMS = 0.10  # at most this share of honest files may be marked "serious"
+MOST_LOOKS = 0.33  # at most this share may be sent to a person
+
+SLIP = list(CLUES).index("usual_slip")
 
 
 @dataclass(frozen=True)
@@ -45,20 +60,68 @@ class Trees(scoring.Scorer):
         return [float(p) for p in self.model.predict_proba(table)[:, 1]]
 
 
-def table(found: dict[str, FileRead]) -> tuple[np.ndarray, np.ndarray]:
-    """All differences as rows. Twins repeat the honest mistakes of their base, so
-    each of those is counted once."""
-    rows, answers, seen = [], [], set()
-    for read in found.values():
-        for e in read.examples:
-            d = e.clued.difference
-            key = (e.base, d.stored, d.seen, d.box)
-            if key in seen:
-                continue
-            seen.add(key)
-            rows.append(e.clued.values)
-            answers.append(e.matters)
-    return np.array(rows, dtype=float), np.array(answers, dtype=float)
+@dataclass(frozen=True)
+class Rows:
+    """Every difference as one row of numbers, with its answer."""
+
+    clues: np.ndarray
+    answers: np.ndarray
+    repeat: np.ndarray  # how many times the model sees this row
+    swaps: list  # the swapped digits, if that is all that differs
+    clear: np.ndarray  # both readings of the picture agree
+
+    def part(self, keep: np.ndarray) -> "Rows":
+        swaps = [s for s, k in zip(self.swaps, keep, strict=True) if k]
+        columns = (self.clues, self.answers, self.repeat, self.clear)
+        clues, answers, repeat, clear = (c[keep] for c in columns)
+        return Rows(clues, answers, repeat, swaps, clear)
+
+    def slips(self) -> dict[str, float]:
+        """Counted on honest differences only."""
+        honest = self.clear & (self.answers == 0)
+        return slips.count(s for s, h in zip(self.swaps, honest, strict=True) if h)
+
+    def with_slips(self, counts: dict[str, float]) -> np.ndarray:
+        clues = self.clues.copy()
+        clues[:, SLIP] = [slips.how_usual(s, counts) for s in self.swaps]
+        return clues
+
+    def lesson(self, counts: dict[str, float]) -> tuple[np.ndarray, np.ndarray]:
+        """What a model learns from: the clues and the answers."""
+        clues = np.repeat(self.with_slips(counts), self.repeat, axis=0)
+        return clues, np.repeat(self.answers, self.repeat)
+
+
+def rows_of(examples: Iterable) -> Rows:
+    clues, answers, repeat, swaps, clear = [], [], [], [], []
+    for e in examples:
+        d = e.clued.difference
+        changed = d.kind == "changed"
+        clues.append(e.clued.values)
+        answers.append(e.matters)
+        repeat.append(BLIND_WEIGHT if e.base.startswith("blind") else 1)
+        swaps.append(
+            slips.digit_swaps(letters(d.stored), letters(d.seen)) if changed else None
+        )
+        clear.append(plain(d.second) == plain(d.seen))
+    return Rows(
+        np.array(clues, float),
+        np.array(answers, float),
+        np.array(repeat, int),
+        swaps,
+        np.array(clear, bool),
+    )
+
+
+def once(examples: list) -> np.ndarray:
+    """Twins repeat the honest mistakes of their base, so each counts once."""
+    seen, keep = set(), []
+    for e in examples:
+        d = e.clued.difference
+        key = (e.base, d.stored, d.seen, d.box)
+        keep.append(key not in seen)
+        seen.add(key)
+    return np.array(keep, bool)
 
 
 def fit_numpy(clues, answers) -> scoring.Logistic:
@@ -95,55 +158,42 @@ def fit_trees(clues, answers) -> Trees:
     return Trees("boosted trees", (0.5, 0.5), model.fit(clues, answers))
 
 
-def ranking(scorer: scoring.Scorer, clues, answers) -> float:
-    """How well the scores sort changes above honest mistakes. 0.5 is guessing."""
+def predict(scorer: scoring.Scorer, clues: np.ndarray) -> np.ndarray:
     if isinstance(scorer, Trees):
-        guess = scorer.model.predict_proba(clues)[:, 1]
-    else:
-        scaled = (clues - np.array(scorer.middle)) / np.array(scorer.spread)
-        guess = logreg.predict(scaled, np.array(scorer.weights), scorer.bias)
-    return float(roc_auc_score(answers, guess))
+        return scorer.model.predict_proba(clues)[:, 1]
+    scaled = (clues - np.array(scorer.middle)) / np.array(scorer.spread)
+    return logreg.predict(scaled, np.array(scorer.weights), scorer.bias)
 
 
-def shuffled_ranking(clues, answers, val_clues, val_answers, tries=40) -> list[float]:
-    """Train on shuffled answers. The average must be near 0.5, or there is a leak.
-    One try can land far from 0.5 by chance, because many clues move together."""
-    dice = np.random.default_rng(SEED)
-    return [
-        ranking(fit_sklearn(clues, dice.permutation(answers)), val_clues, val_answers)
-        for _ in range(tries)
-    ]
+def unseen_scores(fit: Callable, rows: Rows, fold, first, dice=None) -> np.ndarray:
+    """A score for every row, from a model that did not learn from its page. With
+    `dice` the answers are shuffled first, which must end near 0.5."""
+    result = np.zeros(len(rows.answers))
+    for number in range(FOLDS):
+        learn, test = rows.part((fold != number) & first), rows.part(fold == number)
+        counts = learn.slips()
+        if dice:
+            learn = replace(learn, answers=dice.permutation(learn.answers))
+        model = fit(*learn.lesson(counts))
+        result[fold == number] = predict(model, test.with_slips(counts))
+    return result
 
 
-def choose_cutoffs(scorer, answers: list[dict], found) -> scoring.Scorer:
-    """The best trade-off between changes caught and false alarms."""
-    quick = scored(scorer, found)
+def choose_cutoffs(quick: "_Known", answers: list[dict], found) -> tuple[float, float]:
+    """The lowest cut-offs that keep the promises about honest files."""
 
-    def numbers(look, serious) -> tuple[float, float, float]:
+    def honest(look, serious) -> tuple[float, float]:
         trial = replace(quick, cutoffs=(look, serious))
         s = scores.summary(
             [scores.outcome(a, found[a["file"]], trial) for a in answers]
         )
-        names = ("caught as serious", "false alarms on honest files")
-        shares = [s[n][0] / s[n][1] for n in (*names, "needs a look on honest files")]
-        return tuple(shares)
-
-    def worth(cutoff) -> float:
-        caught, alarms, _ = numbers(cutoff, cutoff)
-        return caught - COST_OF_FALSE_ALARM * alarms
+        names = ("false alarms on honest files", "needs a look on honest files")
+        return tuple(s[n][0] / s[n][1] for n in names)
 
     grid = [round(float(x), 2) for x in np.arange(0.02, 1.0, 0.02)]
-    serious = max(grid, key=lambda c: (worth(c), c))
-    calm = (c for c in grid if c < serious and numbers(c, serious)[2] <= MOST_LOOKS)
-    return replace(scorer, cutoffs=(next(calm, serious), serious))
-
-
-def scored(scorer: scoring.Scorer, found: dict[str, FileRead]) -> scoring.Scorer:
-    """The same scorer with every score worked out in advance, because trying many
-    cut-offs must not mean scoring everything again."""
-    every = [e.clued for read in found.values() for e in read.examples]
-    known = dict(zip(map(id, every), scorer.score_many(every), strict=True))
-    return _Known(scorer.name, scorer.cutoffs, known)
+    serious = next((c for c in grid if honest(c, c)[0] <= MOST_ALARMS), grid[-1])
+    calm = (c for c in grid if c < serious and honest(c, serious)[1] <= MOST_LOOKS)
+    return next(calm, serious), serious
 
 
 @dataclass(frozen=True)
@@ -172,65 +222,91 @@ def save(scorer: scoring.Logistic, about: dict) -> None:
 
 def run() -> None:
     answers = [a for a in build.load_answers() if a["split"] != "test"]
-    fit_all(answers, collect(build.FOLDER, answers))
+    found = collect(build.FOLDER, answers)
+    for name in USED_SETS:
+        folder = USED_BLIND / name
+        more = json.loads((folder / "answers.json").read_text(encoding="utf-8"))
+        for file, read in collect(folder, more).items():
+            examples = [replace(e, base=f"{name}/{e.base}") for e in read.examples]
+            found[f"{name}/{file}"] = replace(read, examples=examples)
+        answers += [{**a, "file": f"{name}/{a['file']}"} for a in more]
+    fit_all(answers, found)
 
 
-def fit_all(answers: list[dict], every: dict[str, FileRead]) -> None:
-    parts, found = {}, {}
-    for split in ("train", "validation"):
-        parts[split] = [a for a in answers if a["split"] == split]
-        found[split] = {a["file"]: every[a["file"]] for a in parts[split]}
-    clues, truth = table(found["train"])
-    val_clues, val_truth = table(found["validation"])
-    print(
-        f"Training: {len(truth)} differences, {truth.sum():.0f} of them matter. "
-        f"Validation: {len(val_truth)}, {val_truth.sum():.0f} matter."
-    )
+def fit_all(answers: list[dict], found: dict[str, FileRead]) -> None:
+    examples = [e for a in answers for e in found[a["file"]].examples]
+    rows, first = rows_of(examples), once(examples)
+    bases = sorted({e.base for e in examples})
+    places = np.random.default_rng(SEED).permutation(len(bases)) % FOLDS
+    fold_of = dict(zip(bases, places, strict=True))
+    fold = np.array([fold_of[e.base] for e in examples])
+    everything = rows.part(first)
+    matter = everything.answers
+    print(f"{len(matter)} differences, {matter.sum():.0f} of them matter.")
 
-    by_hand, library = fit_numpy(clues, truth), fit_sklearn(clues, truth)
-    gap = max(abs(a - b) for a, b in zip(by_hand.weights, library.weights, strict=True))
-    print(f"Largest gap between the NumPy and scikit-learn weights: {gap:.5f}")
-    shuffled = shuffled_ranking(clues, truth, val_clues, val_truth)
-    chance = sum(shuffled) / len(shuffled)
-    print(f"Trained on shuffled answers, average of {len(shuffled)}: {chance:.2f}")
+    dice = np.random.default_rng(SEED)
+    tries = [unseen_scores(fit_sklearn, rows, fold, first, dice) for _ in range(20)]
+    luck = [roc_auc_score(rows.answers, t) for t in tries]
+    chance = sum(luck) / len(luck)
+    print(f"Trained on shuffled answers, average of {len(luck)}: {chance:.2f}")
 
-    models = [by_hand, library, fit_trees(clues, truth)]
-    val_answers, val_found = parts["validation"], found["validation"]
-    results = {}
-    candidates = [scoring.HandRules(), *models]
-    for model in candidates:
+    blind = [a for a in answers if a["split"] == "blind"]
+    parts = {
+        "validation": [a for a in answers if a["split"] == "validation"],
+        **{s: [a for a in blind if a["file"].startswith(s)] for s in USED_SETS},
+    }
+    results, chosen = {}, None
+    for name, fit in (
+        ("hand-written rules", None),
+        ("logistic regression", fit_sklearn),
+        ("boosted trees", fit_trees),
+    ):
         started = time.perf_counter()
-        rank = None
-        if not isinstance(model, scoring.HandRules):
-            model = choose_cutoffs(model, val_answers, val_found)
-            rank = ranking(model, val_clues, val_truth)
-        quick = scored(model, val_found)
-        outcomes = [scores.outcome(a, val_found[a["file"]], quick) for a in val_answers]
-        numbers = scores.summary(outcomes)
-        results[model.name] = {"ranking": rank, "cutoffs": model.cutoffs, **numbers}
-        print(f"\n{model.name}: cut-offs {model.cutoffs}, ranking {rank}")
-        for name, (hits, total) in numbers.items():
-            print(f"  {name:<32}{scores.show(hits, total)}")
+        if fit:
+            unseen = unseen_scores(fit, rows, fold, first)
+            rank = float(roc_auc_score(rows.answers, unseen))
+            known = {
+                id(e.clued): float(s) for e, s in zip(examples, unseen, strict=True)
+            }
+            scorer = _Known(name, (0.5, 0.5), known)
+            scorer = replace(scorer, cutoffs=choose_cutoffs(scorer, blind, found))
+        else:
+            rank, scorer = None, scoring.HandRules()
+        results[name] = {"ranking": rank, "cutoffs": scorer.cutoffs}
+        print(f"\n{name}: cut-offs {scorer.cutoffs}, ranking {rank}")
+        for part, some in parts.items():
+            outcomes = [scores.outcome(a, found[a["file"]], scorer) for a in some]
+            results[name][part] = scores.summary(outcomes)
+            print(f"  {part}")
+            for label, numbers in results[name][part].items():
+                print(f"    {label:<32}{scores.show(*numbers)}")
         print(f"  ({time.perf_counter() - started:.0f} s)")
-        if model.name == library.name:
-            chosen = model
+        if fit is fit_sklearn:
+            chosen = scorer.cutoffs
 
-    print("\nWeights, largest first (clues are on the same scale):")
-    order = sorted(zip(CLUES, chosen.weights, strict=True), key=lambda x: -abs(x[1]))
+    counts = everything.slips()
+    lesson = everything.lesson(counts)
+    final, by_hand = fit_sklearn(*lesson), fit_numpy(*lesson)
+    gap = max(abs(a - b) for a, b in zip(by_hand.weights, final.weights, strict=True))
+    print(f"\nLargest gap between the NumPy and scikit-learn weights: {gap:.5f}")
+    print("Weights, largest first (clues are on the same scale):")
+    order = sorted(zip(CLUES, final.weights, strict=True), key=lambda x: -abs(x[1]))
     for name, weight in order:
         print(f"  {weight:+.2f}  {name:<20} {CLUES[name]}")
     about = {
         "test set version": build.VERSION,
+        "also learned from": list(USED_SETS),
         "seed": SEED,
         "strength": STRENGTH,
-        "training differences": len(truth),
-        "that matter": int(truth.sum()),
-        "cost of a false alarm": COST_OF_FALSE_ALARM,
+        "training differences": len(matter),
+        "that matter": int(matter.sum()),
+        "most false alarms on honest files": MOST_ALARMS,
         "most looks on honest files": MOST_LOOKS,
         "gap to the NumPy version": round(gap, 6),
         "shuffled answers, average ranking": round(chance, 3),
     }
-    save(chosen, about)
+    slips.save(counts, "Counted on honest differences in the training files")
+    save(replace(final, cutoffs=chosen), about)
     RESULTS.parent.mkdir(exist_ok=True)
     text = json.dumps({"about": about, "models": results}, indent=1) + "\n"
     RESULTS.write_text(text, encoding="utf-8", newline="\n")

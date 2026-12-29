@@ -13,6 +13,7 @@ from shield_pdf.kinds import (
     other_script,
     other_word,
     point_moved,
+    turned_around,
     turns_meaning,
     unit_swapped,
 )
@@ -50,8 +51,12 @@ def judge(
     readable = clued.value("readings_agree") == 1 and d.sure >= SURE_ENOUGH
     always = readable and never_a_slip(d)
     swapped = d.kind == "changed" and readable and other_word(d.stored, d.seen)
-    if score < look and not (hidden_order or always or swapped):
+    tidy = readable and _two_tidy_facts(clued)
+    if score < look and not (hidden_order or always or swapped or tidy):
         return None
+    ordinary = clued.kind == "text" and d.kind == "changed" and d.seen.islower()
+    if ordinary and not (always or swapped):
+        return None  # "tbe" for "the" changes nothing
     level, reason = Result.LOOK, ""
     if hidden_order:
         level = Result.SERIOUS
@@ -88,6 +93,8 @@ def judge(
         reason = f"The {_NAMES[clued.kind]} on the page and in the text layer differ."
     elif swapped:
         reason = "The text layer has a different word here."
+        if score >= serious:
+            level = Result.SERIOUS
     else:
         reason = "The two layers differ, and it may be more than a scanning mistake."
     if level is Result.SERIOUS and share < MOSTLY and not hidden_order:
@@ -107,6 +114,13 @@ def judge(
     )
 
 
+def _two_tidy_facts(clued: Clued) -> bool:
+    """Two proper amounts, dates or IDs that differ always deserve a look. On a messy
+    page the model gives such a place a low score, because it is mostly a slip there."""
+    exact = clued.kind in ("amount", "date", "id", "unit")
+    return exact and clued.value("clean_form") == 1 and not clued.value("cut_short")
+
+
 def _unit_after(d: Difference) -> str:
     word = d.after.split(" ")[0].strip(".,;:()")
     return word if word.casefold() in UNITS else ""
@@ -114,10 +128,11 @@ def _unit_after(d: Difference) -> str:
 
 def never_a_slip(d: Difference) -> bool:
     """Differences that count whatever the model says: a "not" is gone or was put in,
-    the unit is another real unit, or the decimal point moved."""
+    a word became its opposite, the unit is another real unit, or the decimal point
+    moved."""
     if d.kind != "changed":
         return is_not(d.seen or d.stored)
-    rules = (unit_swapped, not_lost_or_added, point_moved)
+    rules = (unit_swapped, not_lost_or_added, turned_around, point_moved)
     return any(rule(d.stored, d.seen) for rule in rules)
 
 
