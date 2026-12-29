@@ -1,0 +1,158 @@
+"""Says what kind of fact a piece of text is: an amount, unit, date, ID, name, a word
+that turns the meaning around, or ordinary text."""
+
+import datetime as dt
+import re
+
+IMPORTANT = ("amount", "unit", "date", "id", "name", "meaning")
+
+UNITS = {
+    "cr", "crs", "crore", "crores", "lakh", "lakhs", "lac", "lacs", "thousand",
+    "million", "billion", "mn", "bn",
+}  # fmt: skip
+_UNIT_VALUE = {"cr": 1e7, "la": 1e5, "th": 1e3, "mi": 1e6, "mn": 1e6, "bi": 1e9}
+_UNIT_VALUE |= {"bn": 1e9}
+_MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*"
+_DATE = re.compile(
+    rf"\d{{1,2}}[/.-]\d{{1,2}}[/.-](?:\d{{4}}|\d{{2}})"
+    rf"|\d{{1,2}}[-\s/]?{_MONTH}[-\s/,]*(?:\d{{4}}|\d{{2}})?"
+    rf"|{_MONTH}[-\s,]*\d{{2,4}}|(?:19|20)\d\d(?:-\d{{2,4}})?|{_MONTH}",
+    re.IGNORECASE,
+)
+_NUMERIC_DATE = re.compile(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})")
+_NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_TURNS = {
+    "not", "no", "never", "without", "cannot", "neither", "nor", "except", "unless",
+}  # fmt: skip
+_STATES = {
+    "eligible", "paid", "approved", "rejected", "passed", "failed", "valid", "exempt",
+    "audited", "complete", "active", "cancelled", "secured", "allowed", "compliant",
+    "qualified", "satisfied", "verified", "suspended",
+}  # fmt: skip
+_COMPANY = re.compile(
+    r"^(?:\W*[A-Z]\w+\W*){0,3}\W*(?:Private|Pvt|Limited|Ltd|LLP|Industries|Enterprises|"
+    r"Traders|Corporation|and Sons|& Sons|& Co)\b",
+)
+_NAME_LABEL = re.compile(
+    r"(?:\bname|m/s|holder|client|customer|buyer|borrower|applicant|employee|bill to|"
+    r"sold to|company|entity|staff member|shri|smt|mr|mrs|ms)\W*$",
+    re.IGNORECASE,
+)
+
+PAN = re.compile(r"[A-Z]{5}\d{4}[A-Z]")
+GSTIN = re.compile(r"\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]")
+IFSC = re.compile(r"[A-Z]{4}0[A-Z\d]{6}")
+
+
+def kind_of(text: str, before: str = "", after: str = "") -> str:
+    bare = text.strip(" \t()[]{}:;,.'\"*|_-")
+    words = [w.strip("()[]:;,.'\"").casefold() for w in bare.split()]
+    if not words or not any(w for w in words):
+        return "text"
+    if any(w in _TURNS for w in words) or (
+        len(words) == 1 and _state(words[0]) is not None
+    ):
+        return "meaning"
+    if len(words) == 1 and words[0] in UNITS:
+        return "unit"
+    if any(looks_like_id(w) for w in bare.split()):
+        return "id"
+    if _DATE.fullmatch(bare):
+        return "date"
+    if number_in(bare) is not None and re.search(r"\d", bare):
+        letters = sum(c.isalpha() for c in bare)
+        digits = sum(c.isdigit() for c in bare)
+        if digits >= letters:
+            return "amount"
+        if any(w in UNITS for w in words):
+            return "amount"
+    if bare[:1].isupper() and (
+        _COMPANY.search(f"{bare} {after}") or _NAME_LABEL.search(before)
+    ):
+        return "name"
+    return "text"
+
+
+def _state(word: str) -> str | None:
+    for start in ("", "un", "in", "non", "dis", "ir"):
+        if word.startswith(start) and word[len(start) :].lstrip("-") in _STATES:
+            return start
+    return None
+
+
+def looks_like_id(word: str) -> bool:
+    bare = word.strip("()[]:;,.'\"")
+    if re.search(r"[,.]", bare):
+        return False
+    core = re.sub(r"[/-]", "", bare)
+    digits = sum(c.isdigit() for c in core)
+    if not core.isalnum() or _DATE.fullmatch(bare):
+        return False
+    if core.isdigit():
+        return len(core) >= 8
+    return len(core) >= 6 and digits >= 3 and core.upper() == core
+
+
+def number_in(text: str) -> float | None:
+    """The first number in a text: "Rs. 4,90,000.00" gives 490000."""
+    found = _NUMBER.search(text)
+    return float(found[0].replace(",", "")) if found else None
+
+
+def value_in(text: str) -> float | None:
+    """The number with its unit: "4.90 Cr" and "4,90,00,000" both give 49000000."""
+    number = number_in(text)
+    if number is None:
+        return None
+    for word in re.findall(r"[a-z]+", text.casefold()):
+        if word in UNITS:
+            return number * _UNIT_VALUE[word[:2]]
+    return number
+
+
+def well_formed(text: str, kind: str) -> bool:
+    """Is the text written as a careful person would write a fact of this kind?
+    Honest OCR mistakes often break the form, as in "4.9O" or "391,96.00"."""
+    bare = text.strip(" ()[]:;'\"").rstrip(".,")
+    if kind == "amount":
+        bare = re.sub(r"^(?:rs\.?|inr|₹|-)\s*", "", bare, flags=re.IGNORECASE)
+        number, *rest = bare.split() or [""]
+        if any(w.casefold().strip(".") not in UNITS for w in rest):
+            return False
+        whole = r"(?:\d{1,3}(?:,\d{3})*|\d{1,2}(?:,\d{2})*,\d{3}|\d+)"
+        return bool(re.fullmatch(whole + r"(?:\.\d{1,2})?%?", number.lstrip("-")))
+    if kind == "date":
+        if found := _NUMERIC_DATE.fullmatch(bare):
+            day, month, year = (int(n) for n in found.groups())
+            try:
+                dt.date(year, month, day)
+            except ValueError:
+                return False
+            return 1900 < year < 2100
+        return bool(_DATE.fullmatch(bare))
+    if kind == "id":
+        return bool(re.fullmatch(r"[A-Z\d]+(?:[/-][A-Z\d]+)*", bare))
+    if kind == "unit":
+        return bare.casefold() in UNITS
+    return bool(re.fullmatch(r"[A-Za-z][a-z]*(?:[ '&/-]+[A-Za-z][a-z]*)*", bare))
+
+
+def id_check(text: str) -> bool | None:
+    """True or False if this kind of ID has rules we can test, None if it doesn't."""
+    bare = re.sub(r"\W", "", text)
+    if len(bare) == 15 and bare[:2].isdigit():
+        return bool(GSTIN.fullmatch(bare)) and _gstin_digit(bare[:14]) == bare[14]
+    if len(bare) == 10 and bare[:3].isalpha():
+        return bool(PAN.fullmatch(bare))
+    if len(bare) == 11 and bare[:4].isalpha():
+        return bool(IFSC.fullmatch(bare))
+    return None
+
+
+def _gstin_digit(first_14: str) -> str:
+    symbols = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    total = 0
+    for place, character in enumerate(first_14):
+        product = symbols.index(character) * (1 + place % 2)
+        total += product // 36 + product % 36
+    return symbols[(36 - total % 36) % 36]

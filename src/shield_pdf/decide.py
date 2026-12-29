@@ -1,0 +1,90 @@
+"""Fixed rules that turn scored differences into one of three results.
+
+The model only gives a score. These rules decide, and a person has the final word.
+"""
+
+from shield_pdf.clues import Clued
+from shield_pdf.kinds import IMPORTANT
+from shield_pdf.report import Finding, Result
+
+SURE_ENOUGH = 0.90  # OCR must be at least this sure before a mismatch is "serious"
+_NAMES = {
+    "amount": "amount",
+    "unit": "unit",
+    "date": "date",
+    "id": "ID",
+    "name": "name",
+    "meaning": "word that changes the meaning",
+    "text": "text",
+}
+
+
+def judge(
+    clued: Clued, score: float, cutoffs: tuple[float, float], page: int
+) -> Finding | None:
+    """None means it looks like an honest OCR mistake."""
+    look, serious = cutoffs
+    if score < look:
+        return None
+    d = clued.difference
+    readable = clued.value("readings_agree") == 1 and d.sure >= SURE_ENOUGH
+    level, reason = Result.LOOK, ""
+    if d.kind == "added":
+        if clued.value("added_no_ink") and score >= serious:
+            level = Result.SERIOUS
+            reason = "The text layer has words here, but the page is blank."
+        elif clued.value("added_no_ink"):
+            reason = "The text layer has a few letters where the page looks blank."
+        else:
+            reason = "Something is printed here, but we couldn't read it clearly."
+    elif d.kind == "missing":
+        reason = "This is on the page, but an AI reading the text layer won't see it."
+        if clued.kind == "meaning" and readable and score >= serious:
+            level = Result.SERIOUS
+            reason = "The page has a word that changes the meaning. It isn't stored."
+    elif not readable:
+        reason = "The two readings of the picture differ, so we can't be sure."
+    elif clued.kind in IMPORTANT and score >= serious:
+        level = Result.SERIOUS
+        reason = f"The {_NAMES[clued.kind]} on the page and in the text layer differ."
+    else:
+        reason = "The two layers differ, and it may be more than a scanning mistake."
+    return Finding(
+        page=page,
+        level=level,
+        what=d.kind,
+        kind=clued.kind,
+        on_page=d.seen,
+        stored=d.stored,
+        reason=reason,
+        box=d.box,
+        score=round(score, 3),
+    )
+
+
+def overall(findings: list[Finding], something_failed: bool) -> Result:
+    if any(f.level is Result.SERIOUS for f in findings):
+        return Result.SERIOUS
+    if findings or something_failed:
+        return Result.LOOK
+    return Result.CLEAR
+
+
+def summary(result: Result, findings: list[Finding], failed: list[str]) -> str:
+    """One plain sentence for the top of the page."""
+    if result is Result.CLEAR:
+        return "The page and its text layer agree. Small scanning mistakes are ignored."
+    if not findings:
+        return f"Shield couldn't check everything: {failed[0]}"
+    first = findings[0]
+    more = f" There are {len(findings) - 1} more." if len(findings) > 1 else ""
+    if first.what == "hidden":
+        return f"The file has text that a person can't see: “{first.stored}”.{more}"
+    if not first.on_page:
+        return f"An AI would read “{first.stored}”, but the page is blank there.{more}"
+    if not first.stored:
+        return f"The page says “{first.on_page}”, but an AI wouldn't read it.{more}"
+    return (
+        f"The page says “{first.on_page}”, but the text layer says "
+        f"“{first.stored}”.{more}"
+    )
