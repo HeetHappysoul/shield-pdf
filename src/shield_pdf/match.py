@@ -47,7 +47,7 @@ def compare(
     for mine, theirs in groups:
         mine, theirs = _trim(mine, theirs)
         stored_text, seen_text = _joined(mine), _joined(theirs)
-        if plain(stored_text) == plain(seen_text):
+        if _agree((mine, theirs)):
             same += 1
             continue
         box = _around([w.box for w in (theirs or mine)])
@@ -152,7 +152,8 @@ def _join_neighbours(groups):
 
 
 def _agree(group) -> bool:
-    return plain(_joined(group[0])) == plain(_joined(group[1]))
+    a, b = ([plain(w.text) for w in side] for side in group)
+    return "".join(a) == "".join(b) or sorted(a) == sorted(b)
 
 
 def _next_to(a: Box, b: Box) -> bool:
@@ -180,14 +181,10 @@ def _join_lines(differences: list[Difference]) -> list[Difference]:
     """Added or missing words that stand side by side are one line, not many."""
     result: list[Difference] = []
     for new in differences:
-        last = result[-1] if result else None
-        if (
-            last
-            and new.kind == last.kind != "changed"
-            and _next_to(last.box, new.box)
-            and new.box[0] > last.box[0]
-        ):
-            result[-1] = Difference(
+        at = _line_to_extend(result, new)
+        if at is not None:
+            last = result[at]
+            result[at] = Difference(
                 kind=new.kind,
                 stored=f"{last.stored} {new.stored}".strip(),
                 seen=f"{last.seen} {new.seen}".strip(),
@@ -200,6 +197,20 @@ def _join_lines(differences: list[Difference]) -> list[Difference]:
         else:
             result.append(new)
     return result
+
+
+def _line_to_extend(result: list[Difference], new: Difference) -> int | None:
+    if new.kind == "changed":
+        return None
+    for at in range(len(result) - 1, max(-1, len(result) - 30), -1):
+        last = result[at]
+        if (
+            last.kind == new.kind
+            and new.box[0] > last.box[0]
+            and _next_to(last.box, new.box)
+        ):
+            return at
+    return None
 
 
 # --- Small helpers ---

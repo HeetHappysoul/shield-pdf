@@ -53,7 +53,7 @@ def why_hidden(word: StoredWord, drawn: np.ndarray) -> str | None:
         return "it is transparent"
     if 0 < word.size < TINY:
         return "the letters are too small to read"
-    if re.search(r"\w", word.text) and picture.ink_under(drawn, word.box, 25) < 0.004:
+    if re.search(r"\w", word.text) and picture.ink_under(drawn, word.box) < 0.004:
         return "nothing is visible at its place on the page"
     return None
 

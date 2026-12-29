@@ -66,11 +66,18 @@ def kind_of(text: str, before: str = "", after: str = "") -> str:
             return "amount"
         if any(w in UNITS for w in words):
             return "amount"
-    if bare[:1].isupper() and (
-        _COMPANY.search(f"{bare} {after}") or _NAME_LABEL.search(before)
+    if (
+        bare[:1].isupper()
+        and len(re.sub(r"\W", "", bare)) > 2
+        and (_COMPANY.search(f"{bare} {after}") or _NAME_LABEL.search(before))
     ):
         return "name"
     return "text"
+
+
+def turns_meaning(text: str) -> bool:
+    """Does it have a word like "not"? Losing one turns a sentence around."""
+    return any(w.strip(".,:;()\"'").casefold() in _TURNS for w in text.split())
 
 
 def _state(word: str) -> str | None:
@@ -113,7 +120,7 @@ def value_in(text: str) -> float | None:
 def well_formed(text: str, kind: str) -> bool:
     """Is the text written as a careful person would write a fact of this kind?
     Honest OCR mistakes often break the form, as in "4.9O" or "391,96.00"."""
-    bare = text.strip(" ()[]:;'\"").rstrip(".,")
+    bare = text.strip(" ()").rstrip(" .,:;)")
     if kind == "amount":
         bare = re.sub(r"^(?:rs\.?|inr|₹|-)\s*", "", bare, flags=re.IGNORECASE)
         number, *rest = bare.split() or [""]

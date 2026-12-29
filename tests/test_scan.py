@@ -64,7 +64,7 @@ def test_files_that_cannot_be_checked_are_never_clear(tmp_path, monkeypatch):
 
 
 def test_a_slow_file_is_stopped(tmp_path):
-    report = scan_safely(scanned(tmp_path / "a.pdf", LINES), seconds=0.2)
+    report = scan_safely(scanned(tmp_path / "a.pdf", LINES), seconds=0.2).report
     assert report.result is Result.LOOK
     assert "longer" in report.summary
 

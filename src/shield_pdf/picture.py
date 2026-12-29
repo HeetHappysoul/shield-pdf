@@ -68,7 +68,7 @@ def read(picture: np.ndarray) -> list[SeenWord]:
     return words
 
 
-def ink_under(picture: np.ndarray, box: Box, contrast: int = 55) -> float:
+def ink_under(picture: np.ndarray, box: Box, contrast: int = 30) -> float:
     """The share of a box that is clearly darker or lighter than its background."""
     height, width = picture.shape[:2]
     left, right = int(box[0] * width), int(box[2] * width) + 1

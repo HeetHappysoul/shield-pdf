@@ -11,6 +11,7 @@ from functools import cache
 from pathlib import Path
 
 from shield_pdf.clues import CLUES, Clued
+from shield_pdf.kinds import turns_meaning
 
 MODEL_FILE = Path(__file__).with_name("model.json")
 
@@ -22,6 +23,9 @@ class Scorer:
 
     def score(self, clued: Clued) -> float:
         raise NotImplementedError
+
+    def score_many(self, many: list[Clued]) -> list[float]:
+        return [self.score(clued) for clued in many]
 
 
 @dataclass(frozen=True)
@@ -46,16 +50,15 @@ class HandRules(Scorer):
     cutoffs: tuple[float, float] = (0.4, 0.8)
 
     def score(self, clued: Clued) -> float:
-        if clued.value("added_no_ink"):
-            return 1.0 if clued.value("added_no_ink") > math.log1p(7) else 0.0
+        if clued.value("added_on_blank"):
+            return 1.0 if clued.value("added_on_blank") > math.log1p(7) else 0.0
         if clued.value("added") or not clued.value("important"):
             return 0.0
         if clued.value("missing"):
-            return 1.0 if clued.kind == "meaning" else 0.0
+            return 1.0 if turns_meaning(clued.difference.seen) else 0.0
         if clued.value("second_like_stored") or clued.value("same_digits"):
             return 0.0
-        clean = clued.value("stored_well_formed") and clued.value("seen_well_formed")
-        if not clean:
+        if not clued.value("clean_form"):
             return 0.0
         return 0.5 if clued.value("lookalikes") > 0.5 else 1.0
 

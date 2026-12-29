@@ -1,6 +1,7 @@
 """The command line: python -m shield_pdf scan file.pdf"""
 
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 
@@ -13,6 +14,9 @@ def main() -> int:
     scan = commands.add_parser("scan", help="check one PDF")
     scan.add_argument("file", type=Path)
     scan.add_argument("--json", action="store_true", help="print the full report")
+    inner = commands.add_parser("bundle", help="used by the web page")
+    inner.add_argument("file", type=Path)
+    commands.add_parser("web", help="open the web page on this computer")
     for name, meaning in _LAB.items():
         commands.add_parser(name, help=meaning)
     args = parser.parse_args()
@@ -25,6 +29,14 @@ def main() -> int:
         report = run(args.file)
         print(report.model_dump_json(indent=2) if args.json else report.as_text())
         return 0
+    if args.command == "bundle":
+        from shield_pdf.view import bundle
+
+        print(bundle(args.file).model_dump_json())
+        return 0
+    if args.command == "web":
+        app = Path(__file__).parent / "web" / "app.py"
+        return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app)])
     _lab(args.command)
     return 0
 

@@ -10,6 +10,8 @@ import csv
 import hashlib
 import json
 import random
+import shutil
+import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -28,7 +30,18 @@ _LARGEST = 12 * 2**20
 _AGENT = {"User-Agent": "Mozilla/5.0 (compatible; research script)"}
 
 
-def _get(url: str, limit: int | None = None) -> bytes:
+def _get(url: str, limit: int | None = None, tries: int = 3) -> bytes:
+    for left in range(tries - 1, -1, -1):
+        try:
+            return _get_once(url, limit)
+        except OSError:  # busy servers often answer the second time
+            if not left:
+                raise
+            time.sleep(3)
+    raise OSError(url)
+
+
+def _get_once(url: str, limit: int | None) -> bytes:
     request = urllib.request.Request(url, headers=_AGENT)
     with urllib.request.urlopen(request, timeout=60) as answer:
         size = int(answer.headers.get("Content-Length") or 0)
@@ -127,13 +140,16 @@ def collect() -> list[dict]:
         ),
         (archive(rng, "title:(annual report) AND india", "Annual report"), 30),
     ]
-    rows = []
+    rows, known = [], set()
     for candidates, wanted in places:
         kept: list[dict] = []
         with ThreadPoolExecutor(4) as pool:
             for start in range(0, len(candidates), 12):
                 part = candidates[start : start + 12]
-                kept += [r for r in pool.map(_fetch, part) if r]
+                for one in pool.map(_fetch, part):
+                    if one and one["sha256"] not in known:  # some are listed twice
+                        known.add(one["sha256"])
+                        kept.append(one)
                 if len(kept) >= wanted:
                     break
         print(candidates[0]["source"], len(kept[:wanted]), "files", flush=True)
@@ -142,7 +158,7 @@ def collect() -> list[dict]:
     for at, one in enumerate(rows):
         one["id"], one["set"] = f"R{at:03d}", "practice" if at < PRACTICE else "final"
         old = FOLDER / f"{one['sha256'][:16]}.pdf"
-        old.replace(FOLDER / f"{one['id']}.pdf")
+        shutil.copy(old, FOLDER / f"{one['id']}.pdf")
     LIST.parent.mkdir(exist_ok=True)
     with LIST.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, COLUMNS, extrasaction="ignore")

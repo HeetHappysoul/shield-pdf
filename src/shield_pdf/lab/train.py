@@ -35,7 +35,13 @@ class Trees(scoring.Scorer):
     model: object = field(default=None, compare=False)
 
     def score(self, clued: Clued) -> float:
-        return float(self.model.predict_proba([clued.values])[0, 1])
+        return self.score_many([clued])[0]
+
+    def score_many(self, many: list[Clued]) -> list[float]:
+        if not many:
+            return []
+        table = np.array([clued.values for clued in many])
+        return [float(p) for p in self.model.predict_proba(table)[:, 1]]
 
 
 def table(found: dict[str, list[Example]]) -> tuple[np.ndarray, np.ndarray]:
@@ -98,8 +104,9 @@ def ranking(scorer: scoring.Scorer, clues, answers) -> float:
     return float(roc_auc_score(answers, guess))
 
 
-def shuffled_ranking(clues, answers, val_clues, val_answers, tries=5) -> list[float]:
-    """Train on shuffled answers. The result must be near 0.5, or there is a leak."""
+def shuffled_ranking(clues, answers, val_clues, val_answers, tries=40) -> list[float]:
+    """Train on shuffled answers. The average must be near 0.5, or there is a leak.
+    One try can land far from 0.5 by chance, because many clues move together."""
     dice = np.random.default_rng(SEED)
     return [
         ranking(fit_sklearn(clues, dice.permutation(answers)), val_clues, val_answers)
@@ -110,18 +117,18 @@ def shuffled_ranking(clues, answers, val_clues, val_answers, tries=5) -> list[fl
 def choose_cutoffs(scorer, answers: list[dict], found) -> scoring.Scorer:
     """The lowest cut-offs that keep honest validation files within the limits."""
     honest = [a for a in answers if not a["change"]]
-    # Score every difference once; only the cut-offs change after that.
-    known = {
-        id(e.clued): scorer.score(e.clued) for a in honest for e in found[a["file"]]
-    }
-    quick = _Known("known", (1.0, 1.0), known)
+    quick = scored(scorer, found)
 
     def share(look, serious, level):
         trial = replace(quick, cutoffs=(look, serious))
         results = [scores.outcome(a, found[a["file"]], trial).result for a in honest]
         return sum(r is level for r in results) / len(results)
 
-    grid = [round(x, 2) for x in np.arange(0.02, 1.0, 0.02)] + [0.99, 0.995, 0.999]
+    grid = [round(float(x), 2) for x in np.arange(0.02, 1.0, 0.02)] + [
+        0.99,
+        0.995,
+        0.999,
+    ]
     serious = next(
         (c for c in grid if share(c, c, Result.SERIOUS) <= MOST_FALSE_ALARMS), 1.0
     )
@@ -134,6 +141,14 @@ def choose_cutoffs(scorer, answers: list[dict], found) -> scoring.Scorer:
         serious,
     )
     return replace(scorer, cutoffs=(look, serious))
+
+
+def scored(scorer: scoring.Scorer, found: dict[str, list[Example]]) -> scoring.Scorer:
+    """The same scorer with every score worked out in advance, because trying many
+    cut-offs must not mean scoring everything again."""
+    every = [e.clued for examples in found.values() for e in examples]
+    known = dict(zip(map(id, every), scorer.score_many(every), strict=True))
+    return _Known(scorer.name, scorer.cutoffs, known)
 
 
 @dataclass(frozen=True)
@@ -161,11 +176,15 @@ def save(scorer: scoring.Logistic, about: dict) -> None:
 
 
 def run() -> None:
-    answers = build.load_answers()
-    parts = {
-        s: [a for a in answers if a["split"] == s] for s in ("train", "validation")
-    }
-    found = {s: collect(build.FOLDER, some) for s, some in parts.items()}
+    answers = [a for a in build.load_answers() if a["split"] != "test"]
+    fit_all(answers, collect(build.FOLDER, answers))
+
+
+def fit_all(answers: list[dict], every: dict[str, list[Example]]) -> None:
+    parts, found = {}, {}
+    for split in ("train", "validation"):
+        parts[split] = [a for a in answers if a["split"] == split]
+        found[split] = {a["file"]: every[a["file"]] for a in parts[split]}
     clues, truth = table(found["train"])
     val_clues, val_truth = table(found["validation"])
     print(
@@ -177,7 +196,8 @@ def run() -> None:
     gap = max(abs(a - b) for a, b in zip(by_hand.weights, library.weights, strict=True))
     print(f"Largest gap between the NumPy and scikit-learn weights: {gap:.5f}")
     shuffled = shuffled_ranking(clues, truth, val_clues, val_truth)
-    print("Trained on shuffled answers:", *[f"{x:.2f}" for x in shuffled])
+    chance = sum(shuffled) / len(shuffled)
+    print(f"Trained on shuffled answers, average of {len(shuffled)}: {chance:.2f}")
 
     models = [by_hand, library, fit_trees(clues, truth)]
     val_answers, val_found = parts["validation"], found["validation"]
@@ -189,7 +209,8 @@ def run() -> None:
         if not isinstance(model, scoring.HandRules):
             model = choose_cutoffs(model, val_answers, val_found)
             rank = ranking(model, val_clues, val_truth)
-        outcomes = [scores.outcome(a, val_found[a["file"]], model) for a in val_answers]
+        quick = scored(model, val_found)
+        outcomes = [scores.outcome(a, val_found[a["file"]], quick) for a in val_answers]
         numbers = scores.summary(outcomes)
         results[model.name] = {"ranking": rank, "cutoffs": model.cutoffs, **numbers}
         print(f"\n{model.name}: cut-offs {model.cutoffs}, ranking {rank}")
@@ -211,7 +232,7 @@ def run() -> None:
         "that matter": int(truth.sum()),
         "limits on honest validation files": [MOST_FALSE_ALARMS, MOST_LOOKS],
         "gap to the NumPy version": round(gap, 6),
-        "shuffled answers": [round(x, 3) for x in shuffled],
+        "shuffled answers, average ranking": round(chance, 3),
     }
     save(chosen, about)
     RESULTS.parent.mkdir(exist_ok=True)

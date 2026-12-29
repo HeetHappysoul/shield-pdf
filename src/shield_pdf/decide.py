@@ -5,7 +5,7 @@ The model only gives a score. These rules decide, and a person has the final wor
 
 from shield_pdf.clues import Clued
 from shield_pdf.hidden import is_order
-from shield_pdf.kinds import IMPORTANT
+from shield_pdf.kinds import IMPORTANT, turns_meaning
 from shield_pdf.report import Finding, Result
 
 SURE_ENOUGH = 0.90  # OCR must be at least this sure before a mismatch is "serious"
@@ -26,7 +26,7 @@ def judge(
     """None means it looks like an honest OCR mistake."""
     look, serious = cutoffs
     d = clued.difference
-    hidden_order = clued.value("added_no_ink") > 0 and is_order(d.stored)
+    hidden_order = clued.value("added_on_blank") > 0 and is_order(d.stored)
     if score < look and not hidden_order:
         return None
     readable = clued.value("readings_agree") == 1 and d.sure >= SURE_ENOUGH
@@ -35,16 +35,17 @@ def judge(
         level = Result.SERIOUS
         reason = "The page is blank here, but the text layer gives an order to an AI."
     elif d.kind == "added":
-        if clued.value("added_no_ink") and score >= serious:
+        if clued.value("added_on_blank") and score >= serious:
             level = Result.SERIOUS
             reason = "The text layer has words here, but the page is blank."
-        elif clued.value("added_no_ink"):
+        elif clued.value("added_on_blank"):
             reason = "The text layer has a few letters where the page looks blank."
         else:
             reason = "Something is printed here, but we couldn't read it clearly."
     elif d.kind == "missing":
+        short = len(d.seen.split()) <= 2  # the word alone, not a whole lost line
         reason = "This is on the page, but an AI reading the text layer won't see it."
-        if clued.kind == "meaning" and readable and score >= serious:
+        if turns_meaning(d.seen) and readable and score >= serious and short:
             level = Result.SERIOUS
             reason = "The page has a word that changes the meaning. It isn't stored."
     elif not readable:
