@@ -51,7 +51,8 @@ def judge(
     readable = clued.value("readings_agree") == 1 and d.sure >= SURE_ENOUGH
     always = readable and never_a_slip(d)
     swapped = d.kind == "changed" and readable and other_word(d.stored, d.seen)
-    if score < look and not (hidden_order or always or swapped):
+    tidy = readable and _two_tidy_facts(clued)
+    if score < look and not (hidden_order or always or swapped or tidy):
         return None
     ordinary = clued.kind == "text" and d.kind == "changed" and d.seen.islower()
     if ordinary and not (always or swapped):
@@ -111,6 +112,13 @@ def judge(
         box=d.box,
         score=round(score, 3),
     )
+
+
+def _two_tidy_facts(clued: Clued) -> bool:
+    """Two proper amounts, dates or IDs that differ always deserve a look. On a messy
+    page the model gives such a place a low score, because it is mostly a slip there."""
+    exact = clued.kind in ("amount", "date", "id", "unit")
+    return exact and clued.value("clean_form") == 1 and not clued.value("cut_short")
 
 
 def _unit_after(d: Difference) -> str:

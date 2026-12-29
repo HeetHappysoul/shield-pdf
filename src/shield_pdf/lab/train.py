@@ -41,7 +41,7 @@ BLIND_WEIGHT = 3  # they are few, but someone else wrote them, so they count mor
 # How the cut-offs are chosen: on the used blind files, each scored by a model that
 # didn't learn from it.
 MOST_ALARMS = 0.10  # at most this share of honest files may be marked "serious"
-MOST_LOOKS = 0.20  # at most this share may be sent to a person
+MOST_LOOKS = 0.33  # at most this share may be sent to a person
 
 SLIP = list(CLUES).index("usual_slip")
 

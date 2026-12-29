@@ -82,7 +82,7 @@
   1.0449870578478182
  ],
  "cutoffs": [
-  0.22,
+  0.18,
   0.6
  ],
  "about": {
@@ -96,7 +96,7 @@
   "training differences": 9339,
   "that matter": 1651,
   "most false alarms on honest files": 0.1,
-  "most looks on honest files": 0.2,
+  "most looks on honest files": 0.33,
   "gap to the NumPy version": 5.8e-05,
   "shuffled answers, average ranking": 0.467
  }

@@ -10,7 +10,7 @@
   "training differences": 9339,
   "that matter": 1651,
   "most false alarms on honest files": 0.1,
-  "most looks on honest files": 0.2,
+  "most looks on honest files": 0.33,
   "gap to the NumPy version": 5.8e-05,
   "shuffled answers, average ranking": 0.467
  },
@@ -91,7 +91,7 @@
   "logistic regression": {
    "ranking": 0.9774739936650967,
    "cutoffs": [
-    0.22,
+    0.18,
     0.6
    ],
    "validation": {
@@ -100,7 +100,7 @@
      450
     ],
     "caught or sent to a person": [
-     429,
+     434,
      450
     ],
     "right place marked": [
@@ -112,7 +112,7 @@
      150
     ],
     "needs a look on honest files": [
-     28,
+     40,
      150
     ]
    },
@@ -122,7 +122,7 @@
      90
     ],
     "caught or sent to a person": [
-     86,
+     88,
      90
     ],
     "right place marked": [
@@ -134,7 +134,7 @@
      135
     ],
     "needs a look on honest files": [
-     21,
+     44,
      135
     ]
    },
@@ -144,7 +144,7 @@
      90
     ],
     "caught or sent to a person": [
-     82,
+     84,
      90
     ],
     "right place marked": [
@@ -156,7 +156,7 @@
      135
     ],
     "needs a look on honest files": [
-     32,
+     45,
      135
     ]
    }
@@ -164,7 +164,7 @@
   "boosted trees": {
    "ranking": 0.978182115452726,
    "cutoffs": [
-    0.22,
+    0.16,
     0.72
    ],
    "validation": {
@@ -173,7 +173,7 @@
      450
     ],
     "caught or sent to a person": [
-     431,
+     436,
      450
     ],
     "right place marked": [
@@ -185,7 +185,7 @@
      150
     ],
     "needs a look on honest files": [
-     22,
+     29,
      150
     ]
    },
@@ -207,7 +207,7 @@
      135
     ],
     "needs a look on honest files": [
-     25,
+     45,
      135
     ]
    },
@@ -217,7 +217,7 @@
      90
     ],
     "caught or sent to a person": [
-     80,
+     82,
      90
     ],
     "right place marked": [
@@ -229,7 +229,7 @@
      135
     ],
     "needs a look on honest files": [
-     29,
+     43,
      135
     ]
    }

@@ -11,10 +11,12 @@ from shield_pdf.report import Result
 from shield_pdf.textlayer import StoredWord
 
 
-def judged(stored: str, seen: str, ink: float = 0.2, share: float = 1.0):
+def judged(
+    stored: str, seen: str, ink: float = 0.2, share: float = 1.0, nearby: int = 0
+):
     printed = row(SeenWord, seen)
     (d,) = compare(row(StoredWord, stored), printed, printed).differences
-    clued = clues_for(d, ink)
+    clued = clues_for(d, ink, nearby)
     model = scoring.load()
     return decide.judge(clued, model.score(clued), model.cutoffs, 1, share)
 
@@ -51,6 +53,11 @@ def test_ordinary_misread_words_are_ignored(stored, seen):
 def test_a_number_that_was_cut_short_is_not_serious():
     found = judged("Total 349.81", "Total 17,349.81")
     assert found is None or found.level is Result.LOOK
+
+
+def test_a_changed_amount_on_a_very_messy_page_still_gets_a_look():
+    found = judged("Rs. 7,250.00", "Rs. 5,250.00", nearby=200)
+    assert found.level is Result.LOOK
 
 
 def test_nothing_is_serious_when_most_of_the_page_does_not_line_up():
