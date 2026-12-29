@@ -41,7 +41,7 @@ main { display: grid; grid-template: auto 1fr / minmax(420px, 34vw) 1fr; min-hei
 /* --- Left: the answer --- */
 header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 h1 { min-width: 0; line-height: 0; }
-h1 img { width: 196px; max-width: 100%; height: auto; }
+h1 img { width: 158px; max-width: 100%; height: auto; }
 .main-button { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; background: var(--uv);
   color: #fff; padding: 0 18px 0 14px; transition: background .15s; }
 .main-button:hover { background: var(--uv-deep); }
