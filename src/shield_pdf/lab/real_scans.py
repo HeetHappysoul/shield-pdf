@@ -141,12 +141,14 @@ def collect(name: str, wanted_from: dict[str, int], seed: int) -> list[dict]:
     reports = "title:(annual report) AND india"
     places = [
         world_bank(rng),
-        archive(rng, gazettes, "Gazette"),
+        archive(rng, gazettes, "Gazette", pages=(1, 12)),
         archive(rng, reports, "Annual report"),
     ]
     rows, known = [], {one["sha256"] for one in before}
     for candidates in places:
-        wanted = wanted_from[candidates[0]["source"]]
+        wanted = wanted_from.get(candidates[0]["source"], 0)
+        if not wanted:
+            continue
         kept: list[dict] = []
         with ThreadPoolExecutor(4) as pool:
             for start in range(0, len(candidates), 12):

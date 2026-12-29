@@ -123,10 +123,12 @@ def build(folder: Path = FOLDER, workers: int = 6) -> list[dict]:
             for answer in made
         ]
     text = "\n".join(json.dumps(a) for a in answers) + "\n"
-    (folder / "answers.jsonl").write_text(text, encoding="utf-8")
+    (folder / "answers.jsonl").write_text(text, encoding="utf-8", newline="\n")
     about = {"version": VERSION, "files": len(answers), "bases": len(bases)}
     about["plan_example"] = asdict(bases[0])
-    (folder / "about.json").write_text(json.dumps(about, indent=2), encoding="utf-8")
+    (folder / "about.json").write_text(
+        json.dumps(about, indent=2), encoding="utf-8", newline="\n"
+    )
     return answers
 
 

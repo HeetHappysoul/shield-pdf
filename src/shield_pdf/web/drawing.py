@@ -8,6 +8,7 @@ import base64
 from functools import cache
 from html import escape
 from pathlib import Path
+from statistics import median
 
 from shield_pdf.report import Finding, Report, Result
 from shield_pdf.textlayer import Box
@@ -31,30 +32,57 @@ _ICONS = {
 }
 
 
-def icon(name: str, size: int = 20) -> str:
+_COLOURS = {
+    "clear": "#17603c",
+    "look": "#7a4e00",
+    "serious": "#a3182b",
+    "done": "#17603c",
+    "failed": "#a3182b",
+    "skipped": "#51606e",
+}
+
+
+def image(svg: str, alt: str = "", css: str = "", size: int | None = None) -> str:
+    """An SVG as an image. Nothing inside an image can run or load anything."""
+    data = base64.b64encode(svg.encode()).decode()
+    sized = f' width="{size}" height="{size}"' if size else ""
     return (
-        f'<svg class="icon" width="{size}" height="{size}" viewBox="0 0 24 24" '
-        'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
-        f'stroke-linejoin="round" aria-hidden="true">{_ICONS[name]}</svg>'
+        f'<img class="{css}" alt="{escape(alt, quote=True)}"{sized} '
+        f'src="data:image/svg+xml;base64,{data}">'
+    )
+
+
+def icon(name: str, size: int = 20) -> str:
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+        f'stroke="{_COLOURS.get(name, "#17212b")}" stroke-width="2" '
+        f'stroke-linecap="round" stroke-linejoin="round">{_ICONS[name]}</svg>'
+    )
+    return image(svg, css="icon", size=size)
+
+
+@cache
+def _font(family: str, file: str, weight: int) -> str:
+    path = Path(__file__).with_name("fonts") / f"{file}.woff2"
+    data = base64.b64encode(path.read_bytes()).decode()
+    return (
+        f'@font-face{{font-family:"{family}";font-weight:{weight};'
+        f"src:url(data:font/woff2;base64,{data}) format('woff2')}}"
     )
 
 
 @cache
 def style() -> str:
     """The style sheet, with the fonts inside it so nothing is fetched from outside."""
-    faces = ""
-    folder = Path(__file__).with_name("fonts")
-    for family, file, weight in [
-        ("Plex", "IBMPlexSans-Regular-Latin1", 400),
-        ("Plex", "IBMPlexSans-Medium-Latin1", 500),
-        ("Plex", "IBMPlexSans-SemiBold-Latin1", 600),
-        ("Plex Mono", "IBMPlexMono-Medium-Latin1", 500),
-    ]:
-        data = base64.b64encode((folder / f"{file}.woff2").read_bytes()).decode()
-        faces += (
-            f'@font-face{{font-family:"{family}";font-weight:{weight};'
-            f"src:url(data:font/woff2;base64,{data}) format('woff2')}}"
-        )
+    faces = "".join(
+        _font(*face)
+        for face in [
+            ("Plex", "IBMPlexSans-Regular-Latin1", 400),
+            ("Plex", "IBMPlexSans-Medium-Latin1", 500),
+            ("Plex", "IBMPlexSans-SemiBold-Latin1", 600),
+            ("Plex Mono", "IBMPlexMono-Medium-Latin1", 500),
+        ]
+    )
     css = Path(__file__).with_name("style.css").read_text(encoding="utf-8")
     return f"<style>{faces}{css}</style>"
 
@@ -71,13 +99,13 @@ def pair(page: PageView, findings: list[Finding], focus: Finding | None = None) 
     """Both views, side by side. With a focus they show only the part around it."""
     area = _around(focus.box, page) if focus else (0.0, 0.0, 1.0, 1.0)
     marks = [focus] if focus else [f for f in findings if f.page == page.number]
-    seen = _frame(page, area, marks, _picture(page))
-    stored = _frame(page, area, marks, _words(page, marks))
+    seen = _frame(page, area, marks, _picture(page), "The page")
+    stored = _frame(page, area, marks, _words(page, marks), "The text layer")
     captions = ("", "")
     if focus:
         captions = (
-            _caption(focus.on_page, focus, "Nothing is printed here"),
-            _caption(focus.stored, focus, "Nothing is stored here"),
+            _caption(focus.with_unit(focus.on_page), focus, "Nothing is printed here"),
+            _caption(focus.with_unit(focus.stored), focus, "Nothing is stored here"),
         )
     return (
         f'<div class="pair"><figure><figcaption>{icon("eye")}What you see</figcaption>'
@@ -105,7 +133,7 @@ def _around(box: Box, page: PageView) -> Box:
     return left, top, left + wide, top + tall
 
 
-def _frame(page: PageView, area: Box, marks: list[Finding], inside: str) -> str:
+def _frame(page: PageView, area: Box, marks: list[Finding], inside, name: str) -> str:
     w, h = page.width, page.height
     view = (
         f"{area[0] * w:.0f} {area[1] * h:.0f} "
@@ -115,14 +143,24 @@ def _frame(page: PageView, area: Box, marks: list[Finding], inside: str) -> str:
     for mark in marks:
         left, top, right, bottom = mark.box
         boxes += (
-            f'<rect class="mark {_LEVEL[mark.level]}" x="{left * w - 7:.0f}" '
+            f'<rect fill="none" stroke-width="4" {_STROKE[_LEVEL[mark.level]]} '
+            f'x="{left * w - 7:.0f}" '
             f'y="{top * h - 6:.0f}" width="{(right - left) * w + 14:.0f}" '
             f'height="{(bottom - top) * h + 12:.0f}" rx="4"/>'
         )
-    return (
-        f'<svg class="page" viewBox="{view}" role="img" '
-        f'aria-label="Page {page.number}">{inside}{boxes}</svg>'
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view}" '
+        f'width="{(area[2] - area[0]) * w:.0f}" height="{(area[3] - area[1]) * h:.0f}">'
+        f"{inside}{boxes}</svg>"
     )
+    marked = f", {len(marks)} marked" if marks else ""
+    return image(svg, alt=f"{name}, page {page.number}{marked}", css="page")
+
+
+_STROKE = {
+    "serious": f'stroke="{_COLOURS["serious"]}"',
+    "look": f'stroke="{_COLOURS["look"]}" stroke-dasharray="10 6"',
+}
 
 
 def _picture(page: PageView) -> str:
@@ -134,13 +172,22 @@ def _picture(page: PageView) -> str:
 
 def _words(page: PageView, marks: list[Finding]) -> str:
     w, h = page.width, page.height
-    drawn = [f'<rect width="{w}" height="{h}" fill="#fff"/>']
+    heights = [(box[3] - box[1]) * h for _, box in page.words] or [16.0]
+    usual = max(6.0, median(heights) * 1.25)
+    drawn = [
+        f"<style>{_font('Plex', 'IBMPlexSans-Medium-Latin1', 500)}"
+        'text{font-family:"Plex",sans-serif;fill:#33414e}</style>'
+        f'<rect width="{w}" height="{h}" fill="#fff"/>'
+    ]
     for text, box in page.words:
-        size = max(6.0, (box[3] - box[1]) * h * 1.15)
+        size = max(6.0, min((box[3] - box[1]) * h * 1.15, 1.6 * usual))
+        if abs(size / usual - 1) < 0.35:
+            size = usual  # words such as "on" and "(Rs.)" have boxes of other heights
         wide = max(1.0, (box[2] - box[0]) * w)
         level = next((_LEVEL[m.level] for m in marks if _inside(box, m.box)), "")
+        colour = f'style="fill:{_COLOURS[level]}" ' if level else ""
         drawn.append(
-            f'<text class="stored {level}" x="{box[0] * w:.1f}" '
+            f'<text {colour}x="{box[0] * w:.1f}" '
             f'y="{box[3] * h - size * 0.1:.1f}" font-size="{size:.1f}" '
             f'textLength="{wide:.1f}" lengthAdjust="spacingAndGlyphs">'
             f"{escape(text)}</text>"

@@ -53,8 +53,8 @@ def main() -> None:
             )
         else:
             st.html(
-                '<p class="note">The file stays on this computer and is deleted after '
-                "the check.</p>"
+                '<p class="note">The file stays on this computer. Shield keeps no copy '
+                "after you close this page.</p>"
             )
         file = st.file_uploader("PDF, up to 30 MB and 20 pages", type="pdf")
         if file and state.get("file_id") != file.file_id:
@@ -145,8 +145,9 @@ def _tab_icon() -> str:
 
 def _top() -> str:
     return (
-        f'<header class="top">{_MARK.format(44)}<div><h1>Shield</h1><p>Does an AI read '
-        "the same facts in a scan that you see on the page?</p></div></header>"
+        f'<header class="top">{drawing.image(_MARK.format(44), size=44)}<div>'
+        "<h1>Shield</h1><p>Does an AI read the same facts in a scan that you see on "
+        "the page?</p></div></header>"
     )
 
 

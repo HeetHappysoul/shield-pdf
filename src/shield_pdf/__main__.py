@@ -47,6 +47,7 @@ def main() -> int:
 
 _LAB = {
     "build": "make the synthetic test set (needs Tesseract's English data)",
+    "samples": "make the three example files for the web page",
     "leaks": "check that nothing but the words gives the changes away",
     "train": "train the model and choose the cut-offs",
     "evaluate": "print and save every score on the test files",
@@ -64,6 +65,10 @@ def _lab(args: argparse.Namespace) -> None:
         from shield_pdf.testset import build
 
         print(len(build.build()), "files written to", build.FOLDER)
+    elif command == "samples":
+        from shield_pdf.testset import samples
+
+        samples.run()
     elif command == "leaks":
         from shield_pdf.lab import leaks
 

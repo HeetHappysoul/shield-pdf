@@ -7,6 +7,7 @@ from shield_pdf.clues import Clued
 from shield_pdf.hidden import is_order
 from shield_pdf.kinds import (
     IMPORTANT,
+    UNITS,
     is_not,
     other_script,
     turns_meaning,
@@ -90,10 +91,16 @@ def judge(
         kind=clued.kind,
         on_page=d.seen,
         stored=d.stored,
+        unit=_unit_after(d) if clued.kind == "amount" else "",
         reason=reason,
         box=d.box,
         score=round(score, 3),
     )
+
+
+def _unit_after(d: Difference) -> str:
+    word = d.after.split(" ")[0].strip(".,;:()")
+    return word if word.casefold() in UNITS else ""
 
 
 def never_a_slip(d: Difference) -> bool:
@@ -137,7 +144,8 @@ def summary(result: Result, findings: list[Finding], failed: list[str]) -> str:
     if not findings:
         return f"Shield couldn't check everything: {failed[0]}"
     first = findings[0]
-    more = f" There are {len(findings) - 1} more." if len(findings) > 1 else ""
+    rest = len(findings) - 1
+    more = f" {rest} more place{'s' * (rest > 1)} to check below." if rest else ""
     if first.what == "page":
         return f"{first.reason}{more}"
     if first.what == "hidden":
@@ -147,6 +155,6 @@ def summary(result: Result, findings: list[Finding], failed: list[str]) -> str:
     if not first.stored:
         return f"The page says “{first.on_page}”, but an AI wouldn't read it.{more}"
     return (
-        f"The page says “{first.on_page}”, but the text layer says "
-        f"“{first.stored}”.{more}"
+        f"The page says “{first.with_unit(first.on_page)}”. An AI that reads the text "
+        f"layer gets “{first.with_unit(first.stored)}”.{more}"
     )

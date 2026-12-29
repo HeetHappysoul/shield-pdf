@@ -128,7 +128,9 @@ def score_files(folder: Path, answers: list[dict], save_as: Path, unseen=True) -
             text = "   ".join(f"{name}: {show(*c)}" for name, c in cells.items())
             print(f"  {NAMES.get(key, key):<22}{text}")
     save_as.parent.mkdir(exist_ok=True)
-    save_as.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8")
+    save_as.write_text(
+        json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
     print("\nSaved to", save_as)
     return results
 

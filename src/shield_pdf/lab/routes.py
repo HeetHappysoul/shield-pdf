@@ -103,7 +103,7 @@ def _ask(client, route: str, path: Path) -> list[str]:
             if error.code not in (429, 500, 503) or daily or attempt == 5:
                 raise
             time.sleep(10 * 2**attempt)
-    kept.write_text(json.dumps(answer), encoding="utf-8")
+    kept.write_text(json.dumps(answer), encoding="utf-8", newline="\n")
     time.sleep(5)  # stay inside the free limits
     return answer
 
@@ -145,4 +145,6 @@ def run() -> None:
         print(f"  {name:<8}{hits} of {total}, {seconds / len(rows):.1f} s a page")
     RESULTS.parent.mkdir(exist_ok=True)
     data = {"model": MODEL, "rows": rows, "picture readers": read}
-    RESULTS.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    RESULTS.write_text(
+        json.dumps(data, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
