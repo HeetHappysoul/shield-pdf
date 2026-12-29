@@ -147,8 +147,15 @@ def overall(findings: list[Finding], something_failed: bool) -> Result:
     return Result.CLEAR
 
 
-def summary(result: Result, findings: list[Finding], failed: list[str]) -> str:
+def summary(
+    result: Result, findings: list[Finding], failed: list[str], compared: bool = True
+) -> str:
     """One plain sentence for the top of the page."""
+    if result is Result.CLEAR and not compared:
+        return (
+            "This isn't a scan, so there is no picture to compare with the text. "
+            "Shield found no hidden text."
+        )
     if result is Result.CLEAR:
         return "The page and its text layer agree. Small scanning mistakes are ignored."
     if not findings:

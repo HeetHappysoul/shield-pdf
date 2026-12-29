@@ -12,11 +12,29 @@ import pypdfium2 as pdfium
 MAX_BYTES = 30 * 1024 * 1024
 MAX_PAGES = 20
 MAX_SIDE_POINTS = 5000  # about 1.7 metres
+MIN_SIDE_POINTS = 20  # 7 mm. Nobody can read a smaller page
+MAX_PICTURE = 150_000_000  # pixels in one picture. A4 at 600 dpi has 35 million
 MAX_SECONDS = 300
 
 
 class CannotCheck(Exception):
     """The file could not be checked. The message is shown to the person."""
+
+
+def _check_pages(document: pdfium.PdfDocument) -> None:
+    pictures = [pdfium.raw.FPDF_PAGEOBJ_IMAGE]
+    try:
+        for page in document:
+            if max(page.get_size()) > MAX_SIDE_POINTS:
+                raise CannotCheck("A page is too large to draw.")
+            if min(page.get_size()) < MIN_SIDE_POINTS:
+                raise CannotCheck("A page is too small to read.")
+            for item in page.get_objects(filter=pictures, max_depth=4):
+                wide, tall = item.get_px_size()
+                if wide * tall > MAX_PICTURE:
+                    raise CannotCheck("A picture in the file is too large.")
+    except pdfium.PdfiumError as error:
+        raise CannotCheck("A page of the PDF is damaged.") from error
 
 
 @contextmanager
@@ -38,9 +56,7 @@ def open_pdf(path: Path, most_pages: int = MAX_PAGES):
             raise CannotCheck(
                 f"The PDF has {len(document)} pages. The limit is {most_pages}."
             )
-        for page in document:
-            if max(page.get_size()) > MAX_SIDE_POINTS:
-                raise CannotCheck("A page is too large to draw.")
+        _check_pages(document)
         yield document
     finally:
         document.close()

@@ -18,9 +18,13 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the key check reads the whole history
       - uses: astral-sh/setup-uv@v10.4.2
       - name: Install exactly what uv.lock says
         run: uv sync --locked
+      - name: No keys in any commit
+        run: uv run python tools/no_secrets.py
       - name: Lint
         run: uv run python -m ruff check .
       - name: Format

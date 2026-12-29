@@ -9,7 +9,7 @@ page.**
 
 1. A company sends a bank a scanned certificate. The page shows a turnover of Rs. 4.90 Cr.
 2. A scan often has invisible text behind the picture. Someone changed that text to 99.00 Cr.
-3. The bank's AI reads the invisible text and writes: "Turnover: Rs. 99 Cr. Meets the minimum."
+3. The bank's system extracts the text for its AI, which writes: "Turnover: Rs. 99 Cr. Meets the minimum."
 4. A busy officer opens the PDF. The page looks normal.
 5. Shield says: "The page says 4.90 Cr. An AI that reads the text layer gets 99.00 Cr." A person decides.
 
@@ -119,13 +119,23 @@ be explained on one page: [model card](docs/MODEL_CARD.md).
 
 ## Which AI routes get fooled?
 
-Only the ones that read the stored text. A program that turns the page into a picture sees
-what you see.
+Only the ones that work with extracted text. I gave ten changed specimens to Gemini 3.5
+Flash-Lite in three ways, and asked it to list the facts:
 
-I tested the first step: in 10 of 10 changed specimens, a common Python PDF reader (pypdf)
-returned the changed value. **I haven't yet tested what an AI service such as Gemini does
-with the same files.** The test is ready (`uv run shield-pdf routes`) and this section will
-get its result. Until then, I make no claim about any AI product.
+| How the AI gets the scan | Repeated the changed value |
+|---|---|
+| A program extracts the text, and the AI gets that text | **10 of 10** |
+| The AI gets the PDF file | 0 of 10 |
+| The AI gets a picture of the page | 0 of 10 |
+
+So the trick doesn't work on every AI. It works on systems that extract the text first,
+which is a common way to build document search and chat. If your system sends the PDF or a
+picture to a model like this one, it reads what you see.
+
+This is one model, ten files and one day (29 December 2026). Other models may behave
+differently. In one of the ten text answers the printed name was there too, because it
+stands in a second place that wasn't changed. In one picture Gemini misread a letter of an
+ID. [Raw result](results/routes.json).
 
 ## Where it fails
 

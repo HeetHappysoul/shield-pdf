@@ -20,3 +20,8 @@ Small choices, and why. Newest at the bottom.
 | 29 Dec 2026 | A second blind set for the fixed version, and no third one | After a fix, the old files can't give a fair number. Testing again and again until the score looks good would make it worthless |
 | 29 Dec 2026 | An honest file marked "serious" counts as a false alarm, even when its stored value is truly wrong | It is the stricter way to count. The other number is reported beside it |
 | 29 Dec 2026 | The real-scan files and blind PDFs aren't in Git, only their hashes | The real ones belong to others, and the blind ones are 160 MB |
+| 29 Dec 2026 | The route test uses Gemini 3.5 Flash-Lite for every file | Small and it worked. There is no 3.6 Flash-Lite for this key, and mixing models would make the table meaningless |
+| 29 Dec 2026 | The README says that only systems with extracted text are fooled | Gemini repeated the changed value in 10 of 10 texts, but never from the PDF or a picture |
+| 29 Dec 2026 | A file without any text is "needs a look", and a file without scans no longer says "the layers agree" | Nothing was compared, so the old sentence was wrong |
+| 29 Dec 2026 | Pictures over 150 million pixels are refused | The largest that I found in the real scans has 34 million. Larger ones can fill the memory |
+| 29 Dec 2026 | A Git hook checks every commit for keys before a push | A deleted key stays in the history, so checking only the current files isn't enough |

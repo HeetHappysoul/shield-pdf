@@ -3,6 +3,7 @@
 import base64
 import re
 from pathlib import Path
+from xml.etree import ElementTree
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -63,3 +64,14 @@ def test_the_public_demo_asks_for_no_private_files(monkeypatch):
     app = AppTest.from_file(APP, default_timeout=60).run()
     shown = " ".join(str(h.proto.body) for h in app.get("html"))
     assert "upload private files" in shown
+
+
+def test_control_characters_do_not_blank_the_picture():
+    page = PageView(
+        number=1, width=100, height=100, jpeg="", words=[("4\x01.\x1f9", (0, 0, 1, 1))]
+    )
+    html = drawing.pair(page, [finding(stored="\x07")])
+    pictures = re.findall(r"svg\+xml;base64,([\w+/=]+)", html)
+    assert pictures
+    for picture in pictures:
+        ElementTree.fromstring(base64.b64decode(picture))
