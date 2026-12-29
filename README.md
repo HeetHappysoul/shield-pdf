@@ -3,7 +3,7 @@
 **Shield checks whether an AI reads the same facts in a scanned PDF that you see on the
 page.**
 
-![Shield shows a certificate. The page says 4.90 Cr, but the text layer says 99.00 Cr](docs/images/side-by-side.png)
+![Shield shows a certificate with a violet light on it. The page says 4.90 Cr. Under the light, the text layer says 99.00 Cr](docs/images/shield.png)
 
 ## The problem
 

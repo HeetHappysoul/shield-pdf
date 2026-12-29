@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shield: what does the AI read in your scan?</title>
+<meta name="description" content="Shield checks whether an AI reads the same facts in a scanned PDF that you see on the page.">
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" type="module"></script>
+</head>
+<body data-where="{{where}}">
+
+<svg hidden aria-hidden="true">
+  <!-- Icons from Lucide (ISC licence) -->
+  <symbol id="i-serious" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-skipped" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-failed" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+</svg>
+
+<main>
+  <section class="lead" aria-label="Result">
+    <header>
+      <h1><img src="/static/mark.svg" alt="" width="34" height="34">Shield</h1>
+      <button class="main-button" id="pick" type="button"><svg><use href="#i-file"/></svg>Check a PDF</button>
+      <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+    </header>
+
+    <p class="pitch">Behind a scanned page there is often a layer of hidden text, and some AI systems read only that. Shield checks that it says the same as the page.</p>
+
+    <div class="examples" role="group" aria-label="Examples">
+      <button type="button" data-sample="changed-amount">Changed amount</button>
+      <button type="button" data-sample="honest-scan">Honest scan</button>
+      <button type="button" data-sample="poor-scan">Poor scan</button>
+      <button type="button" id="own" hidden></button>
+    </div>
+
+    <p class="problem" id="problem" role="alert" hidden></p>
+
+    <div id="result" aria-live="polite">
+      <h2 id="verdict"></h2>
+      <p id="summary"></p>
+    </div>
+
+    <div id="proof" hidden>
+      <dl class="readings" id="readings">
+        <div class="seen"><dt>You see</dt><dd><span class="ink" id="ink"></span><span class="value" id="seen"></span></dd></div>
+        <div class="stored"><dt>The AI gets</dt><dd><span class="value" id="stored"></span></dd></div>
+      </dl>
+      <p class="reason" id="reason"></p>
+      <div id="more" hidden>
+        <h3 id="count"></h3>
+        <ol id="list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="room" aria-label="The page">
+    <div class="view" id="view">
+      <div class="sheet" id="sheet" tabindex="0" role="group" aria-label="The page. Arrow keys move the light." aria-describedby="help">
+        <img id="paper" alt="" draggable="false">
+        <svg class="marks" id="paper-marks" aria-hidden="true"></svg>
+        <div class="film" id="film" aria-hidden="true"></div>
+        <div class="torch" id="torch" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="nothing" id="nothing" hidden><p id="nothing-text"></p></div>
+    <div class="wait" id="wait" role="status" hidden>
+      <div class="wait-sheet"><i></i></div>
+      <p><b id="wait-name"></b><span id="wait-time"></span></p>
+    </div>
+    <div class="tools" id="tools">
+      <p id="help"></p>
+      <button type="button" id="all" aria-pressed="false">Light the whole page</button>
+      <span class="group" id="pages" hidden>
+        <button type="button" id="before" aria-label="Page before"><svg><use href="#i-left"/></svg></button>
+        <output id="where"></output>
+        <button type="button" id="after" aria-label="Next page"><svg><use href="#i-right"/></svg></button>
+      </span>
+      <span class="group">
+        <button type="button" id="smaller" aria-label="Smaller"><svg><use href="#i-minus"/></svg></button>
+        <button type="button" id="larger" aria-label="Larger"><svg><use href="#i-plus"/></svg></button>
+      </span>
+    </div>
+  </section>
+
+  <section class="rest" aria-label="Checks">
+    <h3>What was checked</h3>
+    <ul class="checks" id="checks"></ul>
+    <p class="note" id="harmless" hidden></p>
+    <p class="note">Shield compares two layers of one file. It can't tell whether a document is genuine. A person decides.</p>
+    <p class="note" id="privacy"></p>
+    <button type="button" class="plain" id="save">Download the report (JSON)</button>
+  </section>
+</main>
+
+<div class="drop" id="drop" aria-hidden="true"><p>Drop the PDF to check it</p></div>
+<noscript><p>Shield's page needs JavaScript. You can also run <code>shield-pdf scan file.pdf</code>.</p></noscript>
+</body>
+</html>
