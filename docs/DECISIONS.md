@@ -28,3 +28,4 @@ Small choices, and why. Newest at the bottom.
 | 29 Dec 2026 | New web page: one page with a light that you move over it, in place of two pictures side by side | You see the difference in its place, and the page can be shown much larger. Banks check paper with ultraviolet light in the same way |
 | 29 Dec 2026 | A small Starlette server and plain HTML, CSS and JavaScript replace Streamlit | Streamlit can't lay one picture over another and move it. Shield also needs far fewer packages now, and nothing has to be built |
 | 29 Dec 2026 | The page may only load its own files (Content-Security-Policy), and text from a PDF is never used as HTML | The text comes from an untrusted file |
+| 29 Dec 2026 | The logo is the lettering S.H.I.E.L.D, drawn from the page's own font with violet dots. The product name stays Shield | My choice. It is original lettering, with no artwork from anyone else |
