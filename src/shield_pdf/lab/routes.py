@@ -20,7 +20,7 @@ from shield_pdf import picture
 from shield_pdf.match import plain
 from shield_pdf.testset import changes, documents, layer, scanner
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 FOLDER = Path("var/routes")
 RESULTS = Path("results/routes.json")
 WANTED = ["C1", "C1", "C1", "C1", "C2", "C3", "C4", "C4", "C5", "C6"]
