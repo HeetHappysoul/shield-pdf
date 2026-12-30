@@ -7,7 +7,7 @@ into two or join two into one, so a place can hold several words from each side.
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 from rapidfuzz import fuzz
@@ -38,6 +38,7 @@ class Comparison:
     differences: list[Difference]
     places: int  # how many places were compared
     same: int  # how many of them said the same
+    only_seen: int = 0  # on a normal page: printed words that nobody stored
 
     @property
     def share(self) -> float:
@@ -45,8 +46,15 @@ class Comparison:
 
 
 def compare(
-    stored: list[StoredWord], first: list[SeenWord], second: list[SeenWord]
+    stored: list[StoredWord],
+    first: list[SeenWord],
+    second: list[SeenWord],
+    typed: bool = False,
 ) -> Comparison:
+    """`typed` is for normal pages, where the stored text is exact and not a reading."""
+    if typed:
+        first, second = _unglue(first, stored), _unglue(second, stored)
+    stored = _drop_shown_twins(stored, first)
     groups = _group(stored, first)
     groups = _join_neighbours(groups)
     differences, same = [], 0
@@ -76,8 +84,14 @@ def compare(
             same += len((d.stored or d.seen).split())
         else:
             differences.append(d)
-    same = min(same, len(groups))
-    return Comparison(differences, len(groups), same)
+    places = len(groups)
+    only_seen = 0
+    if typed:  # a logo or a chart has words that nobody stored, so they don't count
+        kept = [d for d in differences if d.kind != "missing" or is_not(d.seen)]
+        only_seen = sum(len(d.seen.split()) for d in differences if d not in kept)
+        places -= sum(not mine for mine, _ in groups)
+        differences = kept
+    return Comparison(differences, places, min(same, places), only_seen)
 
 
 # --- When do two texts say the same? ---
@@ -148,6 +162,65 @@ def _group(stored, seen) -> list[tuple[list, list]]:
         (sorted(a, key=_left), sorted(b, key=_left))
         for a, b in sorted(groups.values(), key=_reading_order)
     ]
+
+
+def _drop_shown_twins(stored: list[StoredWord], seen: list[SeenWord]):
+    """Someone can cover a word with a box and write another one on top. Both are stored
+    at the same place. The one that the page shows is explained, so it is left out, and
+    the other one is compared with the page."""
+    if len(stored) < 2:
+        return stored
+    boxes = np.array([w.box for w in stored])
+    wide, tall = boxes[:, 2] - boxes[:, 0], boxes[:, 3] - boxes[:, 1]
+    gone: set[int] = set()
+    for at in range(len(stored)):
+        box = boxes[at]
+        share_x = np.minimum(boxes[:, 2], box[2]) - np.maximum(boxes[:, 0], box[0])
+        share_y = np.minimum(boxes[:, 3], box[3]) - np.maximum(boxes[:, 1], box[1])
+        same = (share_x > _SHARE * np.minimum(wide, wide[at])) & (
+            share_y > 0.5 * np.maximum(tall, tall[at])
+        )
+        twins = [i for i in np.flatnonzero(same) if i != at and i not in gone]
+        if twins and (text := plain(stored[at].text)):
+            if text in (plain(w.text) for w in seen if _overlap(w.box, box)):
+                gone.add(at)
+    return [w for at, w in enumerate(stored) if at not in gone]
+
+
+def _overlap(a: Box, b: Box) -> bool:
+    return min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1])
+
+
+def _unglue(seen: list[SeenWord], stored: list[StoredWord]) -> list[SeenWord]:
+    """OCR can glue a value to its neighbours, such as "Rs.85.55Lakh". Cut them off, so
+    that the value is compared on its own."""
+    result = []
+    for word in seen:
+        under = sorted((w for w in stored if _overlap(w.box, word.box)), key=_left)
+        while len(under) > 1 and _starts(word.text, under[0].text):
+            cut, size = under[1].box[0], len(under.pop(0).text)
+            start, word = _cut(word, size, cut)
+            result.append(start)
+        ends = []
+        while len(under) > 1 and _starts(word.text[::-1], under[-1].text[::-1]):
+            cut, size = under[-2].box[2], len(under.pop().text)
+            word, end = _cut(word, len(word.text) - size, cut)
+            ends.append(end)
+        result += [word, *ends]
+    return result
+
+
+def _starts(text: str, part: str) -> bool:
+    rest = text[len(part) :]
+    return text.startswith(part) and (len(rest) > 2 or any(c.isdigit() for c in rest))
+
+
+def _cut(word: SeenWord, letters: int, x: float) -> tuple[SeenWord, SeenWord]:
+    left, top, right, bottom = word.box
+    return (
+        replace(word, text=word.text[:letters], box=(left, top, x, bottom)),
+        replace(word, text=word.text[letters:], box=(x, top, right, bottom)),
+    )
 
 
 def _left(word) -> float:

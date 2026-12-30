@@ -1,15 +1,21 @@
-"""Normal PDFs whose real text is covered by something else. Shield 0.1 said "No
-mismatch found" for these. Every file is made up."""
+"""Normal PDFs whose real text is covered by something else. Until 30 December 2026,
+Shield said "No mismatch found" for these. Every file is made up."""
 
 import io
 
 import pytest
-from helpers import digital
+from helpers import digital, row
 from PIL import Image, ImageDraw
 
+from shield_pdf import match, textlayer
+from shield_pdf.decide import value_not_shown
+from shield_pdf.match import Difference
+from shield_pdf.opening import open_pdf
+from shield_pdf.picture import SeenWord
 from shield_pdf.report import Result
 from shield_pdf.scan import scan
 from shield_pdf.testset.page import load_font
+from shield_pdf.textlayer import StoredWord
 
 LINES = [
     "Certificate of annual turnover",
@@ -68,3 +74,128 @@ def test_a_covered_amount_is_serious_with_proof(tmp_path, trick):
     found = report.findings[0]
     assert "4.90" in found.on_page
     assert "99.00" in found.stored
+
+
+# --- Honest normal pages ---
+
+
+def logo(pdf):
+    write(pdf)
+    pdf.image(picture(["AAROHI GROUP"], 130, 24, size=16), 400, 40, 130, 24)
+
+
+def chart(pdf):
+    write(pdf)
+    labels = [f"Q{at}: {40 + 7 * at}.0" for at in range(1, 6)]
+    pdf.image(picture(labels, 200, 130), 60, 300, 200, 130)
+
+
+def stamp(pdf):
+    write(pdf)
+    with pdf.local_context(fill_opacity=0.35), pdf.rotation(12, 150, 200):
+        pdf.set_text_color(190, 30, 40)
+        pdf.set_font("Helvetica", "B", 24)
+        pdf.text(110, 205, "RECEIVED")
+
+
+def watermark(pdf):
+    pdf.set_text_color(225, 225, 225)
+    pdf.set_font("Helvetica", "B", 60)
+    with pdf.rotation(45, 250, 300):
+        pdf.text(100, 300, "OFFICE COPY")
+    pdf.set_text_color(0, 0, 0)
+    write(pdf)
+
+
+def dark_header(pdf):
+    pdf.set_fill_color(28, 44, 82)
+    pdf.rect(50, 260, 480, 22, style="F")
+    write(pdf)
+    pdf.set_text_color(255, 255, 255)
+    pdf.text(60, 275, "Item            Reference            Amount (Rs.)")
+
+
+def same_words(pdf):
+    """A picture over the same words that it shows."""
+    write(pdf)
+    pdf.image(picture(["99.00 Cr"], 70, 17), AMOUNT - 4, TOP + 3 * STEP - 12, 70, 17)
+
+
+@pytest.mark.parametrize(
+    "draw", [logo, chart, stamp, watermark, dark_header, same_words]
+)
+def test_honest_normal_pages_are_never_serious(tmp_path, draw):
+    report = scan(digital(tmp_path / "a.pdf", draw))
+    assert report.result is not Result.SERIOUS, report.findings
+    if draw is not stamp:  # it lies on the words, so a person may have to look
+        assert report.result is Result.CLEAR, report.findings
+
+
+def test_words_in_a_logo_are_mentioned_but_not_flagged(tmp_path):
+    report = scan(digital(tmp_path / "a.pdf", logo))
+    assert "2 printed words are not stored" in report.checks[0].note
+
+
+def test_a_page_with_only_slanted_text_is_never_clear(tmp_path):
+    def draw(pdf):
+        with pdf.rotation(90, 300, 400):
+            write(pdf)
+            pdf.text(
+                60, 300, "A sideways table with a lot more words than the title has"
+            )
+
+    report = scan(digital(tmp_path / "a.pdf", draw))
+    assert report.result is Result.LOOK
+    assert "too little level text" in report.summary
+
+
+# --- The rules behind it ---
+
+
+def test_a_typed_page_on_a_letterhead_picture_is_a_normal_page(tmp_path):
+    def draw(pdf):
+        pdf.image(picture(["AAROHI GROUP"], 595, 842), 0, 0, 595, 842)
+        write(pdf)
+
+    with open_pdf(digital(tmp_path / "a.pdf", draw)) as document:
+        words = textlayer.stored_words(document[0])
+        assert textlayer.page_kind(document[0], words) == "normal"
+
+
+def test_of_two_words_at_one_place_the_hidden_one_is_compared():
+    hidden, shown = row(StoredWord, "99.00"), row(StoredWord, "4.90")
+    seen = row(SeenWord, "4.90")
+    found = match.compare(hidden + shown, seen, seen, typed=True).differences
+    assert [(d.stored, d.seen) for d in found] == [("99.00", "4.90")]
+
+
+def test_the_same_word_stored_twice_is_harmless():
+    twice = row(StoredWord, "Total 4.90") + row(StoredWord, "Total 4.90")
+    seen = row(SeenWord, "Total 4.90")
+    assert not match.compare(twice, seen, seen, typed=True).differences
+
+
+def test_a_value_is_cut_from_the_words_that_ocr_glued_to_it():
+    stored = row(StoredWord, "Rs. 85.45 Lakh")
+    whole = (stored[0].box[0], *stored[0].box[1:2], stored[2].box[2], stored[0].box[3])
+    seen = [SeenWord("Rs.85.55Lakh", whole, 0.99, 0)]
+    found = match.compare(stored, seen, seen, typed=True).differences
+    assert [(d.stored, d.seen) for d in found] == [("85.45", "85.55")]
+
+
+@pytest.mark.parametrize(
+    ("stored", "seen", "missing"),
+    [
+        ("9.13 Lakh", "9.Dakh", True),
+        ("SP954827", "", True),
+        ("4,895.14", "44,895.14", True),
+        ("39.80", "39.8o", False),
+        ("SP552102", "CO SP552102", False),
+        ("SP673370 RECEIVED", "SP673370EIVED", False),
+        ("RECEIVED", "", False),
+    ],
+)
+def test_every_stored_value_must_be_readable(stored, seen, missing):
+    kind = "changed" if seen else "added"
+    difference = Difference(kind, stored, seen, (0, 0, 1, 1), 0.9, seen)
+    assert value_not_shown(difference) is missing

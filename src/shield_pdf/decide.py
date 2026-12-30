@@ -3,6 +3,8 @@
 The model only gives a score. These rules decide, and a person has the final word.
 """
 
+import re
+
 from shield_pdf.clues import Clued
 from shield_pdf.hidden import is_order
 from shield_pdf.kinds import (
@@ -17,7 +19,7 @@ from shield_pdf.kinds import (
     turns_meaning,
     unit_swapped,
 )
-from shield_pdf.match import Comparison, Difference, is_sideways
+from shield_pdf.match import Comparison, Difference, is_sideways, plain
 from shield_pdf.report import Finding, Result
 
 FEWEST_LETTERS = 4  # shorter scraps on blank paper are "needs a look" at most
@@ -136,10 +138,59 @@ def never_a_slip(d: Difference) -> bool:
     return any(rule(d.stored, d.seen) for rule in rules)
 
 
+def on_normal_page(found: Finding | None, clued: Clued, page: int) -> Finding | None:
+    """Here the stored text is exact, not a reading. So every stored number has to be
+    readable on the page, whatever the model says about the difference."""
+    d = clued.difference
+    if found is None:
+        if d.kind == "missing" or not value_not_shown(d):
+            return None
+        return Finding(
+            page=page,
+            level=Result.LOOK,
+            what=d.kind,
+            kind=clued.kind,
+            on_page=d.seen,
+            stored=d.stored,
+            reason="We couldn't read this stored value on the page.",
+            box=d.box,
+        )
+    if d.kind == "added" and not never_a_slip(d) and not is_order(d.stored):
+        # One or two hidden words are often harmless leftovers.
+        return found.model_copy(update={"level": Result.LOOK})
+    return found
+
+
+def _value(word: str) -> str:
+    """OCR mixes up O and 0, or I and 1, in clean print too."""
+    word = re.sub(r"(?<=\d)[oO]|[oO](?=\d)", "0", word)
+    return plain(re.sub(r"(?<=\d)[Il]|[Il](?=\d)", "1", word))
+
+
+def value_not_shown(d: Difference) -> bool:
+    """Is there a stored number, date or ID that neither reading of the page has?"""
+    printed = [_value(w) for w in f"{d.seen} {d.second}".split()]
+    for word in d.stored.split():
+        value = re.escape(_value(word))
+        whole = re.compile(rf"(?<!\d)(?<!\d[.,]){value}(?!\d|[.,]\d)")
+        if re.search(r"\d", word) and not any(whole.search(p) for p in printed):
+            return True
+    return False
+
+
 def judge_page(comparison: Comparison, page: int) -> Finding | None:
     """A text layer that hardly matches its page is a problem of its own."""
     share = comparison.share
-    if share >= MOSTLY:
+    reason = (
+        f"Only {100 * share:.0f}% of this page matches its text layer, so an AI "
+        "would read a different page from the one you see."
+    )
+    if comparison.only_seen > comparison.places:
+        reason = (
+            "Most of the printed words on this page aren't stored. An AI that reads "
+            "the stored text won't get them."
+        )
+    elif share >= MOSTLY:
         return None
     return Finding(
         page=page,
@@ -148,8 +199,7 @@ def judge_page(comparison: Comparison, page: int) -> Finding | None:
         kind="text",
         on_page="",
         stored="",
-        reason=f"Only {100 * share:.0f}% of this page matches its text layer, so an AI "
-        "would read a different page from the one you see.",
+        reason=reason,
         box=(0.0, 0.0, 1.0, 1.0),
     )
 
@@ -162,15 +212,8 @@ def overall(findings: list[Finding], something_failed: bool) -> Result:
     return Result.CLEAR
 
 
-def summary(
-    result: Result, findings: list[Finding], failed: list[str], compared: bool = True
-) -> str:
+def summary(result: Result, findings: list[Finding], failed: list[str]) -> str:
     """One plain sentence for the top of the page."""
-    if result is Result.CLEAR and not compared:
-        return (
-            "This isn't a scan, so there is no picture to compare with the text. "
-            "Shield found no hidden text."
-        )
     if result is Result.CLEAR:
         return "The page and its text layer agree. Small scanning mistakes are ignored."
     if not findings:

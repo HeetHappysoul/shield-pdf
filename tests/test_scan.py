@@ -181,10 +181,16 @@ def test_a_file_without_any_text_is_never_clear(tmp_path, content):
     assert "no text" in report.summary
 
 
-def test_a_normal_pdf_does_not_claim_that_two_layers_agree(tmp_path):
-    report = scan(raw_pdf(tmp_path / "a.pdf", b"BT /F 20 Tf 40 700 Td (Hi you) Tj ET"))
+def test_a_normal_pdf_is_compared_with_its_page(tmp_path):
+    line = b"BT /F 20 Tf 40 700 Td (The turnover of the client is Rs. 4.90 Cr) Tj ET"
+    report = scan(raw_pdf(tmp_path / "a.pdf", line))
     assert report.result is Result.CLEAR
-    assert "isn't a scan" in report.summary
+    assert report.pages[0].compared == 9
+
+
+def test_a_page_that_ocr_cannot_read_is_never_clear(tmp_path):
+    report = scan(raw_pdf(tmp_path / "a.pdf", b"BT /F 20 Tf 40 700 Td (Hi you) Tj ET"))
+    assert report.result is Result.LOOK
 
 
 @pytest.mark.parametrize(

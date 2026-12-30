@@ -42,10 +42,14 @@ def is_order(text: str) -> bool:
     return bool(_ORDER.search(re.sub(r"\s+", " ", text)))
 
 
+def off_page(word: StoredWord) -> bool:
+    left, top, right, bottom = word.box
+    return right <= 0 or bottom <= 0 or left >= 1 or top >= 1
+
+
 def why_hidden(word: StoredWord, drawn: np.ndarray) -> str | None:
     """The reason that a person can't see this word, or None if they can."""
-    left, top, right, bottom = word.box
-    if right <= 0 or bottom <= 0 or left >= 1 or top >= 1:
+    if off_page(word):
         return "it is off the page"
     if word.mode == INVISIBLE:
         return "it is stored in invisible mode"
