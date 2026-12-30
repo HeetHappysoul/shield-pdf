@@ -74,7 +74,8 @@ def _check_page(page, words, report: PageReport, scorer) -> list[Finding]:
         words = [w for w in words if w.is_level and not hidden.off_page(w)]
     clued, comparison = differences(page, words, typed)
     report.compared, report.only_seen = comparison.places, comparison.only_seen
-    if found := decide.judge_page(comparison, report.number):
+    level = report.compared > report.slanted  # OCR reads scraps of slanted text
+    if level and (found := decide.judge_page(comparison, report.number)):
         findings.append(found)
     for item in clued:
         found = decide.judge(
