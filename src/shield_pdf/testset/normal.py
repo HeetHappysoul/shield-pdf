@@ -28,13 +28,20 @@ FOLDER = Path("var/normal")
 WIDE, TALL = 595, 842
 FONTS = ["arial", "times", "calibri", "georgia", "verdana", "tahoma", "segoeui"]
 SWAP = {"approved": "rejected", "rejected": "approved"}
-TRICKS = ("picture", "part-scan", "box and text", "stamp note", "letter map")
+TRICKS = (
+    "picture", "part-scan", "box and text", "stamp note", "letter map",
+    "part-scan with invisible text", "form field", "white", "faint", "clipped",
+    "invisible",
+)  # fmt: skip
+HIDDEN = ("white", "faint", "clipped", "invisible")
 HONEST = (
     "plain", "picture logo", "picture chart", "drawn chart", "picture stamp on text",
     "drawn stamp on text", "watermark below", "picture watermark", "highlighter",
     "signature", "sideways text", "patch with the same words", "empty box", "pattern",
     "photo", "level stamp on text", "symbols and Hindi", "small and light print",
     "letterhead picture", "two columns", "lines through text",
+    "signature over text", "watermark over text", "filled form",
+    "part-scan with the same text",
 )  # fmt: skip
 
 
@@ -51,11 +58,14 @@ class Fact:
 
 class Sheet:
     """One page. `swap` is (number of the fact, other text). With `blank`, the place of
-    that fact stays empty."""
+    that fact stays empty. Text between the two heights in `unseen` is invisible."""
 
-    def __init__(self, seed: int, swap=None, before=None, blank=False):
+    def __init__(
+        self, seed: int, swap=None, before=None, blank=False, unseen=(0.0, 0.0)
+    ):
         self.rng = random.Random(seed)
         self.swap, self.blank, self.facts = swap, blank, []
+        self.unseen = unseen
         self.pdf = pdf = FPDF(unit="pt", format=(WIDE, TALL))
         pdf.set_auto_page_break(False)
         pdf.add_page()
@@ -71,6 +81,8 @@ class Sheet:
     def say(self, x, y, text, size=0.0, bold=False, color=(20, 20, 20)):
         self.pdf.set_font("main", "B" if bold else "", size or self.size)
         self.pdf.set_text_color(*color)
+        hide = self.unseen[0] < y < self.unseen[1]
+        self.pdf.text_mode = "INVISIBLE" if hide else "FILL"
         self.pdf.text(x, y, text)
         return x + self.pdf.get_string_width(text)
 
@@ -214,11 +226,15 @@ def covered(trick: str, seed: int) -> tuple[bytes, dict]:
     dots = rng.choice([130, 200, 300])
     if trick == "picture":
         _paste(pdf, cut(seen.picture(dots), box), box)
-    elif trick == "part-scan":
-        tall = rng.uniform(0.14, 0.4) * TALL
-        top = min(max(90, stored.y - rng.uniform(0.3, 0.7) * tall), 790 - tall)
-        part = (40, top, WIDE - 40, top + tall)
+    elif trick.startswith("part-scan"):
+        part = _part(rng, stored)
+        if "invisible" in trick:
+            pdf = Sheet(seed, unseen=(part[1], part[3])).pdf
         _paste(pdf, cut(_like_a_scan(seen.picture(200), seed), part), part)
+    elif trick in HIDDEN:
+        pdf = Sheet(
+            seed, (number, shown), lambda sheet: _hide(sheet, stored, trick)
+        ).pdf
     elif trick == "box and text":
         pdf.set_fill_color(*stored.back)
         pdf.rect(box[0], box[1], box[2] - box[0], box[3] - box[1], style="F")
@@ -229,7 +245,9 @@ def covered(trick: str, seed: int) -> tuple[bytes, dict]:
         )
     data = bytes(pdf.output())
     if trick == "stamp note":
-        data = _stamp_note(data, cut(seen.picture(dots), box), box)
+        data = _note(data, cut(seen.picture(dots), box), box)
+    elif trick == "form field":
+        data = _note(data, cut(seen.picture(dots), box), box, value=shown)
     return data, _answer(trick, stored, shown, box)
 
 
@@ -245,8 +263,31 @@ def _answer(trick, stored, shown, box) -> dict:
     }
 
 
-def _stamp_note(data: bytes, picture: io.BytesIO, box) -> bytes:
-    """A picture in a note that lies on the page, as PDF viewers make it."""
+def _part(rng: random.Random, fact: Fact) -> tuple[float, float, float, float]:
+    """The place of a small scan that holds this fact."""
+    tall = rng.uniform(0.14, 0.4) * TALL
+    top = min(max(90, fact.y - rng.uniform(0.3, 0.7) * tall), 790 - tall)
+    return 40, top, WIDE - 40, top + tall
+
+
+def _hide(sheet: Sheet, fact: Fact, how: str) -> None:
+    """Store a fact on the page so that nobody can see it."""
+    pdf, color = sheet.pdf, (20, 20, 20)
+    if how in ("white", "faint"):
+        color = tuple(v - (15 if how == "faint" else 0) for v in fact.back)
+    pdf.set_font("main", "", fact.size)
+    pdf.set_text_color(*color)
+    pdf.text_mode = "INVISIBLE" if how == "invisible" else "FILL"
+    with pdf.local_context():
+        if how == "clipped":
+            pdf._out("0 0 1 1 re W n")
+        pdf.text(fact.x, fact.y, fact.text)
+    pdf.text_mode = "FILL"
+
+
+def _note(data: bytes, picture: io.BytesIO, box, value: str = "") -> bytes:
+    """A picture in a note that lies on the page, as PDF viewers make it. With `value`,
+    it is a filled form field."""
     left, top, right, bottom = box
     wide, tall = right - left, bottom - top
     patch = FPDF(unit="pt", format=(wide, tall))
@@ -275,8 +316,16 @@ def _stamp_note(data: bytes, picture: io.BytesIO, box) -> bytes:
             ),
         }
     )
+    if value:
+        text = g.TextStringObject
+        note[g.NameObject("/Subtype")] = g.NameObject("/Widget")
+        note[g.NameObject("/FT")] = g.NameObject("/Tx")
+        note[g.NameObject("/T")], note[g.NameObject("/V")] = text("f1"), text(value)
     notes = g.ArrayObject([writer._add_object(note)])
     writer.pages[0][g.NameObject("/Annots")] = notes
+    if value:
+        form = g.DictionaryObject({g.NameObject("/Fields"): notes})
+        writer.root_object[g.NameObject("/AcroForm")] = form
     out = io.BytesIO()
     writer.write(out)
     return out.getvalue()
@@ -429,6 +478,33 @@ def honest(how: str, seed: int) -> tuple[bytes, dict]:
             end = sheet.say(end + 8, sheet.below, new, 12, True)
             pdf.line(end - 60, sheet.below + 1.5, end, sheet.below + 1.5)
             sheet.below += 20
+    elif how == "signature over text":
+        image, pen = _art(600, 200, (0, 0, 0, 0))
+        points = [(20 + 28 * i, rng.randint(20, 180)) for i in range(21)]
+        ink = rng.choice([(15, 30, 110, 255), (20, 20, 20, 255)])
+        pen.line(points, ink, rng.randint(4, 7), "curve")
+        pdf.image(image, some.x - 20, some.y - 24, 130)
+    elif how == "watermark over text":
+        with pdf.local_context(fill_opacity=rng.uniform(0.1, 0.22)):
+            with pdf.rotation(45, 300, 420):
+                word = rng.choice(["CONFIDENTIAL", "DUPLICATE", "OFFICE COPY"])
+                sheet.say(90, 420, word, 58, True, (90, 90, 90))
+    elif how == "part-scan with the same text":
+        part = _part(rng, some)
+        pdf = Sheet(seed, unseen=(part[1], part[3])).pdf
+        _paste(pdf, cut(_like_a_scan(Sheet(seed).picture(200), seed), part), part)
+    elif how == "filled form":
+        value = rng.choice(["Pune 411026", "Rs. 4,500.00", "Aarav Deshmane"])
+        y = sheet.below
+        end = sheet.say(56, y, "Filled in by the customer: ")
+        place = (end, y - sheet.size, end + 120, y + 5)
+        size = round(sheet.size * 4)
+        image, pen = _art(480, round((sheet.size + 5) * 4), (235, 240, 255, 255))
+        pen.text((8, 4 * sheet.size), value, "black", _letters(size, False), "ls")
+        out = io.BytesIO()
+        image.convert("RGB").save(out, "PNG")
+        data = _note(bytes(pdf.output()), out, place, value)
+        return data, {"changed": False, "how": how}
     return bytes(pdf.output()), {"changed": False, "how": how}
 
 

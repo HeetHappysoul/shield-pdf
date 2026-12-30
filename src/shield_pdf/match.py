@@ -167,7 +167,7 @@ def _group(stored, seen) -> list[tuple[list, list]]:
 def _drop_shown_twins(stored: list[StoredWord], seen: list[SeenWord]):
     """Someone can cover a word with a box and write another one on top. Both are stored
     at the same place. The one that the page shows is explained, so it is left out, and
-    the other one is compared with the page."""
+    the other one is compared with the page. The same word stored twice counts once."""
     if len(stored) < 2:
         return stored
     boxes = np.array([w.box for w in stored])
@@ -182,7 +182,8 @@ def _drop_shown_twins(stored: list[StoredWord], seen: list[SeenWord]):
         )
         twins = [i for i in np.flatnonzero(same) if i != at and i not in gone]
         if twins and (text := plain(stored[at].text)):
-            if text in (plain(w.text) for w in seen if _overlap(w.box, box)):
+            shown = [plain(w.text) for w in seen if _overlap(w.box, box)]
+            if text in shown or text in (plain(stored[i].text) for i in twins):
                 gone.add(at)
     return [w for at, w in enumerate(stored) if at not in gone]
 

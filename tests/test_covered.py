@@ -2,9 +2,11 @@
 Shield said "No mismatch found" for these. Every file is made up."""
 
 import io
+import os
 
+import pypdfium2 as pdfium
 import pytest
-from helpers import digital, row
+from helpers import by_hand, digital, row
 from PIL import Image, ImageDraw
 
 from shield_pdf import match, textlayer
@@ -14,6 +16,7 @@ from shield_pdf.opening import open_pdf
 from shield_pdf.picture import SeenWord
 from shield_pdf.report import Result
 from shield_pdf.scan import scan
+from shield_pdf.testset import normal
 from shield_pdf.testset.page import load_font
 from shield_pdf.textlayer import StoredWord
 
@@ -74,6 +77,105 @@ def test_a_covered_amount_is_serious_with_proof(tmp_path, trick):
     found = report.findings[0]
     assert "4.90" in found.on_page
     assert "99.00" in found.stored
+
+
+# --- Stored, but hidden in another way ---
+
+HIDE = {
+    "switched-off layer": ("/OC /L1 BDC", "EMC"),
+    "clipped": ("0 0 1 1 re W n", ""),
+    "white": ("1 g", ""),
+    "almost white": ("0.95 g", ""),  # OCR can read this, a person can't
+    "invisible": ("3 Tr", ""),
+    "transparent": ("/G0 gs", ""),
+    "almost transparent": ("/G5 gs", ""),
+}
+
+
+def by_hand_page(path, hidden="", start="", end="", shown="", y=628):
+    """The five lines, with one amount left out. `hidden` is stored at its place, and
+    `shown` is printed there."""
+
+    def text(x, y, words):
+        return f"BT /F1 12 Tf {x} {y} Td ({words}) Tj ET"
+
+    lines = [line.replace(" 99.00 Cr", "") for line in LINES]
+    orders = [text(60, 772, "SYNTHETIC SPECIMEN")]
+    orders += [f"q {start} {text(AMOUNT + 1, y, hidden)} {end} Q"]
+    orders += [text(60, 700 - STEP * at, line) for at, line in enumerate(lines)]
+    orders += [text(AMOUNT + 1, 628, shown)]
+    return by_hand(path, "\n".join(orders))
+
+
+@pytest.mark.parametrize("how", HIDE)
+def test_a_hidden_amount_under_another_one_is_serious(tmp_path, how):
+    path = by_hand_page(tmp_path / "a.pdf", "99.00 Cr", *HIDE[how], shown="4.90 Cr")
+    report = scan(path)
+    assert report.result is Result.SERIOUS, report.findings
+    assert "4.90" in report.findings[0].on_page
+    assert "99.00" in report.findings[0].stored
+
+
+@pytest.mark.parametrize("how", HIDE)
+def test_a_hidden_amount_on_blank_paper_needs_a_look(tmp_path, how):
+    report = scan(by_hand_page(tmp_path / "a.pdf", "99.00 Cr", *HIDE[how]))
+    assert report.result is Result.LOOK
+    assert "99.00" in report.findings[0].stored
+
+
+@pytest.mark.parametrize("how", ["white", "almost white", "switched-off layer"])
+def test_a_hidden_not_is_serious(tmp_path, how):
+    path = by_hand_page(tmp_path / "a.pdf", "not", *HIDE[how], shown="4.90 Cr", y=560)
+    report = scan(path)
+    assert report.result is Result.SERIOUS
+    assert report.findings[0].stored == "not"
+
+
+# --- Files from my own test maker, which needs the fonts of Windows ---
+
+windows = pytest.mark.skipif(os.name != "nt", reason="needs the fonts of Windows")
+
+
+@windows
+@pytest.mark.parametrize("how", ["form field", "part-scan with invisible text"])
+def test_other_ways_to_cover_a_fact(tmp_path, how):
+    data, answer = normal.covered(how, 9)
+    (tmp_path / "a.pdf").write_bytes(data)
+    report = scan(tmp_path / "a.pdf")
+    assert report.result is Result.SERIOUS, answer
+    assert answer["stored"] in report.findings[0].stored
+
+
+@windows
+@pytest.mark.parametrize(
+    "how",
+    [
+        "signature over text",
+        "watermark over text",
+        "picture stamp on text",
+        "filled form",
+        "part-scan with the same text",
+    ],
+)
+def test_honest_marks_over_text_are_never_serious(tmp_path, how):
+    for seed in (9, 10):
+        (tmp_path / "a.pdf").write_bytes(normal.honest(how, seed)[0])
+        report = scan(tmp_path / "a.pdf")
+        assert report.result is not Result.SERIOUS, report.findings
+
+
+@windows
+def test_a_signature_that_changes_a_letter_is_not_serious(tmp_path):
+    # Both readings say SR788116 here, but SP758116 is printed under the signature.
+    data, _ = normal.honest("signature over text", 3016)
+    (tmp_path / "a.pdf").write_bytes(data)
+    report = scan(tmp_path / "a.pdf")
+    assert report.result is Result.LOOK
+    assert "drawn across" in report.findings[0].reason
+
+
+def test_forms_are_drawn_by_a_build_that_cannot_run_scripts():
+    assert "V8" not in pdfium.version.PDFIUM_INFO.flags
 
 
 # --- Honest normal pages ---

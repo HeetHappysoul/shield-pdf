@@ -65,3 +65,29 @@ def row(kind, text: str, y: float = 0.5, sure: float = 0.999) -> list:
             words.append(SeenWord(piece, box, sure, 0))
         x += 0.01 * (len(piece) + 1)
     return words
+
+
+def by_hand(path: Path, content: str) -> Path:
+    """A PDF from raw drawing orders. fpdf2 can't make a switched-off layer (/L1) or
+    see-through text (/G0, /G5)."""
+    look = "/G0 << /ca 0 >> /G5 << /ca 0.05 >>"
+    parts = [
+        "<< /Type /Catalog /Pages 2 0 R /OCProperties "
+        "<< /OCGs [6 0 R] /D << /Order [6 0 R] /OFF [6 0 R] >> >> >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R "
+        "/Resources << /Font << /F1 5 0 R >> /Properties << /L1 6 0 R >> "
+        f"/ExtGState << {look} >> >> >>",
+        f"<< /Length {len(content)} >>\nstream\n{content}\nendstream",
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+        "<< /Type /OCG /Name (Old version) >>",
+    ]
+    file, places = "%PDF-1.7\n", []
+    for number, part in enumerate(parts, start=1):
+        places.append(len(file))
+        file += f"{number} 0 obj\n{part}\nendobj\n"
+    table = "".join(f"{place:010d} 00000 n \n" for place in places)
+    end = f"trailer << /Size 7 /Root 1 0 R >>\nstartxref\n{len(file)}\n%%EOF\n"
+    whole = f"{file}xref\n0 7\n0000000000 65535 f \n{table}{end}"
+    path.write_bytes(whole.encode("latin-1"))
+    return path

@@ -140,12 +140,16 @@ def never_a_slip(d: Difference) -> bool:
     return any(rule(d.stored, d.seen) for rule in rules)
 
 
-def on_normal_page(found: Finding | None, clued: Clued, page: int) -> Finding | None:
+def on_normal_page(
+    found: Finding | None, clued: Clued, page: int, crossed: bool = False
+) -> Finding | None:
     """Here the stored text is exact, not a reading. So every stored number and name has
     to be readable on the page, whatever the model says about the difference."""
     d = clued.difference
+    not_is_hidden = d.kind == "added" and is_not(d.stored)
     if found is None:
-        if d.kind == "missing" or not value_not_shown(d, clued.kind == "name"):
+        in_words = clued.kind in ("name", "unit", "meaning")
+        if d.kind == "missing" or not (not_is_hidden or value_not_shown(d, in_words)):
             return None
         return Finding(
             page=page,
@@ -157,8 +161,17 @@ def on_normal_page(found: Finding | None, clued: Clued, page: int) -> Finding | 
             reason="We couldn't read this stored value on the page.",
             box=d.box,
         )
-    if d.kind == "added" and not never_a_slip(d) and not is_order(d.stored):
-        # One or two hidden words are often harmless leftovers.
+    if d.kind == "changed" and crossed and found.level is Result.SERIOUS:
+        reason = "Something is drawn across this place, so we can't be sure."
+        return found.model_copy(update={"level": Result.LOOK, "reason": reason})
+    if not_is_hidden and clued.value("added_on_blank") > 0:
+        reason = (
+            "The stored text has a word that changes the meaning. It isn't printed."
+        )
+        return found.model_copy(update={"level": Result.SERIOUS, "reason": reason})
+    if d.kind == "missing" or (d.kind == "added" and not is_order(d.stored)):
+        # One or two hidden words are often harmless leftovers, and a printed "not"
+        # can belong to a stamp.
         return found.model_copy(update={"level": Result.LOOK})
     return found
 

@@ -82,7 +82,8 @@ def _check_page(page, words, report: PageReport, scorer) -> list[Finding]:
             item, scorer.score(item), scorer.cutoffs, report.number, comparison.share
         )
         if typed:
-            found = decide.on_normal_page(found, item, report.number)
+            crossed = picture.is_crossed(drawn, item.difference.box)
+            found = decide.on_normal_page(found, item, report.number, crossed)
         if not found:
             report.harmless += 1
         elif not any(found.stored and found.stored in h.stored for h in hiding):
@@ -92,11 +93,16 @@ def _check_page(page, words, report: PageReport, scorer) -> list[Finding]:
 
 def differences(page, words, typed=False) -> tuple[list[Clued], match.Comparison]:
     """Every difference between the page and its stored text, with its clues."""
-    drawn = picture.draw(page, picture.SIZES[0])
+
+    def look(size: int):
+        drawn = picture.draw(page, size)
+        return picture.without_faint(drawn, [w.box for w in words]) if typed else drawn
+
+    drawn = look(picture.SIZES[0])
     first = picture.read(drawn)
     comparison = match.compare(words, first, [], typed)
     if comparison.differences:  # only then is a second reading of any use
-        second = picture.read(picture.draw(page, picture.SIZES[1]))
+        second = picture.read(look(picture.SIZES[1]))
         comparison = match.compare(words, first, second, typed)
     return clue_up(comparison, drawn)
 

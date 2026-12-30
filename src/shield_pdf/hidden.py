@@ -15,6 +15,7 @@ from shield_pdf.report import Finding, Result
 from shield_pdf.textlayer import INVISIBLE, StoredWord
 
 TINY = 2.5  # points. Nobody can read letters this small
+BLANK = 0.004  # share of ink. Less than this, and the place is empty
 FEW = 3  # one or two hidden words are usually leftovers, not a message
 
 _ORDERS = [
@@ -57,18 +58,23 @@ def why_hidden(word: StoredWord, drawn: np.ndarray) -> str | None:
         return "it is transparent"
     if 0 < word.size < TINY:
         return "the letters are too small to read"
-    if re.search(r"\w", word.text) and picture.ink_under(drawn, word.box) < 0.004:
+    if re.search(r"\w", word.text) and picture.ink_under(drawn, word.box) < BLANK:
         return "nothing is visible at its place on the page"
     return None
 
 
 def find(words: list[StoredWord], drawn: np.ndarray, page: int) -> list[Finding]:
-    """Hidden text on a normal page. Neighbouring hidden words become one finding."""
+    """Hidden text on a normal page. Neighbouring hidden words become one finding.
+
+    A small scan on the page can have its own invisible text, like any scan. That is
+    compared with the print above it, so it isn't reported here."""
     findings, run, reason = [], [], None
 
     def finish():
         text = " ".join(w.text for w in run)
         order = is_order(text)
+        if not order and _lies_under_print(run, drawn):
+            return
         if order or len(run) >= FEW:
             level = Result.SERIOUS if order else Result.LOOK
             what = (
@@ -98,6 +104,12 @@ def find(words: list[StoredWord], drawn: np.ndarray, page: int) -> list[Finding]
     if run:
         finish()
     return findings
+
+
+def _lies_under_print(words: list[StoredWord], drawn: np.ndarray) -> bool:
+    if words[0].mode != INVISIBLE:
+        return False
+    return sum(picture.ink_under(drawn, w.box) >= BLANK for w in words) > len(words) / 2
 
 
 def _around(words: list[StoredWord]):
