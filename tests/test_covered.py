@@ -199,3 +199,12 @@ def test_every_stored_value_must_be_readable(stored, seen, missing):
     kind = "changed" if seen else "added"
     difference = Difference(kind, stored, seen, (0, 0, 1, 1), 0.9, seen)
     assert value_not_shown(difference) is missing
+
+
+def test_every_stored_name_must_be_readable():
+    def covered(stored, seen):
+        d = Difference("changed", stored, seen, (0, 0, 1, 1), 0.9, seen)
+        return value_not_shown(d, name=True)
+
+    assert covered("Ekta Traders LLP", "Lavanya Traders")
+    assert not covered("Nandan Textiles Limited", "Nandan Textlles Limited")

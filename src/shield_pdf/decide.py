@@ -5,6 +5,8 @@ The model only gives a score. These rules decide, and a person has the final wor
 
 import re
 
+from rapidfuzz import fuzz
+
 from shield_pdf.clues import Clued
 from shield_pdf.hidden import is_order
 from shield_pdf.kinds import (
@@ -139,11 +141,11 @@ def never_a_slip(d: Difference) -> bool:
 
 
 def on_normal_page(found: Finding | None, clued: Clued, page: int) -> Finding | None:
-    """Here the stored text is exact, not a reading. So every stored number has to be
-    readable on the page, whatever the model says about the difference."""
+    """Here the stored text is exact, not a reading. So every stored number and name has
+    to be readable on the page, whatever the model says about the difference."""
     d = clued.difference
     if found is None:
-        if d.kind == "missing" or not value_not_shown(d):
+        if d.kind == "missing" or not value_not_shown(d, clued.kind == "name"):
             return None
         return Finding(
             page=page,
@@ -167,14 +169,19 @@ def _value(word: str) -> str:
     return plain(re.sub(r"(?<=\d)[Il]|[Il](?=\d)", "1", word))
 
 
-def value_not_shown(d: Difference) -> bool:
-    """Is there a stored number, date or ID that neither reading of the page has?"""
+def value_not_shown(d: Difference, name: bool = False) -> bool:
+    """Is there a stored number, date or ID that neither reading of the page has? For a
+    name, every longer word has to be there too, with small reading mistakes."""
     printed = [_value(w) for w in f"{d.seen} {d.second}".split()]
     for word in d.stored.split():
-        value = re.escape(_value(word))
-        whole = re.compile(rf"(?<!\d)(?<!\d[.,]){value}(?!\d|[.,]\d)")
-        if re.search(r"\d", word) and not any(whole.search(p) for p in printed):
-            return True
+        value = _value(word)
+        if re.search(r"\d", word):
+            whole = re.compile(rf"(?<!\d)(?<!\d[.,]){re.escape(value)}(?!\d|[.,]\d)")
+            if not any(whole.search(p) for p in printed):
+                return True
+        elif name and len(value) > 3:
+            if not any(fuzz.partial_ratio(value, p) >= 75 for p in printed):
+                return True
     return False
 
 
