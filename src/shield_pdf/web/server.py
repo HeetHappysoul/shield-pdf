@@ -20,6 +20,8 @@ from shield_pdf.worker import scan_safely
 HERE = Path(__file__).parent
 SAMPLES = ("changed-amount", "honest-scan", "poor-scan")
 AT_ONCE = 2  # each check uses several cores
+UPLOADS_AT_ONCE = 20  # so at most 600 MB wait on the disk
+UPLOAD_SECONDS = 120  # 30 MB at 2 Mbit a second
 HEADERS = {
     # The page may load its own files and nothing else, so text from a PDF can't run.
     "Content-Security-Policy": "default-src 'none'; script-src 'self'; "
@@ -67,16 +69,28 @@ async def check(request: Request) -> Response:
     # Another website can't send this header without asking, and nobody answers it.
     if request.headers.get("x-shield") != "1":
         return JSONResponse({"error": "Use the page to check a file."}, 403)
-    slots = request.app.state.slots
-    if slots.locked():
-        return JSONResponse(
-            {"error": "Shield is busy with other files. Try again in a minute."}, 429
-        )
-    async with slots:
-        # The upload is deleted as soon as the check ends.
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "upload.pdf"
-            size = 0
+    slots, uploads = request.app.state.slots, request.app.state.uploads
+    if slots.locked() or uploads.locked():
+        return _busy()
+    # The upload is deleted as soon as the check ends.
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "upload.pdf"
+        # A slow upload takes no place from the checks.
+        async with uploads:
+            if problem := await _receive(request, path):
+                return problem
+        if slots.locked():
+            return _busy()
+        async with slots:
+            result = await asyncio.to_thread(scan_safely, path)
+    return Response(result.model_dump_json(), media_type="application/json")
+
+
+async def _receive(request: Request, path: Path) -> Response | None:
+    """Saves the upload. Returns an answer only if something is wrong with it."""
+    size = 0
+    try:
+        async with asyncio.timeout(UPLOAD_SECONDS):
             with path.open("wb") as file:
                 async for part in request.stream():
                     size += len(part)
@@ -84,8 +98,15 @@ async def check(request: Request) -> Response:
                         text = "This file is larger than 30 MB. Shield can't check it."
                         return JSONResponse({"error": text}, 413)
                     file.write(part)
-            result = await asyncio.to_thread(scan_safely, path)
-    return Response(result.model_dump_json(), media_type="application/json")
+    except TimeoutError:
+        text = "The upload took too long, so Shield stopped it. Please try again."
+        return JSONResponse({"error": text}, 408)
+    return None
+
+
+def _busy() -> Response:
+    text = "Shield is busy with other files. Try again in a minute."
+    return JSONResponse({"error": text}, 429)
 
 
 def make_app(demo: bool) -> Starlette:
@@ -105,6 +126,7 @@ def make_app(demo: bool) -> Starlette:
     )
     app.state.demo = demo
     app.state.slots = asyncio.Semaphore(AT_ONCE)
+    app.state.uploads = asyncio.Semaphore(UPLOADS_AT_ONCE)
     return app
 
 
