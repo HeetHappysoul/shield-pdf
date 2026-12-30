@@ -1,0 +1,2372 @@
+{
+ "all pages": {
+  "serious": [
+   113,
+   291
+  ],
+  "serious or needs a look": [
+   266,
+   291
+  ]
+ },
+ "at most 5 other slips": {
+  "serious": [
+   65,
+   87
+  ],
+  "serious or needs a look": [
+   84,
+   87
+  ]
+ },
+ "6 to 30 other slips": {
+  "serious": [
+   48,
+   123
+  ],
+  "serious or needs a look": [
+   114,
+   123
+  ]
+ },
+ "more than 30 other slips": {
+  "serious": [
+   0,
+   81
+  ],
+  "serious or needs a look": [
+   68,
+   81
+  ]
+ },
+ "rows": [
+  {
+   "file": "R025",
+   "page": 1,
+   "printed": "1890",
+   "stored": "1894",
+   "slips on the page": 36,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R026",
+   "page": 1,
+   "printed": "290",
+   "stored": "690",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R026",
+   "page": 2,
+   "printed": "291",
+   "stored": "293",
+   "slips on the page": 17,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R027",
+   "page": 234,
+   "printed": "20.00",
+   "stored": "27.00",
+   "slips on the page": 23,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R028",
+   "page": 21,
+   "printed": "123",
+   "stored": "133",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R028",
+   "page": 35,
+   "printed": "137",
+   "stored": "187",
+   "slips on the page": 11,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R029",
+   "page": 1,
+   "printed": "943",
+   "stored": "643",
+   "slips on the page": 3,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R029",
+   "page": 4,
+   "printed": "950",
+   "stored": "980",
+   "slips on the page": 12,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R030",
+   "page": 1,
+   "printed": "1889",
+   "stored": "1884",
+   "slips on the page": 35,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R031",
+   "page": 88,
+   "printed": "156",
+   "stored": "146",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R032",
+   "page": 1,
+   "printed": "4631",
+   "stored": "5631",
+   "slips on the page": 25,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R032",
+   "page": 4,
+   "printed": "324,",
+   "stored": "326,",
+   "slips on the page": 73,
+   "result": null
+  },
+  {
+   "file": "R033",
+   "page": 34,
+   "printed": "2512",
+   "stored": "2712",
+   "slips on the page": 145,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R033",
+   "page": 124,
+   "printed": "172.",
+   "stored": "176.",
+   "slips on the page": 49,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R034",
+   "page": 2,
+   "printed": "117",
+   "stored": "114",
+   "slips on the page": 33,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R034",
+   "page": 4,
+   "printed": "119",
+   "stored": "114",
+   "slips on the page": 19,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R036",
+   "page": 1,
+   "printed": "1956.0",
+   "stored": "1456.0",
+   "slips on the page": 12,
+   "result": null
+  },
+  {
+   "file": "R037",
+   "page": 4,
+   "printed": "189,",
+   "stored": "109,",
+   "slips on the page": 36,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R037",
+   "page": 20,
+   "printed": "1372",
+   "stored": "3372",
+   "slips on the page": 56,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R038",
+   "page": 1,
+   "printed": "287.",
+   "stored": "297.",
+   "slips on the page": 11,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R039",
+   "page": 9,
+   "printed": "5000",
+   "stored": "1000",
+   "slips on the page": 52,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R040",
+   "page": 17,
+   "printed": "374",
+   "stored": "384",
+   "slips on the page": 75,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R040",
+   "page": 28,
+   "printed": "2,656,629",
+   "stored": "2,656,627",
+   "slips on the page": 59,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R041",
+   "page": 41,
+   "printed": "4877",
+   "stored": "4872",
+   "slips on the page": 27,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R041",
+   "page": 49,
+   "printed": "138.",
+   "stored": "118.",
+   "slips on the page": 58,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R042",
+   "page": 1,
+   "printed": "1967/",
+   "stored": "1927/",
+   "slips on the page": 17,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R043",
+   "page": 2,
+   "printed": "12.50",
+   "stored": "12.40",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R043",
+   "page": 63,
+   "printed": "5.01",
+   "stored": "5.11",
+   "slips on the page": 7,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R044",
+   "page": 1,
+   "printed": "20433,",
+   "stored": "26433,",
+   "slips on the page": 11,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R044",
+   "page": 2,
+   "printed": "190,000",
+   "stored": "196,000",
+   "slips on the page": 2,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R045",
+   "page": 4,
+   "printed": "1818",
+   "stored": "1828",
+   "slips on the page": 2,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R046",
+   "page": 13,
+   "printed": "1,400",
+   "stored": "1,490",
+   "slips on the page": 7,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R046",
+   "page": 41,
+   "printed": "125.8",
+   "stored": "123.8",
+   "slips on the page": 55,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R047",
+   "page": 73,
+   "printed": "0.37",
+   "stored": "7.37",
+   "slips on the page": 8,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R047",
+   "page": 112,
+   "printed": "1.29",
+   "stored": "1.59",
+   "slips on the page": 16,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R048",
+   "page": 67,
+   "printed": "4.49",
+   "stored": "4.43",
+   "slips on the page": 10,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R048",
+   "page": 86,
+   "printed": "441.",
+   "stored": "442.",
+   "slips on the page": 30,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R050",
+   "page": 4,
+   "printed": "2.04",
+   "stored": "2.24",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R050",
+   "page": 5,
+   "printed": "9.08",
+   "stored": "9.03",
+   "slips on the page": 2,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R051",
+   "page": 25,
+   "printed": "(596)",
+   "stored": "(796)",
+   "slips on the page": 15,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R051",
+   "page": 46,
+   "printed": "1,714",
+   "stored": "1,717",
+   "slips on the page": 13,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R052",
+   "page": 2,
+   "printed": "1,000",
+   "stored": "1,200",
+   "slips on the page": 3,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R053",
+   "page": 35,
+   "printed": "102.",
+   "stored": "202.",
+   "slips on the page": 7,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R054",
+   "page": 292,
+   "printed": "8,08,501",
+   "stored": "8,08,507",
+   "slips on the page": 61,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R054",
+   "page": 316,
+   "printed": "6,102",
+   "stored": "6,112",
+   "slips on the page": 49,
+   "result": null
+  },
+  {
+   "file": "R055",
+   "page": 35,
+   "printed": "(1882",
+   "stored": "(1881",
+   "slips on the page": 38,
+   "result": null
+  },
+  {
+   "file": "R056",
+   "page": 59,
+   "printed": "4000",
+   "stored": "6000",
+   "slips on the page": 66,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R056",
+   "page": 74,
+   "printed": "176",
+   "stored": "178",
+   "slips on the page": 75,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R057",
+   "page": 26,
+   "printed": "12.2",
+   "stored": "12.1",
+   "slips on the page": 23,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R058",
+   "page": 3,
+   "printed": "2.02.",
+   "stored": "2.03.",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R058",
+   "page": 10,
+   "printed": "500",
+   "stored": "300",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R059",
+   "page": 1,
+   "printed": "162",
+   "stored": "142",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R059",
+   "page": 3,
+   "printed": "281",
+   "stored": "284",
+   "slips on the page": 7,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R060",
+   "page": 30,
+   "printed": "30,686",
+   "stored": "30,689",
+   "slips on the page": 33,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R060",
+   "page": 43,
+   "printed": "1585",
+   "stored": "1085",
+   "slips on the page": 111,
+   "result": null
+  },
+  {
+   "file": "R062",
+   "page": 8,
+   "printed": "5000,",
+   "stored": "9000,",
+   "slips on the page": 23,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R062",
+   "page": 9,
+   "printed": "100,",
+   "stored": "140,",
+   "slips on the page": 50,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R063",
+   "page": 2,
+   "printed": "174",
+   "stored": "134",
+   "slips on the page": 22,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R063",
+   "page": 3,
+   "printed": "174",
+   "stored": "172",
+   "slips on the page": 27,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R064",
+   "page": 1,
+   "printed": "1988.0",
+   "stored": "6988.0",
+   "slips on the page": 14,
+   "result": null
+  },
+  {
+   "file": "R064",
+   "page": 2,
+   "printed": "343",
+   "stored": "313",
+   "slips on the page": 15,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R065",
+   "page": 25,
+   "printed": "195",
+   "stored": "395",
+   "slips on the page": 3,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R065",
+   "page": 27,
+   "printed": "8,494)",
+   "stored": "8,994)",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R066",
+   "page": 5,
+   "printed": "3.02.",
+   "stored": "9.02.",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R066",
+   "page": 14,
+   "printed": "2.02",
+   "stored": "2.04",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R068",
+   "page": 13,
+   "printed": "900",
+   "stored": "909",
+   "slips on the page": 1,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R068",
+   "page": 22,
+   "printed": "4.17",
+   "stored": "4.67",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R069",
+   "page": 1,
+   "printed": "2902",
+   "stored": "2802",
+   "slips on the page": 4,
+   "result": null
+  },
+  {
+   "file": "R069",
+   "page": 2,
+   "printed": "342",
+   "stored": "372",
+   "slips on the page": 73,
+   "result": null
+  },
+  {
+   "file": "R070",
+   "page": 76,
+   "printed": "119",
+   "stored": "109",
+   "slips on the page": 130,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R070",
+   "page": 83,
+   "printed": "1128.",
+   "stored": "5128.",
+   "slips on the page": 225,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R071",
+   "page": 5,
+   "printed": "2.02",
+   "stored": "6.02",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R071",
+   "page": 19,
+   "printed": "57,000",
+   "stored": "57,008",
+   "slips on the page": 1,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R072",
+   "page": 1,
+   "printed": "150,000",
+   "stored": "450,000",
+   "slips on the page": 9,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R073",
+   "page": 7,
+   "printed": "110",
+   "stored": "210",
+   "slips on the page": 5,
+   "result": null
+  },
+  {
+   "file": "R073",
+   "page": 26,
+   "printed": "614",
+   "stored": "684",
+   "slips on the page": 76,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R074",
+   "page": 2,
+   "printed": "3.28",
+   "stored": "7.28",
+   "slips on the page": 13,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R074",
+   "page": 4,
+   "printed": "15969",
+   "stored": "15919",
+   "slips on the page": 3,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R076",
+   "page": 23,
+   "printed": "788).",
+   "stored": "718).",
+   "slips on the page": 5,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R077",
+   "page": 1,
+   "printed": "134",
+   "stored": "136",
+   "slips on the page": 34,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R078",
+   "page": 7,
+   "printed": "248423",
+   "stored": "249423",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R079",
+   "page": 1,
+   "printed": "492.",
+   "stored": "432.",
+   "slips on the page": 19,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R080",
+   "page": 3,
+   "printed": "9.09",
+   "stored": "9.05",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R080",
+   "page": 9,
+   "printed": "2.55",
+   "stored": "2.35",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R081",
+   "page": 18,
+   "printed": "29.1",
+   "stored": "29.8",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R082",
+   "page": 100,
+   "printed": "52,000",
+   "stored": "56,000",
+   "slips on the page": 52,
+   "result": null
+  },
+  {
+   "file": "R083",
+   "page": 17,
+   "printed": "6,400.",
+   "stored": "6,409.",
+   "slips on the page": 5,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R084",
+   "page": 2,
+   "printed": "43,00,171",
+   "stored": "43,00,170",
+   "slips on the page": 12,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R084",
+   "page": 19,
+   "printed": "100",
+   "stored": "200",
+   "slips on the page": 5,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R085",
+   "page": 24,
+   "printed": "2,785,000",
+   "stored": "2,785,100",
+   "slips on the page": 3,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R086",
+   "page": 20,
+   "printed": "100",
+   "stored": "105",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R088",
+   "page": 1,
+   "printed": "1899",
+   "stored": "4899",
+   "slips on the page": 13,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R088",
+   "page": 3,
+   "printed": "1899",
+   "stored": "1879",
+   "slips on the page": 10,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R089",
+   "page": 16,
+   "printed": "12.78",
+   "stored": "12.28",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R089",
+   "page": 36,
+   "printed": "8.75%",
+   "stored": "8.15%",
+   "slips on the page": 3,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R090",
+   "page": 35,
+   "printed": "4.02",
+   "stored": "4.32",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R090",
+   "page": 42,
+   "printed": "20.0",
+   "stored": "26.0",
+   "slips on the page": 4,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R091",
+   "page": 24,
+   "printed": "3.11",
+   "stored": "3.51",
+   "slips on the page": 10,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R092",
+   "page": 1,
+   "printed": "1956.0",
+   "stored": "1256.0",
+   "slips on the page": 11,
+   "result": null
+  },
+  {
+   "file": "R094",
+   "page": 1,
+   "printed": "222.0",
+   "stored": "229.0",
+   "slips on the page": 8,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R094",
+   "page": 2,
+   "printed": "223",
+   "stored": "227",
+   "slips on the page": 11,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R095",
+   "page": 9,
+   "printed": "430",
+   "stored": "420",
+   "slips on the page": 26,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R096",
+   "page": 15,
+   "printed": "2.17",
+   "stored": "2.07",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R097",
+   "page": 1,
+   "printed": "1473",
+   "stored": "1493",
+   "slips on the page": 27,
+   "result": null
+  },
+  {
+   "file": "R097",
+   "page": 2,
+   "printed": "1481,",
+   "stored": "1981,",
+   "slips on the page": 7,
+   "result": null
+  },
+  {
+   "file": "R098",
+   "page": 183,
+   "printed": "860",
+   "stored": "864",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R099",
+   "page": 32,
+   "printed": "106",
+   "stored": "706",
+   "slips on the page": 2,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R099",
+   "page": 33,
+   "printed": "760",
+   "stored": "766",
+   "slips on the page": 1,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R100",
+   "page": 18,
+   "printed": "300",
+   "stored": "380",
+   "slips on the page": 6,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R100",
+   "page": 24,
+   "printed": "0000",
+   "stored": "0070",
+   "slips on the page": 217,
+   "result": null
+  },
+  {
+   "file": "R101",
+   "page": 1,
+   "printed": "299",
+   "stored": "289",
+   "slips on the page": 29,
+   "result": null
+  },
+  {
+   "file": "R102",
+   "page": 12,
+   "printed": "6,31,62,000",
+   "stored": "6,31,64,000",
+   "slips on the page": 1,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R102",
+   "page": 14,
+   "printed": "527",
+   "stored": "537",
+   "slips on the page": 24,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R103",
+   "page": 321,
+   "printed": "131",
+   "stored": "631",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R104",
+   "page": 3,
+   "printed": "619",
+   "stored": "419",
+   "slips on the page": 11,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R105",
+   "page": 4,
+   "printed": "2.05.",
+   "stored": "2.65.",
+   "slips on the page": 3,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R105",
+   "page": 5,
+   "printed": "2.10.",
+   "stored": "6.10.",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R106",
+   "page": 25,
+   "printed": "2,900",
+   "stored": "7,900",
+   "slips on the page": 5,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R106",
+   "page": 61,
+   "printed": "2,860",
+   "stored": "8,860",
+   "slips on the page": 1,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R107",
+   "page": 14,
+   "printed": "943)",
+   "stored": "143)",
+   "slips on the page": 18,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R107",
+   "page": 23,
+   "printed": "509",
+   "stored": "409",
+   "slips on the page": 107,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R108",
+   "page": 1,
+   "printed": "(202)",
+   "stored": "(272)",
+   "slips on the page": 12,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R108",
+   "page": 2,
+   "printed": "90,000)",
+   "stored": "97,000)",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R109",
+   "page": 3,
+   "printed": "26,700,000).",
+   "stored": "26,700,700).",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R109",
+   "page": 4,
+   "printed": "4.02",
+   "stored": "5.02",
+   "slips on the page": 3,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R110",
+   "page": 7,
+   "printed": "5.01",
+   "stored": "5.71",
+   "slips on the page": 2,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R110",
+   "page": 10,
+   "printed": "100%",
+   "stored": "106%",
+   "slips on the page": 3,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R111",
+   "page": 45,
+   "printed": "14,551",
+   "stored": "14,251",
+   "slips on the page": 5,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R111",
+   "page": 110,
+   "printed": "6,882",
+   "stored": "6,884",
+   "slips on the page": 73,
+   "result": null
+  },
+  {
+   "file": "R112",
+   "page": 2,
+   "printed": "292",
+   "stored": "892",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R112",
+   "page": 3,
+   "printed": "139",
+   "stored": "159",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R113",
+   "page": 1,
+   "printed": "221",
+   "stored": "721",
+   "slips on the page": 30,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R113",
+   "page": 2,
+   "printed": "1650",
+   "stored": "1654",
+   "slips on the page": 12,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R114",
+   "page": 1,
+   "printed": "238",
+   "stored": "538",
+   "slips on the page": 14,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R114",
+   "page": 2,
+   "printed": "456",
+   "stored": "406",
+   "slips on the page": 64,
+   "result": null
+  },
+  {
+   "file": "R115",
+   "page": 1,
+   "printed": "(202)",
+   "stored": "(232)",
+   "slips on the page": 14,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R115",
+   "page": 2,
+   "printed": "0.75%",
+   "stored": "0.73%",
+   "slips on the page": 1,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R116",
+   "page": 59,
+   "printed": "4.05",
+   "stored": "5.05",
+   "slips on the page": 5,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R116",
+   "page": 61,
+   "printed": "5.04",
+   "stored": "7.04",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R117",
+   "page": 32,
+   "printed": "20,679",
+   "stored": "60,679",
+   "slips on the page": 92,
+   "result": null
+  },
+  {
+   "file": "R118",
+   "page": 30,
+   "printed": "27,605",
+   "stored": "25,605",
+   "slips on the page": 51,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R118",
+   "page": 42,
+   "printed": "177",
+   "stored": "117",
+   "slips on the page": 21,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R119",
+   "page": 1,
+   "printed": "163,000",
+   "stored": "133,000",
+   "slips on the page": 38,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R120",
+   "page": 1,
+   "printed": "196",
+   "stored": "193",
+   "slips on the page": 21,
+   "result": null
+  },
+  {
+   "file": "R121",
+   "page": 3,
+   "printed": "454",
+   "stored": "464",
+   "slips on the page": 29,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R122",
+   "page": 1,
+   "printed": "249.",
+   "stored": "246.",
+   "slips on the page": 13,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R123",
+   "page": 1,
+   "printed": "1889",
+   "stored": "1869",
+   "slips on the page": 17,
+   "result": null
+  },
+  {
+   "file": "R124",
+   "page": 1,
+   "printed": "200,000",
+   "stored": "202,000",
+   "slips on the page": 16,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R125",
+   "page": 36,
+   "printed": "2.37",
+   "stored": "8.37",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R125",
+   "page": 44,
+   "printed": "2.55",
+   "stored": "2.50",
+   "slips on the page": 1,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R126",
+   "page": 1,
+   "printed": "7.59",
+   "stored": "7.19",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R127",
+   "page": 1,
+   "printed": "153.3",
+   "stored": "159.3",
+   "slips on the page": 30,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R127",
+   "page": 2,
+   "printed": "2.10",
+   "stored": "1.10",
+   "slips on the page": 38,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R128",
+   "page": 39,
+   "printed": "765",
+   "stored": "755",
+   "slips on the page": 36,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R129",
+   "page": 2,
+   "printed": "35.35",
+   "stored": "35.85",
+   "slips on the page": 6,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R129",
+   "page": 18,
+   "printed": "8.20",
+   "stored": "8.25",
+   "slips on the page": 18,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R130",
+   "page": 6,
+   "printed": "4.02.",
+   "stored": "4.82.",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R131",
+   "page": 44,
+   "printed": "29.4",
+   "stored": "26.4",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R131",
+   "page": 45,
+   "printed": "27.5",
+   "stored": "27.6",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R133",
+   "page": 1,
+   "printed": "295",
+   "stored": "495",
+   "slips on the page": 21,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R134",
+   "page": 72,
+   "printed": "199",
+   "stored": "129",
+   "slips on the page": 16,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R134",
+   "page": 114,
+   "printed": "4.67",
+   "stored": "4.69",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R135",
+   "page": 30,
+   "printed": "709",
+   "stored": "209",
+   "slips on the page": 75,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R135",
+   "page": 33,
+   "printed": "243",
+   "stored": "143",
+   "slips on the page": 40,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R136",
+   "page": 1,
+   "printed": "2,000",
+   "stored": "2,010",
+   "slips on the page": 9,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R136",
+   "page": 2,
+   "printed": "200",
+   "stored": "800",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R137",
+   "page": 5,
+   "printed": "3.02,",
+   "stored": "3.07,",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R137",
+   "page": 9,
+   "printed": "790,000",
+   "stored": "792,000",
+   "slips on the page": 1,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R138",
+   "page": 3,
+   "printed": "1.01.",
+   "stored": "1.21.",
+   "slips on the page": 19,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R138",
+   "page": 4,
+   "printed": "2.01.",
+   "stored": "2.61.",
+   "slips on the page": 2,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R139",
+   "page": 1,
+   "printed": "302",
+   "stored": "602",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R140",
+   "page": 1,
+   "printed": "1818",
+   "stored": "1918",
+   "slips on the page": 9,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R141",
+   "page": 19,
+   "printed": "700001.",
+   "stored": "400001.",
+   "slips on the page": 54,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R142",
+   "page": 3,
+   "printed": "7,300",
+   "stored": "7,400",
+   "slips on the page": 93,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R143",
+   "page": 4,
+   "printed": "2.07.",
+   "stored": "2.05.",
+   "slips on the page": 9,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R143",
+   "page": 8,
+   "printed": "100,280,000",
+   "stored": "100,680,000",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R144",
+   "page": 171,
+   "printed": "5.53",
+   "stored": "5.50",
+   "slips on the page": 17,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R146",
+   "page": 1,
+   "printed": "5,800",
+   "stored": "5,820",
+   "slips on the page": 9,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R147",
+   "page": 4,
+   "printed": "2.07.",
+   "stored": "2.17.",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R147",
+   "page": 8,
+   "printed": "5.03.",
+   "stored": "5.02.",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R149",
+   "page": 1,
+   "printed": "1818",
+   "stored": "1838",
+   "slips on the page": 9,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R149",
+   "page": 2,
+   "printed": "192,",
+   "stored": "182,",
+   "slips on the page": 10,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R150",
+   "page": 33,
+   "printed": "902",
+   "stored": "802",
+   "slips on the page": 4,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R151",
+   "page": 3,
+   "printed": "2.03.",
+   "stored": "2.33.",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R151",
+   "page": 8,
+   "printed": "7.02.",
+   "stored": "7.62.",
+   "slips on the page": 3,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R152",
+   "page": 58,
+   "printed": "1882,",
+   "stored": "1482,",
+   "slips on the page": 59,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R153",
+   "page": 23,
+   "printed": "242",
+   "stored": "842",
+   "slips on the page": 7,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R154",
+   "page": 11,
+   "printed": "58,914",
+   "stored": "58,954",
+   "slips on the page": 20,
+   "result": null
+  },
+  {
+   "file": "R155",
+   "page": 5,
+   "printed": "47.5",
+   "stored": "47.1",
+   "slips on the page": 33,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R155",
+   "page": 39,
+   "printed": "3.17",
+   "stored": "3.97",
+   "slips on the page": 5,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R156",
+   "page": 9,
+   "printed": "1,500",
+   "stored": "1,100",
+   "slips on the page": 15,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R156",
+   "page": 27,
+   "printed": "235,",
+   "stored": "230,",
+   "slips on the page": 33,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R157",
+   "page": 15,
+   "printed": "38.8",
+   "stored": "38.4",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R157",
+   "page": 44,
+   "printed": "60.4",
+   "stored": "60.9",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R158",
+   "page": 4,
+   "printed": "62.2",
+   "stored": "72.2",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R159",
+   "page": 4,
+   "printed": "2.04.",
+   "stored": "2.06.",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R160",
+   "page": 3,
+   "printed": "1121",
+   "stored": "1621",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R161",
+   "page": 1,
+   "printed": "774/",
+   "stored": "874/",
+   "slips on the page": 19,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R162",
+   "page": 1,
+   "printed": "(202)",
+   "stored": "(200)",
+   "slips on the page": 13,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R163",
+   "page": 17,
+   "printed": "4.26",
+   "stored": "9.26",
+   "slips on the page": 111,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R164",
+   "page": 91,
+   "printed": "659.8",
+   "stored": "669.8",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R164",
+   "page": 113,
+   "printed": "24.02",
+   "stored": "23.02",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R165",
+   "page": 1,
+   "printed": "12.59",
+   "stored": "82.59",
+   "slips on the page": 22,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R165",
+   "page": 2,
+   "printed": "13.01",
+   "stored": "14.01",
+   "slips on the page": 21,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R166",
+   "page": 41,
+   "printed": "5,570",
+   "stored": "8,570",
+   "slips on the page": 7,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R166",
+   "page": 64,
+   "printed": "8,000",
+   "stored": "8,005",
+   "slips on the page": 1,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R167",
+   "page": 6,
+   "printed": "54.4",
+   "stored": "64.4",
+   "slips on the page": 21,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R168",
+   "page": 13,
+   "printed": "16,700",
+   "stored": "86,700",
+   "slips on the page": 5,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R168",
+   "page": 37,
+   "printed": "-162.3",
+   "stored": "-162.7",
+   "slips on the page": 47,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R169",
+   "page": 29,
+   "printed": "170",
+   "stored": "179",
+   "slips on the page": 60,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R169",
+   "page": 30,
+   "printed": "33730",
+   "stored": "30730",
+   "slips on the page": 10,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R170",
+   "page": 2,
+   "printed": "39.37",
+   "stored": "39.30",
+   "slips on the page": 19,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R171",
+   "page": 1,
+   "printed": "543",
+   "stored": "443",
+   "slips on the page": 38,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R171",
+   "page": 2,
+   "printed": "619",
+   "stored": "919",
+   "slips on the page": 31,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R174",
+   "page": 1,
+   "printed": "4314",
+   "stored": "4304",
+   "slips on the page": 69,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R175",
+   "page": 26,
+   "printed": "405",
+   "stored": "605",
+   "slips on the page": 13,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R175",
+   "page": 47,
+   "printed": "3000",
+   "stored": "3003",
+   "slips on the page": 19,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R176",
+   "page": 55,
+   "printed": "163",
+   "stored": "193",
+   "slips on the page": 100,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R176",
+   "page": 68,
+   "printed": "4,700",
+   "stored": "4,780",
+   "slips on the page": 10,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R177",
+   "page": 7,
+   "printed": "36,571",
+   "stored": "36,573",
+   "slips on the page": 14,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R178",
+   "page": 8,
+   "printed": "5.01.",
+   "stored": "5.09.",
+   "slips on the page": 3,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R178",
+   "page": 12,
+   "printed": "220,000",
+   "stored": "220,600",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R180",
+   "page": 50,
+   "printed": "200",
+   "stored": "201",
+   "slips on the page": 7,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R180",
+   "page": 66,
+   "printed": "28,856",
+   "stored": "27,856",
+   "slips on the page": 13,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R181",
+   "page": 2,
+   "printed": "129",
+   "stored": "125",
+   "slips on the page": 8,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R181",
+   "page": 19,
+   "printed": "150",
+   "stored": "180",
+   "slips on the page": 2,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R182",
+   "page": 15,
+   "printed": "1,69,960",
+   "stored": "1,69,950",
+   "slips on the page": 60,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R182",
+   "page": 59,
+   "printed": "196",
+   "stored": "596",
+   "slips on the page": 41,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R183",
+   "page": 18,
+   "printed": "4,336",
+   "stored": "7,336",
+   "slips on the page": 10,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R183",
+   "page": 42,
+   "printed": "14,996,407",
+   "stored": "14,996,307",
+   "slips on the page": 33,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R184",
+   "page": 1,
+   "printed": "4413",
+   "stored": "4423",
+   "slips on the page": 154,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R185",
+   "page": 1,
+   "printed": "619",
+   "stored": "119",
+   "slips on the page": 12,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R185",
+   "page": 2,
+   "printed": "991",
+   "stored": "191",
+   "slips on the page": 25,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R186",
+   "page": 1,
+   "printed": "537",
+   "stored": "237",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R186",
+   "page": 2,
+   "printed": "12.03",
+   "stored": "16.03",
+   "slips on the page": 8,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R187",
+   "page": 11,
+   "printed": "3.08,",
+   "stored": "3.02,",
+   "slips on the page": 3,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R187",
+   "page": 31,
+   "printed": "27.58",
+   "stored": "26.58",
+   "slips on the page": 8,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R188",
+   "page": 1,
+   "printed": "0.75",
+   "stored": "9.75",
+   "slips on the page": 8,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R189",
+   "page": 11,
+   "printed": "340.2",
+   "stored": "380.2",
+   "slips on the page": 91,
+   "result": null
+  },
+  {
+   "file": "R189",
+   "page": 24,
+   "printed": "2.37",
+   "stored": "2.57",
+   "slips on the page": 18,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R190",
+   "page": 13,
+   "printed": "1,690",
+   "stored": "1,990",
+   "slips on the page": 144,
+   "result": null
+  },
+  {
+   "file": "R190",
+   "page": 66,
+   "printed": "1,037",
+   "stored": "1,237",
+   "slips on the page": 67,
+   "result": null
+  },
+  {
+   "file": "R191",
+   "page": 3,
+   "printed": "50,000",
+   "stored": "50,004",
+   "slips on the page": 9,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R192",
+   "page": 30,
+   "printed": "176",
+   "stored": "175",
+   "slips on the page": 1,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R192",
+   "page": 35,
+   "printed": "390",
+   "stored": "360",
+   "slips on the page": 0,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R193",
+   "page": 1,
+   "printed": "20433,",
+   "stored": "29433,",
+   "slips on the page": 9,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R195",
+   "page": 30,
+   "printed": "3,800",
+   "stored": "3,400",
+   "slips on the page": 1,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R195",
+   "page": 45,
+   "printed": "342",
+   "stored": "347",
+   "slips on the page": 2,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R196",
+   "page": 21,
+   "printed": "128",
+   "stored": "188",
+   "slips on the page": 19,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R197",
+   "page": 5,
+   "printed": "3.04.",
+   "stored": "3.00.",
+   "slips on the page": 1,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R198",
+   "page": 1,
+   "printed": "1002,",
+   "stored": "3002,",
+   "slips on the page": 61,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R199",
+   "page": 1,
+   "printed": "12.02",
+   "stored": "12.22",
+   "slips on the page": 9,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R200",
+   "page": 136,
+   "printed": "124",
+   "stored": "224",
+   "slips on the page": 0,
+   "result": null
+  },
+  {
+   "file": "R201",
+   "page": 10,
+   "printed": "300,000",
+   "stored": "301,000",
+   "slips on the page": 7,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R201",
+   "page": 14,
+   "printed": "2.08",
+   "stored": "4.08",
+   "slips on the page": 4,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R202",
+   "page": 11,
+   "printed": "1882",
+   "stored": "1812",
+   "slips on the page": 24,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R202",
+   "page": 31,
+   "printed": "2203:",
+   "stored": "2207:",
+   "slips on the page": 59,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R203",
+   "page": 3,
+   "printed": "31587",
+   "stored": "31580",
+   "slips on the page": 205,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R203",
+   "page": 16,
+   "printed": "102,",
+   "stored": "802,",
+   "slips on the page": 221,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R204",
+   "page": 21,
+   "printed": "8351),",
+   "stored": "8251),",
+   "slips on the page": 43,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R204",
+   "page": 26,
+   "printed": "6870774",
+   "stored": "6670774",
+   "slips on the page": 17,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R205",
+   "page": 3,
+   "printed": "153",
+   "stored": "150",
+   "slips on the page": 11,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R206",
+   "page": 1,
+   "printed": "56098.",
+   "stored": "56095.",
+   "slips on the page": 13,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R208",
+   "page": 1,
+   "printed": "1239",
+   "stored": "7239",
+   "slips on the page": 38,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R209",
+   "page": 7,
+   "printed": "645",
+   "stored": "445",
+   "slips on the page": 29,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R209",
+   "page": 9,
+   "printed": "403,",
+   "stored": "402,",
+   "slips on the page": 227,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R210",
+   "page": 1,
+   "printed": "(567)",
+   "stored": "(563)",
+   "slips on the page": 7,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R210",
+   "page": 12,
+   "printed": "1896)",
+   "stored": "1897)",
+   "slips on the page": 15,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R211",
+   "page": 1,
+   "printed": "(1073",
+   "stored": "(3073",
+   "slips on the page": 36,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R212",
+   "page": 1,
+   "printed": "(499)",
+   "stored": "(493)",
+   "slips on the page": 20,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R212",
+   "page": 10,
+   "printed": "011,",
+   "stored": "016,",
+   "slips on the page": 73,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R213",
+   "page": 1,
+   "printed": "524",
+   "stored": "824",
+   "slips on the page": 32,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R213",
+   "page": 2,
+   "printed": "200",
+   "stored": "204",
+   "slips on the page": 76,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R214",
+   "page": 1,
+   "printed": "2432",
+   "stored": "2438",
+   "slips on the page": 57,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R214",
+   "page": 2,
+   "printed": "124,",
+   "stored": "194,",
+   "slips on the page": 66,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R215",
+   "page": 35,
+   "printed": "1894",
+   "stored": "1899",
+   "slips on the page": 20,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R215",
+   "page": 36,
+   "printed": "2556",
+   "stored": "2576",
+   "slips on the page": 16,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R217",
+   "page": 42,
+   "printed": "874",
+   "stored": "871",
+   "slips on the page": 6,
+   "result": "Serious mismatch"
+  },
+  {
+   "file": "R217",
+   "page": 75,
+   "printed": "999",
+   "stored": "997",
+   "slips on the page": 34,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R218",
+   "page": 10,
+   "printed": "(2194)",
+   "stored": "(3194)",
+   "slips on the page": 115,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R218",
+   "page": 16,
+   "printed": "126",
+   "stored": "156",
+   "slips on the page": 139,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R219",
+   "page": 2,
+   "printed": "500",
+   "stored": "300",
+   "slips on the page": 85,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R220",
+   "page": 9,
+   "printed": "238.",
+   "stored": "938.",
+   "slips on the page": 78,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R220",
+   "page": 10,
+   "printed": "281.",
+   "stored": "271.",
+   "slips on the page": 35,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R221",
+   "page": 4,
+   "printed": "102",
+   "stored": "402",
+   "slips on the page": 27,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R222",
+   "page": 1,
+   "printed": "(955)",
+   "stored": "(915)",
+   "slips on the page": 17,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R222",
+   "page": 3,
+   "printed": "1242,",
+   "stored": "1243,",
+   "slips on the page": 87,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R223",
+   "page": 1,
+   "printed": "142",
+   "stored": "143",
+   "slips on the page": 109,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R223",
+   "page": 2,
+   "printed": "1,100",
+   "stored": "1,107",
+   "slips on the page": 171,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R224",
+   "page": 1,
+   "printed": "447",
+   "stored": "437",
+   "slips on the page": 33,
+   "result": "Needs a look"
+  },
+  {
+   "file": "R224",
+   "page": 15,
+   "printed": "461",
+   "stored": "401",
+   "slips on the page": 70,
+   "result": "Needs a look"
+  }
+ ]
+}

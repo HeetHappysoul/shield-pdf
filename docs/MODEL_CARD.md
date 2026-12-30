@@ -4,7 +4,7 @@
 [`src/shield_pdf/model.json`](../src/shield_pdf/model.json). It is a trained model, not a
 language model.
 
-**What it does:** Shield compares a scan with its text layer and finds places that
+**What it does:** Shield compares a page with its stored text and finds places that
 differ. For each one, the model gives a score from 0 (an honest scanning mistake) to 1 (a
 change that matters). It never sees the document, only 18 numbers about the difference.
 
@@ -25,7 +25,10 @@ change that matters). It never sees the document, only 18 numbers about the diff
 | Cut-offs | 0.18 for "needs a look", 0.60 for "serious" |
 | How they were chosen | At most 10% of honest blind files may be marked serious, and at most 33% may need a look |
 
-The test files, the real scans and blind test 3 were not used for training.
+The test files, the real scans and blind tests 3 and 4 were not used for training.
+
+**The model learned from scans only.** Since version `freeze-4` it also scores normal PDFs.
+It wasn't trained again. Fixed rules were added for them instead.
 
 ## Checks
 
@@ -52,7 +55,13 @@ The trees aren't better, so Shield uses the model that can be explained.
 
 Blind test 3: 61 of 90 changed files marked serious, 83 of 90 serious or a look, and 9 of
 135 honest files marked serious. The hand-written rules had 54 false alarms. See the
-[README](../README.md#results) for all three tests.
+[README](../README.md#results) for the first three tests.
+
+Blind test 4, normal PDFs with a covered fact: 58 of 80 marked serious, 76 of 80 serious or
+a look, 0 of 80 honest files marked serious. In ten of the 76 the flag is only a general
+warning about hidden text. The version before marked 0 of 80 as serious. That gap was in the
+code around the model: these pages never reached it. A review on 29 December 2026 found it.
+See [The gap](../README.md#the-gap-and-blind-test-4).
 
 ## What the model looks at
 
@@ -78,6 +87,9 @@ The other eleven are 0.6 or below. All of them are explained in
   then scores low, but two tidy facts that differ still get "needs a look".
 - A number that lost its first or last digits can get no warning at all.
 - On a page with many mistakes the score drops, so a change there is "needs a look" at most.
+- On scans, Shield now also compares a second stored word that lies on top of a correct one.
+  In the files of blind test 1 this marks one more honest file as serious (8, before 7),
+  because of a stray "8" on a number.
 - The slip table comes from one scanner program, Tesseract. Others make other mistakes.
 - Fixed rules in [`decide.py`](../src/shield_pdf/decide.py) cover lost "not"s, opposite
   words, units and moved decimal points.

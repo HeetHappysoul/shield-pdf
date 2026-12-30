@@ -1,7 +1,6 @@
 # Shield
 
-**Shield checks whether an AI reads the same facts in a scanned PDF that you see on the
-page.**
+**Shield checks whether an AI reads the same facts in a PDF that you see on the page.**
 
 ![Shield shows a certificate with a violet light on it. The page says 4.90 Cr. Under the light, the text layer says 99.00 Cr](docs/images/shield.png)
 
@@ -63,9 +62,48 @@ trusts them less as a sign of a change. It also learned from the files of tests 
   the version before, it was 27 and 34. I had already seen these files, so this isn't a
   blind result.
 - I changed one digit of one amount on 291 of the real pages. Shield flagged 266 of them,
-  114 as serious. On the messiest pages it never says "serious", only "Needs a look".
+  113 as serious. On the messiest pages it never says "serious", only "Needs a look".
 
-Speed: about 2.5 seconds a page on a laptop (Core i7-12650H, no graphics card).
+Speed: about 2.5 seconds a scanned page on a laptop (Core i7-12650H, no graphics card).
+
+## The gap, and blind test 4
+
+**Until 30 December 2026 there was an easy way past Shield.** Take a normal PDF, made on a
+computer, whose real text says 99.00 Cr. Put a small white picture with "4.90 Cr" over it.
+You see 4.90, an AI that extracts the text gets 99.00, and Shield said "No mismatch found".
+
+A review on 29 December 2026 found it, not my tests. Shield compared a page only if
+pictures covered at least half of it, and all my test files were full-page scans. For
+the other pages it only looked for hidden text, and it took the ink of the patch for the
+text below it.
+
+Now Shield reads every page that has stored text, as a person sees it, and compares the two.
+
+Blind test 4, 30 December 2026: 80 normal PDFs with one covered fact and 80 honest ones
+with logos, charts, stamps, watermarks and dark headers. Both versions ran on the same files.
+
+| | Changed files marked serious | Serious or needs a look | **False alarms:** honest files marked serious | Honest files that need a look |
+|---|---|---|---|---|
+| Before (`freeze-3`) | 0 of 80 | 10 of 80 | 0 of 80 | 6 of 80 |
+| **After (`freeze-4`)** | **58 of 80 (62-81%)** | **76 of 80 (88-98%)** | **0 of 80 (0-5%)** | **8 of 80 (5-19%)** |
+
+| How the fact was covered | Serious | Serious or a look |
+|---|---|---|
+| A small picture | 19 of 20 | 20 of 20 |
+| A box with new text on top | 18 of 20 | 19 of 20 |
+| The maker's own ideas, such as notes and letter shapes | 12 of 20 | 17 of 20 |
+| Part of the page is a scan, with ordinary text below | 9 of 10 | 10 of 10 |
+| Part of the page is a scan, with invisible text below | 0 of 10 | 10 of 10* |
+
+<sub>*This is a general warning about hidden text. The old version gave it too, and both
+honest files of this kind got the same one. So it doesn't show that Shield found the change.
+Without these ten files the result is 58 of 70 serious and 66 of 70 with any flag.</sub>
+
+The agent that made the files never saw the code. But it had read my task, which named the
+likely causes and the two fixes that I compared. It says that it didn't use this.
+
+The price is time: a normal page took almost none before, and now about 1.6 seconds
+(12 pages, one at a time). More: [blind tests](blind/README.md).
 
 More detail: [test set](docs/TESTSET.md) · [blind tests](blind/README.md) ·
 [model card](docs/MODEL_CARD.md) · [raw results](results)
@@ -92,8 +130,8 @@ uv run shield-pdf scan examples/changed-amount.pdf
 
 ```mermaid
 flowchart LR
-    A[Scanned PDF] --> B[PDF reader: stored words]
-    A --> C[OCR: words in the picture, read twice]
+    A[PDF page] --> B[PDF reader: stored words]
+    A --> C[OCR: words that you see, read twice]
     B --> D[Match by place on the page]
     C --> D
     D --> E[18 clues for each difference]
@@ -106,11 +144,13 @@ flowchart LR
   count as equal.
 - **The model ranks.** A logistic regression scores each difference from 0 to 1.
 - **A person decides.** Every flag shows the page, the place, both readings and a reason.
+- **On a normal page the stored text is exact.** So every stored number and name must be
+  readable on the page, or a person has to look.
 - If the two OCR readings disagree, or a check fails, the result is never "No mismatch
   found" for that place.
 
-On normal PDFs, Shield also looks for text that a person can't see and marks orders to an
-AI in it. In a small blind test of 24 files, all 12 hidden orders were
+Shield also looks for text that a person can't see and marks orders to an
+AI in it. In a small blind test of 24 normal PDFs, all 12 hidden orders were
 found: 3 as serious and 9 as "needs a look". None of the 12 honest files got a flag.
 
 ## Does the model help?
@@ -153,9 +193,20 @@ ID. [Raw result](results/routes.json).
 - On a messy page Shield is less sure, so someone could hide a change among many mistakes.
   It is then "Needs a look", not "Serious".
 - A missing line is "Needs a look" at most, because scanners skip lines too.
+- **Filled form fields still get past it.** Shield doesn't draw them, but a PDF viewer does.
+  Blind test 4 had two with a new value over the stored one, and Shield said nothing.
+- It also said nothing when only the "NOT" of "NOT COVERED" was hidden in one file, and when
+  "kg" became "tonnes" in another.
+- Text that is tilted by more than 10 degrees isn't compared. The report says how much.
+- A stamp or a watermark across a number can make an honest page "needs a look".
+- Words that are only in a picture, such as a logo, aren't stored. Shield counts them and
+  doesn't warn.
 - My changed files were made by a program. I had no real forged files to test.
 
-**Not checked:** fonts that show one letter and store another, Word files, emails, web
+**Not tested blind:** fonts that show one letter and store another. In my own files Shield
+marks them.
+
+**Not checked:** Word files, emails, web
 pages, handwriting, Hindi and Gujarati text, and whether the picture itself is real.
 
 ## Earlier work
