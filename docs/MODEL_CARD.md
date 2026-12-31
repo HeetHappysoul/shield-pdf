@@ -25,7 +25,7 @@ change that matters). It never sees the document, only 18 numbers about the diff
 | Cut-offs | 0.18 for "needs a look", 0.60 for "serious" |
 | How they were chosen | At most 10% of honest blind files may be marked serious, and at most 33% may need a look |
 
-The test files, the real scans and blind tests 3 and 4 were not used for training.
+The test files, the real scans and blind tests 3, 4 and 5 were not used for training.
 
 **The model learned from scans only.** Since version `freeze-4` it also scores normal PDFs.
 It wasn't trained again. Fixed rules were added for them instead.
@@ -57,11 +57,11 @@ Blind test 3: 61 of 90 changed files marked serious, 83 of 90 serious or a look,
 135 honest files marked serious. The hand-written rules had 54 false alarms. See the
 [README](../README.md#results) for the first three tests.
 
-Blind test 4, normal PDFs with a covered fact: 58 of 80 marked serious, 76 of 80 serious or
-a look, 0 of 80 honest files marked serious. In ten of the 76 the flag is only a general
-warning about hidden text. The version before marked 0 of 80 as serious. That gap was in the
-code around the model: these pages never reached it. A review on 29 December 2026 found it.
-See [The gap](../README.md#the-gap-and-blind-test-4).
+Blind test 5, normal PDFs in which one fact shows another value than it stores: 75 of 100
+marked serious, 86 of 100 serious or a look, 1 of 100 honest files marked serious and 31 of
+100 that need a look. The version before the fix marked 0 of 100 as serious. That gap was in
+the code around the model: these pages never reached it. A review on 29 December 2026 found
+it. See [The gap](../README.md#the-gap-and-blind-tests-4-and-5), also for blind test 4.
 
 ## What the model looks at
 
@@ -90,6 +90,7 @@ The other eleven are 0.6 or below. All of them are explained in
 - On scans, Shield now also compares a second stored word that lies on top of a correct one.
   In the files of blind test 1 this marks one more honest file as serious (8, before 7),
   because of a stray "8" on a number.
+- On normal PDFs, small unit changes are mostly missed: 5 of 14 got a flag in blind test 5.
 - The slip table comes from one scanner program, Tesseract. Others make other mistakes.
 - Fixed rules in [`decide.py`](../src/shield_pdf/decide.py) cover lost "not"s, opposite
   words, units and moved decimal points.

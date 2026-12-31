@@ -16,6 +16,7 @@ How each test ran:
 | `blind-2` | 90 changed, 135 honest scans, all new | `freeze-2` | [`results/blind-2.json`](../results/blind-2.json) |
 | `blind-3` | 90 changed, 135 honest scans, new layouts and document types | `freeze-3` | [`results/blind-3.json`](../results/blind-3.json) |
 | `blind-4` | 80 normal PDFs with a covered fact, 80 honest | `freeze-4` | [`results/blind-4.json`](../results/blind-4.json) |
+| `blind-5` | 100 normal PDFs with a changed fact, 100 honest | `freeze-5` | [`results/blind-5.json`](../results/blind-5.json) |
 
 | | Changed: serious | Changed: serious or a look | Honest: serious |
 |---|---|---|---|
@@ -62,6 +63,26 @@ set tests that gap, so its numbers can't be compared with the three above.
 - The answers were committed in 67ac4ae, before the run. Nothing in `src/` changed between
   `freeze-4` and the run.
 - The old version got the new scoring script, and nothing else.
+
+After this test I fixed what it showed, so the new version got `blind-5`.
+
+## Blind test 5: more ways to hide, and harder honest files
+
+| | Changed: serious | Changed: serious or a look | Honest: serious | Honest: a look |
+|---|---|---|---|---|
+| Before the fix, `freeze-3` | 0 of 100 | 14 of 100 | 0 of 100 | 9 of 100 |
+| First fix, `freeze-4` | 64 of 100 | 83 of 100 | 0 of 100 | 39 of 100 |
+| Now, `freeze-5` | 75 of 100 | 86 of 100 | 1 of 100 | 31 of 100 |
+
+- **Ten changed files got no warning.** Nine are units: "t" for "kg", or "cu ft" for "cu m".
+  Four more got a flag only in another place, which doesn't count.
+- **One honest file was marked serious.** A stamp was printed level across a line.
+- **The maker wasn't fully blind.** It never saw the code or my test files. It had read my
+  task, which named the likely causes, the planned fix and the tricks to test. It says that
+  it didn't use this. It also reused helper code from the maker of `blind-4`.
+- The answers were committed in 884c375, before the run. Nothing in `src/` changed between
+  `freeze-5` and the run. The two older versions got the new scoring script and nothing else.
+- No person has checked the answer key.
 
 ## Files
 

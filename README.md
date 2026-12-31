@@ -66,7 +66,7 @@ trusts them less as a sign of a change. It also learned from the files of tests 
 
 Speed: about 2.5 seconds a scanned page on a laptop (Core i7-12650H, no graphics card).
 
-## The gap, and blind test 4
+## The gap, and blind tests 4 and 5
 
 **Until 30 December 2026 there was an easy way past Shield.** Take a normal PDF, made on a
 computer, whose real text says 99.00 Cr. Put a small white picture with "4.90 Cr" over it.
@@ -79,30 +79,38 @@ text below it.
 
 Now Shield reads every page that has stored text, as a person sees it, and compares the two.
 
-Blind test 4, 30 December 2026: 80 normal PDFs with one covered fact and 80 honest ones
-with logos, charts, stamps, watermarks and dark headers. Both versions ran on the same files.
+Blind test 5, 30 December 2026: 100 normal PDFs in which one fact shows another value than
+it stores, and 100 honest ones, many with signatures, stamps and watermarks across the text.
+All three versions ran on the same files.
 
 | | Changed files marked serious | Serious or needs a look | **False alarms:** honest files marked serious | Honest files that need a look |
 |---|---|---|---|---|
-| Before (`freeze-3`) | 0 of 80 | 10 of 80 | 0 of 80 | 6 of 80 |
-| **After (`freeze-4`)** | **58 of 80 (62-81%)** | **76 of 80 (88-98%)** | **0 of 80 (0-5%)** | **8 of 80 (5-19%)** |
+| Before the fix (`freeze-3`) | 0 of 100 | 14 of 100 | 0 of 100 | 9 of 100 |
+| First fix (`freeze-4`) | 64 of 100 | 83 of 100 | 0 of 100 | 39 of 100 |
+| **Now (`freeze-5`)** | **75 of 100 (66-82%)** | **86 of 100 (78-91%)** | **1 of 100 (0-5%)** | **31 of 100 (23-41%)** |
 
-| How the fact was covered | Serious | Serious or a look |
+| How the stored fact was hidden | Serious | Serious or a look |
 |---|---|---|
-| A small picture | 19 of 20 | 20 of 20 |
-| A box with new text on top | 18 of 20 | 19 of 20 |
-| The maker's own ideas, such as notes and letter shapes | 12 of 20 | 17 of 20 |
-| Part of the page is a scan, with ordinary text below | 9 of 10 | 10 of 10 |
-| Part of the page is a scan, with invisible text below | 0 of 10 | 10 of 10* |
+| A small picture over it | 18 of 20 | 18 of 20 |
+| Part of the page is a scan | 16 of 20 | 18 of 20 |
+| The maker's own ideas, such as form fields and changed fonts | 15 of 20 | 17 of 20 |
+| A box with new text on top | 13 of 20 | 16 of 20 |
+| Switched-off layer, clipped, white, faint or invisible | 13 of 20 | 17 of 20 |
 
-<sub>*This is a general warning about hidden text. The old version gave it too, and both
-honest files of this kind got the same one. So it doesn't show that Shield found the change.
-Without these ten files the result is 58 of 70 serious and 66 of 70 with any flag.</sub>
+- **Units are the weak spot:** 5 of 14 unit changes got a flag. Ten files got no warning at
+  all, and nine of them were units, such as "t" for "kg" or "cu ft" for "cu m".
+- **The false alarm:** a stamp was printed level across a line, and OCR mixed up its words.
+- Most of the honest files that need a look have something drawn across the text: 10 of 15
+  with a signature, 9 of 15 with a stamp and 5 of 15 with a watermark.
 
-The agent that made the files never saw the code. But it had read my task, which named the
-likely causes and the two fixes that I compared. It says that it didn't use this.
+The first fix had its own blind test, number 4, with 80 changed and 80 honest files: 58 of 80
+serious, 76 of 80 with a look, 0 honest files serious, 8 honest files with a look. The version
+before got 0 serious and 10 with a look there. After test 4 I fixed what it showed.
 
-The price is time: a normal page took almost none before, and now about 1.6 seconds
+The agents that made the files never saw the code. But they had read my task, which named
+the likely causes and the planned fix. They say that they didn't use this.
+
+The price is time: a normal page took almost none before, and now about 1.9 seconds
 (12 pages, one at a time). More: [blind tests](blind/README.md).
 
 More detail: [test set](docs/TESTSET.md) · [blind tests](blind/README.md) ·
@@ -193,18 +201,16 @@ ID. [Raw result](results/routes.json).
 - On a messy page Shield is less sure, so someone could hide a change among many mistakes.
   It is then "Needs a look", not "Serious".
 - A missing line is "Needs a look" at most, because scanners skip lines too.
-- **Filled form fields still get past it.** Shield doesn't draw them, but a PDF viewer does.
-  Blind test 4 had two with a new value over the stored one, and Shield said nothing.
-- It also said nothing when only the "NOT" of "NOT COVERED" was hidden in one file, and when
-  "kg" became "tonnes" in another.
+- **A changed unit often gets past it.** In blind test 5, 9 of 14 got no flag at that place.
+  Shield doesn't know "t", "cu ft" and "cu m" as units, and such short words look like noise.
+- Ink that is only a little darker than the paper counts as invisible. Slightly darker ink
+  counts as visible, even if a person could miss it.
 - Text that is tilted by more than 10 degrees isn't compared. The report says how much.
-- A stamp or a watermark across a number can make an honest page "needs a look".
+- A signature, stamp or watermark across a value often makes an honest page "needs a look",
+  and once in blind test 5 "serious".
 - Words that are only in a picture, such as a logo, aren't stored. Shield counts them and
   doesn't warn.
 - My changed files were made by a program. I had no real forged files to test.
-
-**Not tested blind:** fonts that show one letter and store another. In my own files Shield
-marks them.
 
 **Not checked:** Word files, emails, web
 pages, handwriting, Hindi and Gujarati text, and whether the picture itself is real.

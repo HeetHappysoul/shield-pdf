@@ -43,4 +43,11 @@ Small choices, and why. Newest at the bottom.
 | 30 Dec 2026 | On a normal page, words that are printed but not stored are only counted | Logos and charts do this on almost every business page. A lone "not" still counts |
 | 30 Dec 2026 | Of two stored words at one place, the one that the page doesn't show is compared | New text on a white box puts both values in the file. Before, the visible one hid the other |
 | 30 Dec 2026 | An upload has 120 seconds, and it waits outside the two places for checks | Two unfinished uploads could block the server for everyone |
-| 30 Dec 2026 | The misses of blind test 4 are published and not fixed yet | A fix would be a new version, and that needs new blind files. Filled form fields come first |
+| 30 Dec 2026 | The result of blind test 4 is published before anything is fixed | A fix makes a new version, and that needs new blind files |
+| 30 Dec 2026 | Almost invisible ink is removed before OCR reads a normal page | OCR read a nearly white "99.00" and "not" that no person would see, so Shield called them visible. My BidLens project had solved this already |
+| 30 Dec 2026 | Filled form fields are drawn | A PDF viewer shows them, so a field can cover a stored value. I had left forms off so that no script can run. This build of PDFium has no script engine, and a test checks that |
+| 30 Dec 2026 | Invisible text under a small scan is compared with it, not just reported | The general warning was the same for honest and changed files, so it told nobody anything |
+| 30 Dec 2026 | If a stroke runs through a place and out of it, that place is "needs a look" at most | A signature turned SP758116 into a clean SR788116 in both readings. On my files the rule fired on 25 of 32 honest differences and 4 of 145 changed ones |
+| 30 Dec 2026 | A printed "not" that isn't stored is "needs a look" on a normal page, and a stored "not" that isn't printed is "serious" | The first often comes from a stamp such as NOT NEGOTIABLE. The second turns a sentence around for an AI |
+| 30 Dec 2026 | A fifth blind test | The fixes after test 4 made a new version, and that needs new files. Both older versions ran on them too |
+| 31 Dec 2026 | The misses of blind test 5 are published and not fixed yet | Units come first: "t", "cu ft" and "cu m". A fix makes a new version, which needs new files again |
