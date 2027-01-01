@@ -26,6 +26,8 @@ def main() -> int:
             lab.add_argument("which", choices=["practice", "first", "fresh"])
         elif name in ("blind", "compare"):
             lab.add_argument("folder", type=Path, help="files plus answers.json")
+        elif name == "covered":
+            lab.add_argument("folder", type=Path, nargs="?")
     args = parser.parse_args()
 
     if args.command == "scan":
@@ -72,6 +74,7 @@ _LAB = {
     "real-scans": "download the public scans in data/real_scans.csv",
     "false-alarms": "run Shield on one set of the public scans",
     "blind": "score the blind files that were made by a separate agent",
+    "covered": "score normal PDFs with a covered fact",
     "speed": "measure the seconds a page on this computer",
     "compare": "run hidden-text-detector on the same files",
 }
@@ -123,6 +126,10 @@ def _lab(args: argparse.Namespace) -> None:
         from shield_pdf.lab import planted
 
         planted.run()
+    elif command == "covered":
+        from shield_pdf.lab import covered
+
+        covered.run(args.folder)
     elif command == "speed":
         from shield_pdf.lab import speed_test
 

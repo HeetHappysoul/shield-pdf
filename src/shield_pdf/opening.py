@@ -1,7 +1,8 @@
 """Opens an uploaded PDF carefully. Every file is untrusted.
 
 Nothing in the PDF is ever run: Shield only reads text and draws pages. Links are not
-followed and scripts are ignored, because PDFium is used without its form engine.
+followed. Filled form fields are drawn, because a person sees them too. Their scripts
+can't run: this build of PDFium has no script engine, and a test checks that.
 """
 
 from contextlib import contextmanager
@@ -47,6 +48,7 @@ def open_pdf(path: Path, most_pages: int = MAX_PAGES):
             raise CannotCheck("This isn't a PDF file.")
     try:
         document = pdfium.PdfDocument(path)
+        document.init_forms()
     except pdfium.PdfiumError as error:
         raise CannotCheck("The PDF is damaged or needs a password.") from error
     try:

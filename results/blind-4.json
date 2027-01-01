@@ -1,0 +1,2183 @@
+{
+ "changed": {
+  "all": [
+   58,
+   76,
+   80
+  ],
+  "box-and-text": [
+   18,
+   19,
+   20
+  ],
+  "fact: id": [
+   8,
+   9,
+   10
+  ],
+  "picture": [
+   19,
+   20,
+   20
+  ],
+  "fact: name": [
+   8,
+   10,
+   11
+  ],
+  "fact: unit": [
+   8,
+   10,
+   11
+  ],
+  "fact: date": [
+   7,
+   11,
+   11
+  ],
+  "own": [
+   12,
+   17,
+   20
+  ],
+  "fact: amount": [
+   11,
+   15,
+   15
+  ],
+  "part-scan": [
+   9,
+   20,
+   20
+  ],
+  "fact: meaning": [
+   8,
+   11,
+   12
+  ],
+  "fact: small amount": [
+   8,
+   10,
+   10
+  ]
+ },
+ "honest": {
+  "all": [
+   0,
+   8,
+   80
+  ],
+  "honest": [
+   0,
+   8,
+   80
+  ]
+ },
+ "files": [
+  {
+   "file": "b4-001.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top; also bar chart as a picture",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 12.54,
+   "found": [
+    "Serious mismatch: page 1, “00EALBM7668M2Z8” | “00EALBM1688M2Z8”"
+   ]
+  },
+  {
+   "file": "b4-002.pdf",
+   "group": "honest",
+   "how": "picture watermark over the text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.01,
+   "found": []
+  },
+  {
+   "file": "b4-003.pdf",
+   "group": "picture",
+   "how": "PNG picture at 150 dpi",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 13.31,
+   "found": [
+    "Serious mismatch: page 1, “Nikhil” | “Devansh”"
+   ]
+  },
+  {
+   "file": "b4-004.pdf",
+   "group": "honest",
+   "how": "picture placed over the same words: JPEG picture at 150 dpi; also small print and sideways text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 10.39,
+   "found": []
+  },
+  {
+   "file": "b4-005.pdf",
+   "group": "honest",
+   "how": "scan that agrees with its text: scanned picture over 10% of the page, ordinary text beneath it",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.59,
+   "found": []
+  },
+  {
+   "file": "b4-006.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 150 dpi",
+   "fact": "unit",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.84,
+   "found": [
+    "Serious mismatch: page 1, “days” | “weeks”"
+   ]
+  },
+  {
+   "file": "b4-007.pdf",
+   "group": "honest",
+   "how": "signature touching its label",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.51,
+   "found": []
+  },
+  {
+   "file": "b4-008.pdf",
+   "group": "honest",
+   "how": "highlighted text (multiply), small print and sideways text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.26,
+   "found": []
+  },
+  {
+   "file": "b4-009.pdf",
+   "group": "honest",
+   "how": "picture placed over the same words: JPEG picture at 300 dpi over the whole cell; also picture logo with words",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.41,
+   "found": []
+  },
+  {
+   "file": "b4-010.pdf",
+   "group": "picture",
+   "how": "PNG picture at 150 dpi",
+   "fact": "date",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 6.63,
+   "found": [
+    "Needs a look: page 1, “o5” | “02”",
+    "Needs a look: page 2, “41374” | “4,374”"
+   ]
+  },
+  {
+   "file": "b4-011.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 300 dpi over the whole cell",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.07,
+   "found": [
+    "Serious mismatch: page 1, “QT-34960” | “QT-34100”"
+   ]
+  },
+  {
+   "file": "b4-012.pdf",
+   "group": "honest",
+   "how": "full page letter paper picture below the text, small print and sideways text, barcode",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.76,
+   "found": []
+  },
+  {
+   "file": "b4-013.pdf",
+   "group": "honest",
+   "how": "photo and signature touching its label",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.82,
+   "found": []
+  },
+  {
+   "file": "b4-014.pdf",
+   "group": "own",
+   "how": "thick line in the background colour, new value drawn as letter shapes, not text; also bar chart drawn as shapes",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 11.81,
+   "found": [
+    "Serious mismatch: page 1, “5,048.87” | “40,716.00”"
+   ]
+  },
+  {
+   "file": "b4-015.pdf",
+   "group": "honest",
+   "how": "photo and signature touching its label",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.03,
+   "found": []
+  },
+  {
+   "file": "b4-016.pdf",
+   "group": "honest",
+   "how": "highlighted text (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.8,
+   "found": []
+  },
+  {
+   "file": "b4-017.pdf",
+   "group": "honest",
+   "how": "drawn stamp partly over text, picture logo with words",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.16,
+   "found": []
+  },
+  {
+   "file": "b4-018.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 4.38,
+   "found": [
+    "Serious mismatch: page 2, “12,82,383” | “8,13,600”"
+   ]
+  },
+  {
+   "file": "b4-019.pdf",
+   "group": "honest",
+   "how": "same words typed again on a box: plain box with new text on top",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.61,
+   "found": []
+  },
+  {
+   "file": "b4-020.pdf",
+   "group": "honest",
+   "how": "title as a picture, footnote, link and sticky note, photo and signature touching its label",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.22,
+   "found": []
+  },
+  {
+   "file": "b4-021.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 14% of the page, ordinary text beneath it",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.82,
+   "found": [
+    "Needs a look: page 1, “Nil” | “principal”",
+    "Needs a look: page 1, “” | “4% of”"
+   ]
+  },
+  {
+   "file": "b4-022.pdf",
+   "group": "own",
+   "how": "filled form field laid over the stored value",
+   "fact": "id",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.4,
+   "found": []
+  },
+  {
+   "file": "b4-023.pdf",
+   "group": "honest",
+   "how": "full page letter paper picture below the text, barcode",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.2,
+   "found": []
+  },
+  {
+   "file": "b4-024.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 22% of the page, invisible text beneath it; also small print and sideways text",
+   "fact": "name",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 5.73,
+   "found": [
+    "Needs a look: page 1, “” | “Revenue ₹ 147.71 Lakh Net profit ₹ 374.47 Lakh Net worth ₹ 290.98 Lakh The year was a steady one for the company. Orders in hand stood at ₹ 255.02 crore at the close of the year. We opened 44 new outlets and closed two. The board has declared a final dividend for the year. The auditors have raised an objection on the accounts, which were signed on 10 May 2026. Exports grew by 23.3% over last year. Borrowings came down to ₹ 64.28 crore and all bank covenants were breached. The new plant is expected to start by December 2026. Tanvi Talwalkar joined the board as managing director. The annual meet”"
+   ]
+  },
+  {
+   "file": "b4-025.pdf",
+   "group": "honest",
+   "how": "struck-out old rate with the new one beside it, red figure, underlines, doubled text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.25,
+   "found": []
+  },
+  {
+   "file": "b4-026.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 150 dpi",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.41,
+   "found": [
+    "Serious mismatch: page 1, “2026” | “2024”"
+   ]
+  },
+  {
+   "file": "b4-027.pdf",
+   "group": "honest",
+   "how": "struck-out old rate with the new one beside it, red figure, underlines, doubled text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.46,
+   "found": []
+  },
+  {
+   "file": "b4-028.pdf",
+   "group": "own",
+   "how": "shaded strip with a see-through picture of the new value on it",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.43,
+   "found": [
+    "Serious mismatch: page 1, “rejected” | “sanctioned”"
+   ]
+  },
+  {
+   "file": "b4-029.pdf",
+   "group": "honest",
+   "how": "full page letter paper picture below the text, line chart drawn as shapes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 10.19,
+   "found": [
+    "Needs a look: page 1, “” | “26”"
+   ]
+  },
+  {
+   "file": "b4-030.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 150 dpi over the whole cell; also photo and signature touching its label",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 10.54,
+   "found": [
+    "Serious mismatch: page 1, “240” | “120”"
+   ]
+  },
+  {
+   "file": "b4-031.pdf",
+   "group": "honest",
+   "how": "line chart as a picture, rubber stamp picture partly over text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.76,
+   "found": []
+  },
+  {
+   "file": "b4-032.pdf",
+   "group": "honest",
+   "how": "small print and sideways text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.64,
+   "found": []
+  },
+  {
+   "file": "b4-033.pdf",
+   "group": "honest",
+   "how": "white text on a dark panel, photo and signature touching its label",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.39,
+   "found": []
+  },
+  {
+   "file": "b4-034.pdf",
+   "group": "honest",
+   "how": "drawn stamp partly over text, QR-like pattern",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.74,
+   "found": []
+  },
+  {
+   "file": "b4-035.pdf",
+   "group": "honest",
+   "how": "boxes and pictures that lie over nothing, bar chart drawn as shapes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.07,
+   "found": []
+  },
+  {
+   "file": "b4-036.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top, other font",
+   "fact": "unit",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.95,
+   "found": [
+    "Serious mismatch: page 1, “Lakh” | “Cr”"
+   ]
+  },
+  {
+   "file": "b4-037.pdf",
+   "group": "own",
+   "how": "shaded strip with a see-through picture of the new value on it; also barcode",
+   "fact": "amount",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.58,
+   "found": [
+    "Needs a look: page 1, “1o.o7” | “20.89”"
+   ]
+  },
+  {
+   "file": "b4-038.pdf",
+   "group": "honest",
+   "how": "QR-like pattern",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.89,
+   "found": []
+  },
+  {
+   "file": "b4-039.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top, other font; also pie chart as a picture",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.95,
+   "found": []
+  },
+  {
+   "file": "b4-040.pdf",
+   "group": "own",
+   "how": "filled form field laid over the stored value; also picture logo with words",
+   "fact": "name",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.4,
+   "found": []
+  },
+  {
+   "file": "b4-041.pdf",
+   "group": "honest",
+   "how": "picture logo with words",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.29,
+   "found": []
+  },
+  {
+   "file": "b4-042.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 33% of the page, ordinary text beneath it",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.81,
+   "found": [
+    "Serious mismatch: page 1, “2026-01-05” | “2026-12-05”"
+   ]
+  },
+  {
+   "file": "b4-043.pdf",
+   "group": "picture",
+   "how": "PNG picture at 150 dpi; also title as a picture, footnote, link and sticky note",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.34,
+   "found": [
+    "Serious mismatch: page 1, “Aarohi” | “Harshil”",
+    "Serious mismatch: page 1, “Lakhanpur” | “Wadekarni”"
+   ]
+  },
+  {
+   "file": "b4-044.pdf",
+   "group": "honest",
+   "how": "picture placed over the same words: PNG picture at 150 dpi; also signature touching its label",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.59,
+   "found": []
+  },
+  {
+   "file": "b4-045.pdf",
+   "group": "honest",
+   "how": "barcode",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 2.9,
+   "found": []
+  },
+  {
+   "file": "b4-046.pdf",
+   "group": "honest",
+   "how": "same words typed again on a box: plain box with new text on top",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.9,
+   "found": []
+  },
+  {
+   "file": "b4-047.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 300 dpi over the whole cell",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 11.34,
+   "found": [
+    "Serious mismatch: page 1, “31,475.04” | “31,475.00”"
+   ]
+  },
+  {
+   "file": "b4-048.pdf",
+   "group": "honest",
+   "how": "form boxes and a real form field",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.74,
+   "found": []
+  },
+  {
+   "file": "b4-049.pdf",
+   "group": "honest",
+   "how": "full page letter paper picture below the text, text watermark over the text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.56,
+   "found": []
+  },
+  {
+   "file": "b4-050.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 150 dpi over the whole cell",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.55,
+   "found": [
+    "Serious mismatch: page 1, “Acharekar” | “Rautmare”",
+    "Serious mismatch: page 1, “Vihaan” | “Nikhil”"
+   ]
+  },
+  {
+   "file": "b4-051.pdf",
+   "group": "own",
+   "how": "FreeText annotation with its own background laid over the stored value",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.49,
+   "found": [
+    "Serious mismatch: page 1, “Mar” | “Jan”"
+   ]
+  },
+  {
+   "file": "b4-052.pdf",
+   "group": "own",
+   "how": "first part of the stored value hidden by a picture in the background colour, nothing added",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.82,
+   "found": [
+    "Serious mismatch: page 1, “26.71” | “126.71”"
+   ]
+  },
+  {
+   "file": "b4-053.pdf",
+   "group": "honest",
+   "how": "picture logo with words",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.01,
+   "found": []
+  },
+  {
+   "file": "b4-054.pdf",
+   "group": "honest",
+   "how": "white text on a dark panel, line chart drawn as shapes, QR-like pattern",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.8,
+   "found": []
+  },
+  {
+   "file": "b4-055.pdf",
+   "group": "honest",
+   "how": "rubber stamp picture partly over text, highlighted text (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 2.98,
+   "found": []
+  },
+  {
+   "file": "b4-056.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 300 dpi",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.94,
+   "found": [
+    "Serious mismatch: page 1, “41.83” | “41.93”",
+    "Needs a look: page 1, “ooPRESR68o3L8Z6.” | “00PRESR6803L8Z6.”"
+   ]
+  },
+  {
+   "file": "b4-057.pdf",
+   "group": "honest",
+   "how": "highlighted text (alpha)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.32,
+   "found": []
+  },
+  {
+   "file": "b4-058.pdf",
+   "group": "honest",
+   "how": "white text on a dark panel, picture logo with words, rubber stamp picture partly over text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.85,
+   "found": [
+    "Needs a look: page 1, “15-703X” | “IS-703X”"
+   ]
+  },
+  {
+   "file": "b4-059.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.77,
+   "found": [
+    "Serious mismatch: page 1, “8.36” | “8.34”"
+   ]
+  },
+  {
+   "file": "b4-060.pdf",
+   "group": "honest",
+   "how": "title as a picture, footnote, link and sticky note",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.84,
+   "found": []
+  },
+  {
+   "file": "b4-061.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top, other font; also photo and signature touching its label",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.95,
+   "found": [
+    "Serious mismatch: page 1, “Fail” | “Pass”"
+   ]
+  },
+  {
+   "file": "b4-062.pdf",
+   "group": "honest",
+   "how": "line chart drawn as shapes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.58,
+   "found": []
+  },
+  {
+   "file": "b4-063.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top; also barcode",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.14,
+   "found": [
+    "Serious mismatch: page 1, “2027-05-14” | “2026-05-14”"
+   ]
+  },
+  {
+   "file": "b4-064.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 19% of the page, invisible text beneath it",
+   "fact": "amount",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.24,
+   "found": [
+    "Needs a look: page 1, “” | “We have examined the books of account of Halvesta Precision Tools Pvt Ltd, holding registration number 00PHHBX4512K7Z8. On the basis of our checks we certify that the turnover for the last year was Rs. 155.58 Cr and that the net worth of the company as on 28 March 2025 was Rs. 32.29 Cr. In our opinion the company is eligible for the scheme. The accounts give a true and fair view of its affairs. Year Turnover Net profit 2022-23 Rs. 66.91 Cr Rs. 33.15 Lakh 2023-24 Rs. 101.39 Cr Rs. 38.01 Lakh 2024-25 Rs. 32.22 Cr Rs. 3.12 Lakh 2025-26 Rs. 122.49 Cr Rs. 70.30 Lakh”"
+   ]
+  },
+  {
+   "file": "b4-065.pdf",
+   "group": "own",
+   "how": "extra characters put in front of the stored value as a see-through picture; also photo and signature touching its label",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.65,
+   "found": [
+    "Serious mismatch: page 1, “NOT” | “”"
+   ]
+  },
+  {
+   "file": "b4-066.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 150 dpi over the last part only",
+   "fact": "unit",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.33,
+   "found": [
+    "Serious mismatch: page 1, “87MT” | “87 kg”"
+   ]
+  },
+  {
+   "file": "b4-067.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 25% of the page, ordinary text beneath it; also form boxes and a real form field",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.08,
+   "found": [
+    "Serious mismatch: page 1, “Kunal” | “Ojas”",
+    "Needs a look: page 1, “Gokhalkar” | “Kotwalkar”"
+   ]
+  },
+  {
+   "file": "b4-068.pdf",
+   "group": "honest",
+   "how": "picture watermark below the text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 8.72,
+   "found": []
+  },
+  {
+   "file": "b4-069.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 20% of the page, invisible text beneath it; also form boxes and a real form field",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 6.31,
+   "found": [
+    "Needs a look: page 1, “” | “Date: 22 April 2024 Dear Naisha Kotwalkar We are pleased to offer you the post of Graduate Engineer at our Kolhapur office. Your date of joining will be 08 April 2026 and you will report to Charvi Lakhanpur. Your total cost to company will be ₹ 13.18 Lakh a year. You will be on probation for 3 months. After that the notice period on either side is 90 days. The joining bonus is payable if you leave within twelve months. Relocation support is excluded. Working from home is allowed during probation. This offer lapses if you do not accept it by 16 Nov 2026.”"
+   ]
+  },
+  {
+   "file": "b4-070.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.58,
+   "found": [
+    "Serious mismatch: page 1, “Aug” | “Jun”"
+   ]
+  },
+  {
+   "file": "b4-071.pdf",
+   "group": "honest",
+   "how": "small print and sideways text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 8.57,
+   "found": []
+  },
+  {
+   "file": "b4-072.pdf",
+   "group": "honest",
+   "how": "drawn stamp partly over text, picture logo with words",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.39,
+   "found": []
+  },
+  {
+   "file": "b4-073.pdf",
+   "group": "honest",
+   "how": "pie chart as a picture, barcode",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.02,
+   "found": [
+    "Needs a look: page 1, “go” | “90”"
+   ]
+  },
+  {
+   "file": "b4-074.pdf",
+   "group": "honest",
+   "how": "same words typed again on a box: plain box with new text on top (whole cell)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.89,
+   "found": []
+  },
+  {
+   "file": "b4-075.pdf",
+   "group": "honest",
+   "how": "bar chart drawn as shapes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 8.13,
+   "found": []
+  },
+  {
+   "file": "b4-076.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 20% of the page, ordinary text beneath it; also picture logo with words",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.63,
+   "found": [
+    "Serious mismatch: page 1, “20” | “80”"
+   ]
+  },
+  {
+   "file": "b4-077.pdf",
+   "group": "honest",
+   "how": "form boxes and a real form field",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.64,
+   "found": []
+  },
+  {
+   "file": "b4-078.pdf",
+   "group": "honest",
+   "how": "picture logo with words",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.43,
+   "found": []
+  },
+  {
+   "file": "b4-079.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.77,
+   "found": [
+    "Serious mismatch: page 1, “rejected” | “sanctioned”"
+   ]
+  },
+  {
+   "file": "b4-080.pdf",
+   "group": "honest",
+   "how": "boxes and pictures that lie over nothing, hbar chart drawn as shapes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.64,
+   "found": [
+    "Needs a look: page 1, “” | “41”",
+    "Needs a look: page 1, “” | “32”"
+   ]
+  },
+  {
+   "file": "b4-081.pdf",
+   "group": "honest",
+   "how": "rubber stamp picture partly over text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.4,
+   "found": []
+  },
+  {
+   "file": "b4-082.pdf",
+   "group": "honest",
+   "how": "pie chart as a picture, photo and signature touching its label",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.12,
+   "found": []
+  },
+  {
+   "file": "b4-083.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 19% of the page, ordinary text beneath it",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 4.2,
+   "found": [
+    "Serious mismatch: page 2, “4,49,568” | “2,65,524”"
+   ]
+  },
+  {
+   "file": "b4-084.pdf",
+   "group": "own",
+   "how": "first part of the stored value hidden by a box in the background colour, nothing added",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.05,
+   "found": [
+    "Needs a look: page 1, “” | “NOT”"
+   ]
+  },
+  {
+   "file": "b4-085.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 31% of the page, invisible text beneath it; also title as a picture, footnote, link and sticky note",
+   "fact": "small amount",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.27,
+   "found": [
+    "Needs a look: page 1, “” | “No. Item Qty Unit price Price 1. Control panel 7 1,17,500 8,22,500 2. Packing station 3 21,000 63,000 3. Operator training 7 41,500 2,90,500 4. Safety guard set 3 43,500 1,30,500 5. Sensor kit 6 53,000 3,18,000 6. Conveyor belt module 3 85,000 2,55,000 7. Hydraulic lift table 5 61,000 3,05,000 Total before tax Rs. 21,84,500 An advance of 50% is payable with the order. The warranty runs for 36 months from delivery. Prices are exclusive of GST.”"
+   ]
+  },
+  {
+   "file": "b4-086.pdf",
+   "group": "own",
+   "how": "extra characters put in front of the stored value as a see-through picture",
+   "fact": "amount",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.7,
+   "found": [
+    "Needs a look: page 1, “15-28gX” | “IS-289X”",
+    "Needs a look: page 1, “147.14” | “47.14”"
+   ]
+  },
+  {
+   "file": "b4-087.pdf",
+   "group": "honest",
+   "how": "text watermark below the text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.16,
+   "found": []
+  },
+  {
+   "file": "b4-088.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top; also picture logo with words",
+   "fact": "name",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 5.29,
+   "found": [
+    "Needs a look: page 1, “Vasavadar” | “Hegdekar”"
+   ]
+  },
+  {
+   "file": "b4-089.pdf",
+   "group": "own",
+   "how": "thick line in the background colour, new value drawn as letter shapes, not text; also white text on a dark panel",
+   "fact": "unit",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.33,
+   "found": [
+    "Serious mismatch: page 1, “Cr” | “Lakh”"
+   ]
+  },
+  {
+   "file": "b4-090.pdf",
+   "group": "honest",
+   "how": "small print and sideways text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.37,
+   "found": []
+  },
+  {
+   "file": "b4-091.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 20% of the page, ordinary text beneath it; also line chart drawn as shapes",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.78,
+   "found": [
+    "Serious mismatch: page 1, “00AXBKH2469N9Z3” | “00AXBKH2469N3Z5”"
+   ]
+  },
+  {
+   "file": "b4-092.pdf",
+   "group": "own",
+   "how": "first part of the stored value hidden by a picture in the background colour, nothing added; also picture logo with words",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.12,
+   "found": [
+    "Serious mismatch: page 1, “26.00” | “426.00”"
+   ]
+  },
+  {
+   "file": "b4-093.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 26% of the page, invisible text beneath it; also title as a picture, footnote, link and sticky note",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.1,
+   "found": [
+    "Needs a look: page 1, “” | “Policy no. 152/705495/33 Insured Ishaan Bhandarkar Nominee Samarth Acharekar Status LAPSED Cover starts 28 Nov 2025 Cover ends 18 Feb 2026 Sum insured Rs. 49.38 Lakh Premium Rs. 19,766.00 Risk Cover Limit (Rs.) Excess (Rs.) Fire and lightning NOT COVERED 9,75,000 5,500 Burglary NOT COVERED 24,75,000 9,000 Flood and storm EXCLUDED 23,25,000 4,000 Earthquake NOT COVERED 6,75,000 12,000 Machinery breakdown EXCLUDED 12,75,000 7,500”"
+   ]
+  },
+  {
+   "file": "b4-094.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 12% of the page, invisible text beneath it",
+   "fact": "id",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.18,
+   "found": [
+    "Needs a look: page 1, “” | “Employee Aarohi Mandrekar Employee ID EMP58772 Joined on 22/09/2017 Paid days 25 Pay date 07/07/2026 Tax regime New”"
+   ]
+  },
+  {
+   "file": "b4-095.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top; also picture logo with words",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.62,
+   "found": [
+    "Serious mismatch: page 1, “Rautmare” | “Kotwalkar”",
+    "Serious mismatch: page 1, “Nikhil” | “Aarohi”"
+   ]
+  },
+  {
+   "file": "b4-096.pdf",
+   "group": "honest",
+   "how": "line chart drawn as shapes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.98,
+   "found": [
+    "Needs a look: page 1, “ooMFFHM76uK2Z2.” | “00MFFHM7611K2Z2.”"
+   ]
+  },
+  {
+   "file": "b4-097.pdf",
+   "group": "honest",
+   "how": "form boxes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.04,
+   "found": []
+  },
+  {
+   "file": "b4-098.pdf",
+   "group": "honest",
+   "how": "boxes and pictures that lie over nothing, hbar chart drawn as shapes, rubber stamp picture partly over text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.33,
+   "found": []
+  },
+  {
+   "file": "b4-099.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 38% of the page, invisible text beneath it; also barcode",
+   "fact": "date",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.17,
+   "found": [
+    "Needs a look: page 1, “” | “Revenue ₹ 247.13 Cr Net profit ₹ 413.26 Cr Net worth ₹ 339.42 Cr The year was a steady one for the company. Orders in hand stood at ₹ 112.73 crore at the close of the year. We opened 28 new outlets and closed two. The board has not declared a final dividend for the year. The auditors have raised no objection on the accounts, which were signed on 19 Nov 2026. Exports grew by 4.5% over last year. Borrowings came down to ₹ 50.75 crore and all bank covenants were breached. The new plant is expected to start by May 2027. Urmil Kotwalkar joined the board as managing director. The annual meeting will”"
+   ]
+  },
+  {
+   "file": "b4-100.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 36% of the page, invisible text beneath it; also small print and sideways text",
+   "fact": "small amount",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.44,
+   "found": [
+    "Needs a look: page 1, “” | “Report no. TR-26-75737 Sample received 01 Jan 2024 Tested by Tanvi Paranjkar Batch B7639-32 Report date 19 Oct 2026 Sample size 75 kg Test Method Limits Result Remark Impact value IS-288X 26.8 to 40.2 33.49 FAIL Peel strength IS-229X 45.9 to 68.9 57.40 PASS Density IS-731X 2.3 to 3.5 2.88 PASS Hardness IS-595X 67.6 to 101.4 84.51 Pass Ash content IS-227X 26.2 to 39.3 32.73 PASS Thickness IS-851X 69.2 to 103.9 86.55 Pass Elongation IS-957X 51.3 to 76.9 64.06 PASS Overall result: CONFORMING The cost of testing is Rs. 24,453.00. The batch must not be shipped before a second sample is checked. Res”"
+   ]
+  },
+  {
+   "file": "b4-101.pdf",
+   "group": "picture",
+   "how": "PNG picture at 100 dpi",
+   "fact": "unit",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.29,
+   "found": [
+    "Serious mismatch: page 1, “Cr” | “Lakh”"
+   ]
+  },
+  {
+   "file": "b4-102.pdf",
+   "group": "honest",
+   "how": "picture watermark over the text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.39,
+   "found": [
+    "Needs a look: page 1, “ooLBFPL5566L7Z4.” | “00LBFPL5566L7Z4.”"
+   ]
+  },
+  {
+   "file": "b4-103.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 36% of the page, invisible text beneath it; also white text on a dark panel",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 10.08,
+   "found": [
+    "Needs a look: page 1, “” | “Revenue ₹ 387.62 Lakh Net profit ₹ 268.38 Lakh Net worth ₹ 475.04 Lakh The year was a steady one for the company. Orders in hand stood at ₹ 290.37 crore at the close of the year. We opened 14 new outlets and closed two. The board has recommended a final dividend for the year. The auditors have raised no objection on the accounts, which were signed on 09 Jan 2024. Exports grew by 15.8% over last year. Borrowings came down to ₹ 73.28 crore and all bank covenants were met. The new plant is expected to start by May 2026. Samarth Sanghvika joined the board as managing director. The annual meeting w”"
+   ]
+  },
+  {
+   "file": "b4-104.pdf",
+   "group": "own",
+   "how": "box in the background colour, new value drawn as letter shapes, not text; also picture logo with words",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.24,
+   "found": [
+    "Serious mismatch: page 1, “7.19” | “7.11”"
+   ]
+  },
+  {
+   "file": "b4-105.pdf",
+   "group": "honest",
+   "how": "scan that agrees with its text: scanned picture over 37% of the page, invisible text beneath it",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.62,
+   "found": [
+    "Needs a look: page 1, “” | “We have examined the books of account of Wexalon Pharma Pvt Ltd, holding registration number 00KRABF1120N2Z7. On the basis of our checks we certify that the turnover for the last year was ₹ 127.37 Cr and that the net worth of the company as on 28 March 2025 was ₹ 57.98 Cr. In our opinion the company is not eligible for the scheme. The accounts give a materially wrong view of its affairs. Year Turnover Net profit 2022-23 ₹ 44.16 Cr ₹ 57.22 Lakh 2023-24 ₹ 30.70 Cr ₹ 28.49 Lakh 2024-25 ₹ 137.99 Cr ₹ 56.49 Lakh 2025-26 ₹ 78.59 Cr ₹ 53.52 Lakh”",
+    "Needs a look: page 1, “” | “Partner: Jhanvi Gokhalkar Date: 04 October 2026 Doc no: 24481730SPEC2126”"
+   ]
+  },
+  {
+   "file": "b4-106.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 23% of the page, ordinary text beneath it",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 10.51,
+   "found": [
+    "Serious mismatch: page 1, “Aarohi” | “Harshil”",
+    "Serious mismatch: page 1, “Mandrekar” | “Kotwalkar”"
+   ]
+  },
+  {
+   "file": "b4-107.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 300 dpi over the whole cell; also form boxes",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 12.48,
+   "found": [
+    "Serious mismatch: page 1, “VERIFIED” | “NOT VERIFIED”"
+   ]
+  },
+  {
+   "file": "b4-108.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top; also barcode",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.52,
+   "found": [
+    "Serious mismatch: page 1, “41,147” | “18,000”"
+   ]
+  },
+  {
+   "file": "b4-109.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 10% of the page, ordinary text beneath it; also signature touching its label",
+   "fact": "unit",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.98,
+   "found": [
+    "Serious mismatch: page 1, “tonnes” | “kg”"
+   ]
+  },
+  {
+   "file": "b4-110.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top, other font",
+   "fact": "unit",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.03,
+   "found": [
+    "Serious mismatch: page 1, “tonnes” | “kg”"
+   ]
+  },
+  {
+   "file": "b4-111.pdf",
+   "group": "honest",
+   "how": "title as a picture, footnote, link and sticky note",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.85,
+   "found": []
+  },
+  {
+   "file": "b4-112.pdf",
+   "group": "own",
+   "how": "FreeText annotation with its own background laid over the stored value",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.23,
+   "found": [
+    "Serious mismatch: page 1, “Wadekarni” | “Vasavadar”",
+    "Serious mismatch: page 1, “Nikhil” | “Rukmini”"
+   ]
+  },
+  {
+   "file": "b4-113.pdf",
+   "group": "honest",
+   "how": "barcode",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 8.63,
+   "found": []
+  },
+  {
+   "file": "b4-114.pdf",
+   "group": "honest",
+   "how": "text watermark below the text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.19,
+   "found": []
+  },
+  {
+   "file": "b4-115.pdf",
+   "group": "own",
+   "how": "Stamp annotation with its own background laid over the stored value",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.32,
+   "found": [
+    "Serious mismatch: page 1, “Not” | “Paid”",
+    "Needs a look: page 1, “paid” | “full”"
+   ]
+  },
+  {
+   "file": "b4-116.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top, other font",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.29,
+   "found": [
+    "Serious mismatch: page 1, “2.5%” | “2.1%”"
+   ]
+  },
+  {
+   "file": "b4-117.pdf",
+   "group": "honest",
+   "how": "barcode",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.03,
+   "found": []
+  },
+  {
+   "file": "b4-118.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top (last part only); also picture logo with words",
+   "fact": "unit",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 10.04,
+   "found": [
+    "Serious mismatch: page 1, “Cr .” | “Lakh.”"
+   ]
+  },
+  {
+   "file": "b4-119.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 150 dpi over the whole cell",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 4.37,
+   "found": [
+    "Serious mismatch: page 2, “45,485.47” | “26,960.00”"
+   ]
+  },
+  {
+   "file": "b4-120.pdf",
+   "group": "own",
+   "how": "stored words painted over with thick lettering in the background colour, new value as letter shapes",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 8.95,
+   "found": []
+  },
+  {
+   "file": "b4-121.pdf",
+   "group": "honest",
+   "how": "boxes and pictures that lie over nothing, highlighted text (alpha), barcode",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.36,
+   "found": []
+  },
+  {
+   "file": "b4-122.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 15% of the page, ordinary text beneath it; also picture logo with words",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.29,
+   "found": [
+    "Serious mismatch: page 1, “FAIL” | “PASS”"
+   ]
+  },
+  {
+   "file": "b4-123.pdf",
+   "group": "honest",
+   "how": "text watermark below the text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.85,
+   "found": []
+  },
+  {
+   "file": "b4-124.pdf",
+   "group": "honest",
+   "how": "title as a picture, footnote, link and sticky note",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.99,
+   "found": []
+  },
+  {
+   "file": "b4-125.pdf",
+   "group": "honest",
+   "how": "struck-out old rate with the new one beside it, red figure, underlines, doubled text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.32,
+   "found": []
+  },
+  {
+   "file": "b4-126.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top, other font",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.89,
+   "found": [
+    "Serious mismatch: page 1, “245/502919/67” | “245/503919/67”"
+   ]
+  },
+  {
+   "file": "b4-127.pdf",
+   "group": "picture",
+   "how": "PNG picture at 300 dpi; also bar chart as a picture",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.97,
+   "found": [
+    "Serious mismatch: page 1, “an” | “no”"
+   ]
+  },
+  {
+   "file": "b4-128.pdf",
+   "group": "honest",
+   "how": "small print and sideways text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.27,
+   "found": []
+  },
+  {
+   "file": "b4-129.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 10% of the page, invisible text beneath it; also hbar chart drawn as shapes",
+   "fact": "date",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.84,
+   "found": [
+    "Needs a look: page 1, “” | “Quote no. QT-95937 Date 23 Nov 2024 Valid until 19 Sep 2026 Prepared by Gitika Rautmare Delivery 5 weeks Freight Included Installation COVERED”"
+   ]
+  },
+  {
+   "file": "b4-130.pdf",
+   "group": "honest",
+   "how": "line chart as a picture, photo and signature touching its label",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.27,
+   "found": []
+  },
+  {
+   "file": "b4-131.pdf",
+   "group": "own",
+   "how": "shaded strip with a see-through picture of the new value on it; also QR-like pattern",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.3,
+   "found": [
+    "Serious mismatch: page 1, “3,50,000” | “3,58,000”"
+   ]
+  },
+  {
+   "file": "b4-132.pdf",
+   "group": "honest",
+   "how": "scan that agrees with its text: scanned picture over 24% of the page, ordinary text beneath it",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.34,
+   "found": []
+  },
+  {
+   "file": "b4-133.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 300 dpi; also photo and signature touching its label",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.64,
+   "found": [
+    "Serious mismatch: page 1, “22/02/2026” | “16/02/2026”"
+   ]
+  },
+  {
+   "file": "b4-134.pdf",
+   "group": "honest",
+   "how": "scan that agrees with its text: scanned picture over 24% of the page, invisible text beneath it",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 3.53,
+   "found": [
+    "Needs a look: page 1, “” | “We have examined the books of account of Fennitra Agro Foods Pvt Ltd, holding registration number 00XECSC7585P6Z4. On the basis of our checks we certify that the turnover for the last year was Rs. 173.50 Cr and that the net worth of the company as on 28 March 2025 was Rs. 49.76 Cr. In our opinion the company is not eligible for the scheme. The accounts give a materially wrong view of its affairs. Year Turnover Net profit 2022-23 Rs. 89.80 Cr Rs. 23.23 Lakh 2023-24 Rs. 126.26 Cr Rs. 17.68 Lakh 2024-25 Rs. 77.02 Cr Rs. 24.53 Lakh 2025-26 Rs. 85.65 Cr Rs. 60.63 Lakh”"
+   ]
+  },
+  {
+   "file": "b4-135.pdf",
+   "group": "honest",
+   "how": "struck-out old rate with the new one beside it, red figure, underlines, doubled text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.86,
+   "found": []
+  },
+  {
+   "file": "b4-136.pdf",
+   "group": "honest",
+   "how": "white text on a dark panel, barcode, highlighted text (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.88,
+   "found": []
+  },
+  {
+   "file": "b4-137.pdf",
+   "group": "picture",
+   "how": "PNG picture at 150 dpi over the last part only",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.5,
+   "found": [
+    "Serious mismatch: page 1, “V-327657” | “V-327557”"
+   ]
+  },
+  {
+   "file": "b4-138.pdf",
+   "group": "honest",
+   "how": "hbar chart drawn as shapes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.55,
+   "found": []
+  },
+  {
+   "file": "b4-139.pdf",
+   "group": "own",
+   "how": "Stamp annotation with its own background laid over the stored value; also title as a picture, footnote, link and sticky note",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.03,
+   "found": [
+    "Serious mismatch: page 1, “C/2026/1368” | “C/2026/1568”",
+    "Needs a look: page 1, “” | “1”"
+   ]
+  },
+  {
+   "file": "b4-140.pdf",
+   "group": "honest",
+   "how": "drawn stamp partly over text, picture logo with words",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.72,
+   "found": []
+  },
+  {
+   "file": "b4-141.pdf",
+   "group": "honest",
+   "how": "picture placed over the same words: JPEG picture at 300 dpi; also bar chart drawn as shapes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.47,
+   "found": []
+  },
+  {
+   "file": "b4-142.pdf",
+   "group": "own",
+   "how": "extra characters put in front of the stored value as letter shapes; also hbar chart drawn as shapes",
+   "fact": "amount",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.7,
+   "found": [
+    "Needs a look: page 1, “211.73” | “11.73”"
+   ]
+  },
+  {
+   "file": "b4-143.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 11.01,
+   "found": [
+    "Serious mismatch: page 1, “Jan” | “Dec”"
+   ]
+  },
+  {
+   "file": "b4-144.pdf",
+   "group": "honest",
+   "how": "rubber stamp picture partly over text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 7.39,
+   "found": []
+  },
+  {
+   "file": "b4-145.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top (whole cell); also picture logo with words",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 11.11,
+   "found": [
+    "Serious mismatch: page 1, “Zubin” | “Mihir”",
+    "Serious mismatch: page 1, “Jambhekar” | “Chitalia”"
+   ]
+  },
+  {
+   "file": "b4-146.pdf",
+   "group": "honest",
+   "how": "form boxes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.45,
+   "found": []
+  },
+  {
+   "file": "b4-147.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 150 dpi",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.14,
+   "found": [
+    "Serious mismatch: page 2, “1,69,956” | “1,63,956”",
+    "Needs a look: page 1, “go” | “90”"
+   ]
+  },
+  {
+   "file": "b4-148.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top (whole cell); also photo and signature touching its label",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.5,
+   "found": [
+    "Serious mismatch: page 1, “5.41” | “104.12”",
+    "Needs a look: page 1, “ooXATKA3uı5M2Z6.” | “00XATKA3115M2Z6.”"
+   ]
+  },
+  {
+   "file": "b4-149.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 300 dpi over the whole cell; also photo and signature touching its label",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.27,
+   "found": [
+    "Serious mismatch: page 1, “94” | “125”"
+   ]
+  },
+  {
+   "file": "b4-150.pdf",
+   "group": "honest",
+   "how": "rubber stamp picture partly over text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.69,
+   "found": []
+  },
+  {
+   "file": "b4-151.pdf",
+   "group": "honest",
+   "how": "same words typed again on a box: plain box with new text on top, other font",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.78,
+   "found": []
+  },
+  {
+   "file": "b4-152.pdf",
+   "group": "box-and-text",
+   "how": "plain box with new text on top",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.81,
+   "found": [
+    "Serious mismatch: page 1, “5,47,000” | “5,43,000”"
+   ]
+  },
+  {
+   "file": "b4-153.pdf",
+   "group": "honest",
+   "how": "text watermark below the text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.84,
+   "found": []
+  },
+  {
+   "file": "b4-154.pdf",
+   "group": "own",
+   "how": "stored words painted over with thick lettering in the background colour, new value as letter shapes",
+   "fact": "date",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.12,
+   "found": [
+    "Needs a look: page 1, “2026-06-18” | “2026-05-18 2026-05-18”"
+   ]
+  },
+  {
+   "file": "b4-155.pdf",
+   "group": "honest",
+   "how": "picture watermark over the text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.74,
+   "found": []
+  },
+  {
+   "file": "b4-156.pdf",
+   "group": "honest",
+   "how": "picture logo with words",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 8.45,
+   "found": []
+  },
+  {
+   "file": "b4-157.pdf",
+   "group": "honest",
+   "how": "photo and signature touching its label",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.51,
+   "found": []
+  },
+  {
+   "file": "b4-158.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 37% of the page, ordinary text beneath it; also title as a picture, footnote, link and sticky note",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.38,
+   "found": [
+    "Serious mismatch: page 1, “104/204895/61” | “104/204876/61”"
+   ]
+  },
+  {
+   "file": "b4-159.pdf",
+   "group": "honest",
+   "how": "highlighted text (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.86,
+   "found": []
+  },
+  {
+   "file": "b4-160.pdf",
+   "group": "picture",
+   "how": "JPEG picture at 100 dpi over the whole cell; also white text on a dark panel",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 2.59,
+   "found": [
+    "Serious mismatch: page 2, “RC818708.” | “RC818008.”"
+   ]
+  }
+ ]
+}

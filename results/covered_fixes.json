@@ -1,0 +1,5142 @@
+{
+ "whole page": {
+  "changed": {
+   "all": [
+    57,
+    59,
+    60
+   ],
+   "picture": [
+    12,
+    12,
+    12
+   ],
+   "fact: id": [
+    22,
+    23,
+    23
+   ],
+   "fact: name": [
+    7,
+    7,
+    8
+   ],
+   "fact: date": [
+    3,
+    3,
+    3
+   ],
+   "fact: amount": [
+    21,
+    22,
+    22
+   ],
+   "part-scan": [
+    12,
+    12,
+    12
+   ],
+   "fact: meaning": [
+    2,
+    2,
+    2
+   ],
+   "box and text": [
+    11,
+    12,
+    12
+   ],
+   "fact: unit": [
+    2,
+    2,
+    2
+   ],
+   "stamp note": [
+    10,
+    11,
+    12
+   ],
+   "letter map": [
+    12,
+    12,
+    12
+   ]
+  },
+  "honest": {
+   "all": [
+    0,
+    8,
+    126
+   ],
+   "plain": [
+    0,
+    0,
+    6
+   ],
+   "picture logo": [
+    0,
+    0,
+    6
+   ],
+   "picture chart": [
+    0,
+    0,
+    6
+   ],
+   "drawn chart": [
+    0,
+    1,
+    6
+   ],
+   "picture stamp on text": [
+    0,
+    1,
+    6
+   ],
+   "drawn stamp on text": [
+    0,
+    3,
+    6
+   ],
+   "watermark below": [
+    0,
+    0,
+    6
+   ],
+   "picture watermark": [
+    0,
+    2,
+    6
+   ],
+   "highlighter": [
+    0,
+    0,
+    6
+   ],
+   "signature": [
+    0,
+    0,
+    6
+   ],
+   "sideways text": [
+    0,
+    0,
+    6
+   ],
+   "patch with the same words": [
+    0,
+    0,
+    6
+   ],
+   "empty box": [
+    0,
+    0,
+    6
+   ],
+   "pattern": [
+    0,
+    0,
+    6
+   ],
+   "photo": [
+    0,
+    0,
+    6
+   ],
+   "level stamp on text": [
+    0,
+    1,
+    6
+   ],
+   "symbols and Hindi": [
+    0,
+    0,
+    6
+   ],
+   "small and light print": [
+    0,
+    0,
+    6
+   ],
+   "letterhead picture": [
+    0,
+    0,
+    6
+   ],
+   "two columns": [
+    0,
+    0,
+    6
+   ],
+   "lines through text": [
+    0,
+    0,
+    6
+   ]
+  },
+  "files": [
+   {
+    "file": "picture-701.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 9.72,
+    "found": [
+     "Serious mismatch: page 1, “SP144311” | “SP544311”"
+    ]
+   },
+   {
+    "file": "picture-702.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 9.62,
+    "found": [
+     "Serious mismatch: page 1, “SP908362” | “SP908062”"
+    ]
+   },
+   {
+    "file": "picture-703.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.7,
+    "found": [
+     "Serious mismatch: page 1, “SP981885” | “SP980885”"
+    ]
+   },
+   {
+    "file": "picture-704.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 8.16,
+    "found": [
+     "Serious mismatch: page 1, “Pallavi” | “Tarang”"
+    ]
+   },
+   {
+    "file": "picture-705.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.88,
+    "found": [
+     "Serious mismatch: page 1, “SP377711” | “SP377781”"
+    ]
+   },
+   {
+    "file": "picture-706.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.4,
+    "found": [
+     "Serious mismatch: page 1, “SP069593” | “SP064593”"
+    ]
+   },
+   {
+    "file": "picture-707.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "date",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.83,
+    "found": [
+     "Serious mismatch: page 1, “28/08/2029” | “28/08/2026”"
+    ]
+   },
+   {
+    "file": "picture-708.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.93,
+    "found": [
+     "Serious mismatch: page 1, “Madhur” | “Vaibhav”"
+    ]
+   },
+   {
+    "file": "picture-709.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.53,
+    "found": [
+     "Serious mismatch: page 1, “28.80” | “16.42”"
+    ]
+   },
+   {
+    "file": "picture-710.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 5.39,
+    "found": [
+     "Serious mismatch: page 1, “12,345.00” | “51,924.00”"
+    ]
+   },
+   {
+    "file": "picture-711.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.84,
+    "found": [
+     "Serious mismatch: page 1, “SP306033” | “SP206033”"
+    ]
+   },
+   {
+    "file": "picture-712.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "date",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 8.22,
+    "found": [
+     "Serious mismatch: page 1, “2022” | “2023”"
+    ]
+   },
+   {
+    "file": "part-scan-1701.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.11,
+    "found": [
+     "Serious mismatch: page 1, “SP478649” | “SP478642”"
+    ]
+   },
+   {
+    "file": "part-scan-1702.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.1,
+    "found": [
+     "Serious mismatch: page 1, “Yamini” | “Devrat”"
+    ]
+   },
+   {
+    "file": "part-scan-1703.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.0,
+    "found": [
+     "Serious mismatch: page 1, “12,59,17,815.00” | “65,79,842.00”"
+    ]
+   },
+   {
+    "file": "part-scan-1704.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.97,
+    "found": [
+     "Serious mismatch: page 1, “2,38,40,401.00” | “69,32,804.00”"
+    ]
+   },
+   {
+    "file": "part-scan-1705.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "date",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.91,
+    "found": [
+     "Serious mismatch: page 1, “08/05/2028” | “08/05/2026”"
+    ]
+   },
+   {
+    "file": "part-scan-1706.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "meaning",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.36,
+    "found": [
+     "Serious mismatch: page 1, “rejected” | “approved”"
+    ]
+   },
+   {
+    "file": "part-scan-1707.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "meaning",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.24,
+    "found": [
+     "Serious mismatch: page 1, “rejected” | “approved”"
+    ]
+   },
+   {
+    "file": "part-scan-1708.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.56,
+    "found": [
+     "Serious mismatch: page 1, “24.02” | “71.96”"
+    ]
+   },
+   {
+    "file": "part-scan-1709.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.22,
+    "found": [
+     "Serious mismatch: page 1, “SP664462” | “SP664412”"
+    ]
+   },
+   {
+    "file": "part-scan-1710.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.28,
+    "found": [
+     "Serious mismatch: page 1, “SP497719” | “SP497789”"
+    ]
+   },
+   {
+    "file": "part-scan-1711.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.89,
+    "found": [
+     "Serious mismatch: page 1, “SP816620” | “SP416620”"
+    ]
+   },
+   {
+    "file": "part-scan-1712.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.13,
+    "found": [
+     "Serious mismatch: page 1, “SP124060” | “SP124050”"
+    ]
+   },
+   {
+    "file": "box-and-text-2701.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.98,
+    "found": [
+     "Serious mismatch: page 1, “11,07,805.00” | “11,07,807.00”"
+    ]
+   },
+   {
+    "file": "box-and-text-2702.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "id",
+    "changed": true,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 6.07,
+    "found": [
+     "Needs a look: page 1, “SP231919” | “SP234919”"
+    ]
+   },
+   {
+    "file": "box-and-text-2703.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.68,
+    "found": [
+     "Serious mismatch: page 1, “78.90” | “78.00”"
+    ]
+   },
+   {
+    "file": "box-and-text-2704.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.7,
+    "found": [
+     "Serious mismatch: page 1, “Kaveri” | “Malhar”"
+    ]
+   },
+   {
+    "file": "box-and-text-2705.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "unit",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.84,
+    "found": [
+     "Serious mismatch: page 1, “Lakh” | “Crore”"
+    ]
+   },
+   {
+    "file": "box-and-text-2706.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.36,
+    "found": [
+     "Serious mismatch: page 1, “Utsav” | “Rudra”"
+    ]
+   },
+   {
+    "file": "box-and-text-2707.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.3,
+    "found": [
+     "Serious mismatch: page 1, “43,51,113.01” | “43,51,113.00”"
+    ]
+   },
+   {
+    "file": "box-and-text-2708.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.8,
+    "found": [
+     "Serious mismatch: page 1, “Madhur” | “Ojas”"
+    ]
+   },
+   {
+    "file": "box-and-text-2709.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.14,
+    "found": [
+     "Serious mismatch: page 1, “7,14,91,279.00” | “81,42,074.00”"
+    ]
+   },
+   {
+    "file": "box-and-text-2710.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.19,
+    "found": [
+     "Serious mismatch: page 1, “SP540654” | “SP640654”"
+    ]
+   },
+   {
+    "file": "box-and-text-2711.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.3,
+    "found": [
+     "Serious mismatch: page 1, “19,16,919.00” | “10,29,663.00”"
+    ]
+   },
+   {
+    "file": "box-and-text-2712.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.92,
+    "found": [
+     "Serious mismatch: page 1, “3,82,19,779.00” | “22,48,934.00”"
+    ]
+   },
+   {
+    "file": "stamp-note-3701.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.46,
+    "found": [
+     "Serious mismatch: page 1, “SP303466” | “SP309466”"
+    ]
+   },
+   {
+    "file": "stamp-note-3702.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "amount",
+    "changed": true,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 7.02,
+    "found": [
+     "Needs a look: page 1, “446.31” | “80.06”"
+    ]
+   },
+   {
+    "file": "stamp-note-3703.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.28,
+    "found": [
+     "Serious mismatch: page 1, “Triveni” | “Tarang”"
+    ]
+   },
+   {
+    "file": "stamp-note-3704.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.0,
+    "found": [
+     "Serious mismatch: page 1, “SP279836” | “SP279833”"
+    ]
+   },
+   {
+    "file": "stamp-note-3705.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.16,
+    "found": [
+     "Serious mismatch: page 1, “SP645371” | “SP635371”"
+    ]
+   },
+   {
+    "file": "stamp-note-3706.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "unit",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 8.22,
+    "found": [
+     "Serious mismatch: page 1, “Lakh” | “Crore”"
+    ]
+   },
+   {
+    "file": "stamp-note-3707.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.33,
+    "found": [
+     "Serious mismatch: page 1, “17,22,005.20” | “17,22,005.00”"
+    ]
+   },
+   {
+    "file": "stamp-note-3708.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.89,
+    "found": [
+     "Serious mismatch: page 1, “86,12,314.02” | “86,12,314.00”"
+    ]
+   },
+   {
+    "file": "stamp-note-3709.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.51,
+    "found": [
+     "Serious mismatch: page 1, “VP568887” | “SP568887”"
+    ]
+   },
+   {
+    "file": "stamp-note-3710.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.26,
+    "found": [
+     "Serious mismatch: page 1, “42.53” | “42.56”"
+    ]
+   },
+   {
+    "file": "stamp-note-3711.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "name",
+    "changed": true,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 6.79,
+    "found": []
+   },
+   {
+    "file": "stamp-note-3712.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.89,
+    "found": [
+     "Serious mismatch: page 1, “9,07,528.00” | “9,09,528.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4701.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.71,
+    "found": [
+     "Serious mismatch: page 1, “34,28,705.80” | “34,28,705.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4702.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.17,
+    "found": [
+     "Serious mismatch: page 1, “57,48,067.00” | “57,18,067.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4703.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.73,
+    "found": [
+     "Serious mismatch: page 1, “81,15,552.00” | “81,14,552.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4704.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.55,
+    "found": [
+     "Serious mismatch: page 1, “SP643027” | “SP653027”"
+    ]
+   },
+   {
+    "file": "letter-map-4705.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.0,
+    "found": [
+     "Serious mismatch: page 1, “70,19,329.00” | “70,19,328.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4706.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 5.89,
+    "found": [
+     "Serious mismatch: page 1, “19,52,280.01” | “19,52,280.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4707.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 8.06,
+    "found": [
+     "Serious mismatch: page 1, “IP298797” | “SP298797”"
+    ]
+   },
+   {
+    "file": "letter-map-4708.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.26,
+    "found": [
+     "Serious mismatch: page 1, “68,10,693.03” | “68,10,693.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4709.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 8.12,
+    "found": [
+     "Serious mismatch: page 1, “SP943632” | “SP443632”"
+    ]
+   },
+   {
+    "file": "letter-map-4710.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.94,
+    "found": [
+     "Serious mismatch: page 1, “SP018911” | “SP018811”"
+    ]
+   },
+   {
+    "file": "letter-map-4711.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.61,
+    "found": [
+     "Serious mismatch: page 1, “SV142441” | “SP142441”"
+    ]
+   },
+   {
+    "file": "letter-map-4712.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 7.23,
+    "found": [
+     "Serious mismatch: page 1, “SP507236” | “SP557236”"
+    ]
+   },
+   {
+    "file": "plain-701.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.02,
+    "found": []
+   },
+   {
+    "file": "plain-702.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.69,
+    "found": []
+   },
+   {
+    "file": "plain-703.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.71,
+    "found": []
+   },
+   {
+    "file": "plain-704.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.56,
+    "found": []
+   },
+   {
+    "file": "plain-705.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.01,
+    "found": []
+   },
+   {
+    "file": "plain-706.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.03,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1701.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.57,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1702.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.4,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1703.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.71,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1704.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.75,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1705.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.09,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1706.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 6.37,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2701.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.72,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2702.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.18,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2703.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.41,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2704.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.77,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2705.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.3,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2706.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.62,
+    "found": []
+   },
+   {
+    "file": "drawn-chart-3701.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.29,
+    "found": []
+   },
+   {
+    "file": "drawn-chart-3702.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.33,
+    "found": []
+   },
+   {
+    "file": "drawn-chart-3703.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.95,
+    "found": []
+   },
+   {
+    "file": "drawn-chart-3704.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.01,
+    "found": []
+   },
+   {
+    "file": "drawn-chart-3705.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.2,
+    "found": []
+   },
+   {
+    "file": "drawn-chart-3706.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 7.64,
+    "found": [
+     "Needs a look: page 1, “” | “33.0”"
+    ]
+   },
+   {
+    "file": "picture-stamp-on-text-4701.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 6.31,
+    "found": []
+   },
+   {
+    "file": "picture-stamp-on-text-4702.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.2,
+    "found": []
+   },
+   {
+    "file": "picture-stamp-on-text-4703.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 6.7,
+    "found": [
+     "Needs a look: page 1, “issueR” | “issue: 11”"
+    ]
+   },
+   {
+    "file": "picture-stamp-on-text-4704.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.4,
+    "found": []
+   },
+   {
+    "file": "picture-stamp-on-text-4705.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 6.68,
+    "found": []
+   },
+   {
+    "file": "picture-stamp-on-text-4706.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.48,
+    "found": []
+   },
+   {
+    "file": "drawn-stamp-on-text-5701.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 6.9,
+    "found": []
+   },
+   {
+    "file": "drawn-stamp-on-text-5702.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.51,
+    "found": []
+   },
+   {
+    "file": "drawn-stamp-on-text-5703.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 6.53,
+    "found": [
+     "Needs a look: page 1, “SP15133FIV” | “SP151331”"
+    ]
+   },
+   {
+    "file": "drawn-stamp-on-text-5704.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 7.2,
+    "found": [
+     "Needs a look: page 1, “” | “Date of issue: 28/03/2024”"
+    ]
+   },
+   {
+    "file": "drawn-stamp-on-text-5705.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.19,
+    "found": []
+   },
+   {
+    "file": "drawn-stamp-on-text-5706.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 6.75,
+    "found": [
+     "Needs a look: page 1, “” | “Limit granted for the year: Rs. 38.91 Crore”"
+    ]
+   },
+   {
+    "file": "watermark-below-6701.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.36,
+    "found": []
+   },
+   {
+    "file": "watermark-below-6702.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.03,
+    "found": []
+   },
+   {
+    "file": "watermark-below-6703.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 6.63,
+    "found": []
+   },
+   {
+    "file": "watermark-below-6704.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.21,
+    "found": []
+   },
+   {
+    "file": "watermark-below-6705.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 6.43,
+    "found": []
+   },
+   {
+    "file": "watermark-below-6706.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.46,
+    "found": []
+   },
+   {
+    "file": "picture-watermark-7701.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.84,
+    "found": []
+   },
+   {
+    "file": "picture-watermark-7702.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 6.3,
+    "found": [
+     "Needs a look: page 1, “” | “Limit granted for the year: Rs. 42.52 Lakh”"
+    ]
+   },
+   {
+    "file": "picture-watermark-7703.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.15,
+    "found": []
+   },
+   {
+    "file": "picture-watermark-7704.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 7.11,
+    "found": [
+     "Needs a look: page 1, “” | “Rs. 87.21 Crore”"
+    ]
+   },
+   {
+    "file": "picture-watermark-7705.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.73,
+    "found": []
+   },
+   {
+    "file": "picture-watermark-7706.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.99,
+    "found": []
+   },
+   {
+    "file": "highlighter-8701.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.02,
+    "found": []
+   },
+   {
+    "file": "highlighter-8702.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.27,
+    "found": []
+   },
+   {
+    "file": "highlighter-8703.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.31,
+    "found": []
+   },
+   {
+    "file": "highlighter-8704.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.57,
+    "found": []
+   },
+   {
+    "file": "highlighter-8705.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.2,
+    "found": []
+   },
+   {
+    "file": "highlighter-8706.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.15,
+    "found": []
+   },
+   {
+    "file": "signature-9701.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.37,
+    "found": []
+   },
+   {
+    "file": "signature-9702.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.83,
+    "found": []
+   },
+   {
+    "file": "signature-9703.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.57,
+    "found": []
+   },
+   {
+    "file": "signature-9704.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.79,
+    "found": []
+   },
+   {
+    "file": "signature-9705.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.39,
+    "found": []
+   },
+   {
+    "file": "signature-9706.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.57,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10701.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.4,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10702.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.39,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10703.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.77,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10704.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.17,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10705.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.58,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10706.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.66,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11701.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.93,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11702.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.9,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11703.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.47,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11704.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.49,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11705.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.38,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11706.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.25,
+    "found": []
+   },
+   {
+    "file": "empty-box-12701.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.0,
+    "found": []
+   },
+   {
+    "file": "empty-box-12702.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.86,
+    "found": []
+   },
+   {
+    "file": "empty-box-12703.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.07,
+    "found": []
+   },
+   {
+    "file": "empty-box-12704.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.47,
+    "found": []
+   },
+   {
+    "file": "empty-box-12705.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.4,
+    "found": []
+   },
+   {
+    "file": "empty-box-12706.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.44,
+    "found": []
+   },
+   {
+    "file": "pattern-13701.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.98,
+    "found": []
+   },
+   {
+    "file": "pattern-13702.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.59,
+    "found": []
+   },
+   {
+    "file": "pattern-13703.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.93,
+    "found": []
+   },
+   {
+    "file": "pattern-13704.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.16,
+    "found": []
+   },
+   {
+    "file": "pattern-13705.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.81,
+    "found": []
+   },
+   {
+    "file": "pattern-13706.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.57,
+    "found": []
+   },
+   {
+    "file": "photo-14701.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.04,
+    "found": []
+   },
+   {
+    "file": "photo-14702.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.62,
+    "found": []
+   },
+   {
+    "file": "photo-14703.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.04,
+    "found": []
+   },
+   {
+    "file": "photo-14704.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.64,
+    "found": []
+   },
+   {
+    "file": "photo-14705.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.17,
+    "found": []
+   },
+   {
+    "file": "photo-14706.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.03,
+    "found": []
+   },
+   {
+    "file": "level-stamp-on-text-15701.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.66,
+    "found": []
+   },
+   {
+    "file": "level-stamp-on-text-15702.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 6.79,
+    "found": []
+   },
+   {
+    "file": "level-stamp-on-text-15703.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 7.59,
+    "found": [
+     "Needs a look: page 1, “sP724 PLICA TE” | “SP724170 DUPLICATE”"
+    ]
+   },
+   {
+    "file": "level-stamp-on-text-15704.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.57,
+    "found": []
+   },
+   {
+    "file": "level-stamp-on-text-15705.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 6.32,
+    "found": []
+   },
+   {
+    "file": "level-stamp-on-text-15706.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 6.08,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16701.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 8.02,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16702.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.8,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16703.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.13,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16704.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.53,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16705.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.59,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16706.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.07,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17701.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.61,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17702.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.47,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17703.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.63,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17704.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.2,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17705.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.93,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17706.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.4,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18701.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.95,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18702.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.64,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18703.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.08,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18704.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.23,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18705.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.62,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18706.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.31,
+    "found": []
+   },
+   {
+    "file": "two-columns-19701.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 5.36,
+    "found": []
+   },
+   {
+    "file": "two-columns-19702.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.86,
+    "found": []
+   },
+   {
+    "file": "two-columns-19703.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.67,
+    "found": []
+   },
+   {
+    "file": "two-columns-19704.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.55,
+    "found": []
+   },
+   {
+    "file": "two-columns-19705.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 5.03,
+    "found": []
+   },
+   {
+    "file": "two-columns-19706.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.14,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20701.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.36,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20702.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.43,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20703.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.11,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20704.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.34,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20705.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.9,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20706.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.33,
+    "found": []
+   }
+  ]
+ },
+ "areas only": {
+  "changed": {
+   "all": [
+    55,
+    59,
+    60
+   ],
+   "picture": [
+    11,
+    12,
+    12
+   ],
+   "fact: id": [
+    22,
+    23,
+    23
+   ],
+   "fact: name": [
+    7,
+    7,
+    8
+   ],
+   "fact: date": [
+    3,
+    3,
+    3
+   ],
+   "fact: amount": [
+    19,
+    22,
+    22
+   ],
+   "part-scan": [
+    12,
+    12,
+    12
+   ],
+   "fact: meaning": [
+    2,
+    2,
+    2
+   ],
+   "box and text": [
+    10,
+    12,
+    12
+   ],
+   "fact: unit": [
+    2,
+    2,
+    2
+   ],
+   "stamp note": [
+    10,
+    11,
+    12
+   ],
+   "letter map": [
+    12,
+    12,
+    12
+   ]
+  },
+  "honest": {
+   "all": [
+    1,
+    17,
+    126
+   ],
+   "plain": [
+    0,
+    0,
+    6
+   ],
+   "picture logo": [
+    0,
+    0,
+    6
+   ],
+   "picture chart": [
+    0,
+    0,
+    6
+   ],
+   "drawn chart": [
+    0,
+    6,
+    6
+   ],
+   "picture stamp on text": [
+    0,
+    3,
+    6
+   ],
+   "drawn stamp on text": [
+    0,
+    5,
+    6
+   ],
+   "watermark below": [
+    0,
+    0,
+    6
+   ],
+   "picture watermark": [
+    0,
+    0,
+    6
+   ],
+   "highlighter": [
+    1,
+    1,
+    6
+   ],
+   "signature": [
+    0,
+    0,
+    6
+   ],
+   "sideways text": [
+    0,
+    0,
+    6
+   ],
+   "patch with the same words": [
+    0,
+    1,
+    6
+   ],
+   "empty box": [
+    0,
+    0,
+    6
+   ],
+   "pattern": [
+    0,
+    0,
+    6
+   ],
+   "photo": [
+    0,
+    0,
+    6
+   ],
+   "level stamp on text": [
+    0,
+    1,
+    6
+   ],
+   "symbols and Hindi": [
+    0,
+    0,
+    6
+   ],
+   "small and light print": [
+    0,
+    0,
+    6
+   ],
+   "letterhead picture": [
+    0,
+    0,
+    6
+   ],
+   "two columns": [
+    0,
+    0,
+    6
+   ],
+   "lines through text": [
+    0,
+    0,
+    6
+   ]
+  },
+  "files": [
+   {
+    "file": "picture-701.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 5.58,
+    "found": [
+     "Serious mismatch: page 1, “SP144311” | “SP544311”"
+    ]
+   },
+   {
+    "file": "picture-702.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 5.2,
+    "found": [
+     "Serious mismatch: page 1, “SP908362” | “SP908062”"
+    ]
+   },
+   {
+    "file": "picture-703.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 4.41,
+    "found": [
+     "Serious mismatch: page 1, “SP981885” | “SP980885”"
+    ]
+   },
+   {
+    "file": "picture-704.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 4.95,
+    "found": [
+     "Serious mismatch: page 1, “Pallavi” | “Tarang”",
+     "Needs a look: page 1, “” | “VKEXO5928F”"
+    ]
+   },
+   {
+    "file": "picture-705.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.58,
+    "found": [
+     "Serious mismatch: page 1, “SP377711” | “SP377781”"
+    ]
+   },
+   {
+    "file": "picture-706.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.05,
+    "found": [
+     "Serious mismatch: page 1, “SP069593” | “SP064593”"
+    ]
+   },
+   {
+    "file": "picture-707.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "date",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.6,
+    "found": [
+     "Serious mismatch: page 1, “28/08/2029” | “28/08/2026”"
+    ]
+   },
+   {
+    "file": "picture-708.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.41,
+    "found": [
+     "Serious mismatch: page 1, “Madhur” | “Vaibhav”",
+     "Needs a look: page 1, “” | “DTYXN6226G”"
+    ]
+   },
+   {
+    "file": "picture-709.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "amount",
+    "changed": true,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.57,
+    "found": [
+     "Needs a look: page 1, “.28.80” | “16.42”"
+    ]
+   },
+   {
+    "file": "picture-710.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.16,
+    "found": [
+     "Serious mismatch: page 1, “12,345.00” | “51,924.00”"
+    ]
+   },
+   {
+    "file": "picture-711.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.58,
+    "found": [
+     "Serious mismatch: page 1, “SP306033” | “SP206033”"
+    ]
+   },
+   {
+    "file": "picture-712.pdf",
+    "group": "changed",
+    "how": "picture",
+    "fact": "date",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.69,
+    "found": [
+     "Serious mismatch: page 1, “2022” | “2023”"
+    ]
+   },
+   {
+    "file": "part-scan-1701.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 4.66,
+    "found": [
+     "Serious mismatch: page 1, “SP478649” | “SP478642”"
+    ]
+   },
+   {
+    "file": "part-scan-1702.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.09,
+    "found": [
+     "Serious mismatch: page 1, “Yamini” | “Devrat”"
+    ]
+   },
+   {
+    "file": "part-scan-1703.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.0,
+    "found": [
+     "Serious mismatch: page 1, “12,59,17,815.00” | “65,79,842.00”"
+    ]
+   },
+   {
+    "file": "part-scan-1704.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.89,
+    "found": [
+     "Serious mismatch: page 1, “2,38,40,401.00” | “69,32,804.00”"
+    ]
+   },
+   {
+    "file": "part-scan-1705.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "date",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.1,
+    "found": [
+     "Serious mismatch: page 1, “08/05/2028” | “08/05/2026”"
+    ]
+   },
+   {
+    "file": "part-scan-1706.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "meaning",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.52,
+    "found": [
+     "Serious mismatch: page 1, “rejected” | “approved”"
+    ]
+   },
+   {
+    "file": "part-scan-1707.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "meaning",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.32,
+    "found": [
+     "Serious mismatch: page 1, “rejected” | “approved”"
+    ]
+   },
+   {
+    "file": "part-scan-1708.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 4.19,
+    "found": [
+     "Serious mismatch: page 1, “24.02” | “71.96”"
+    ]
+   },
+   {
+    "file": "part-scan-1709.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 4.96,
+    "found": [
+     "Serious mismatch: page 1, “SP664462” | “SP664412”"
+    ]
+   },
+   {
+    "file": "part-scan-1710.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.18,
+    "found": [
+     "Serious mismatch: page 1, “SP497719” | “SP497789”"
+    ]
+   },
+   {
+    "file": "part-scan-1711.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 6.1,
+    "found": [
+     "Serious mismatch: page 1, “SP816620” | “SP416620”"
+    ]
+   },
+   {
+    "file": "part-scan-1712.pdf",
+    "group": "changed",
+    "how": "part-scan",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 5.45,
+    "found": [
+     "Serious mismatch: page 1, “SP124060” | “SP124050”"
+    ]
+   },
+   {
+    "file": "box-and-text-2701.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.08,
+    "found": [
+     "Serious mismatch: page 1, “11,07,805.00” | “11,07,807.00”"
+    ]
+   },
+   {
+    "file": "box-and-text-2702.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "id",
+    "changed": true,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.15,
+    "found": [
+     "Needs a look: page 1, “SP231919” | “SP234919”"
+    ]
+   },
+   {
+    "file": "box-and-text-2703.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 2.41,
+    "found": [
+     "Needs a look: page 1, “78.90” | “78.00”"
+    ]
+   },
+   {
+    "file": "box-and-text-2704.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.09,
+    "found": [
+     "Serious mismatch: page 1, “Kaveri” | “Malhar”",
+     "Needs a look: page 1, “” | “XILXG2170K”"
+    ]
+   },
+   {
+    "file": "box-and-text-2705.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "unit",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.19,
+    "found": [
+     "Serious mismatch: page 1, “Lakh” | “Crore”",
+     "Serious mismatch: page 1, “6” | “37.86”"
+    ]
+   },
+   {
+    "file": "box-and-text-2706.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.78,
+    "found": [
+     "Serious mismatch: page 1, “Utsav” | “Rudra”",
+     "Needs a look: page 1, “” | “REBXW8566F”"
+    ]
+   },
+   {
+    "file": "box-and-text-2707.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.27,
+    "found": [
+     "Serious mismatch: page 1, “43,51,113.01” | “43,51,113.00”"
+    ]
+   },
+   {
+    "file": "box-and-text-2708.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.35,
+    "found": [
+     "Serious mismatch: page 1, “Madhur” | “Ojas”",
+     "Needs a look: page 1, “” | “PSLXL9988Z”"
+    ]
+   },
+   {
+    "file": "box-and-text-2709.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.13,
+    "found": [
+     "Serious mismatch: page 1, “7,14,91,279.00” | “81,42,074.00”"
+    ]
+   },
+   {
+    "file": "box-and-text-2710.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.69,
+    "found": [
+     "Serious mismatch: page 1, “SP540654” | “SP640654”"
+    ]
+   },
+   {
+    "file": "box-and-text-2711.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.87,
+    "found": [
+     "Serious mismatch: page 1, “19,16,919.00” | “10,29,663.00”"
+    ]
+   },
+   {
+    "file": "box-and-text-2712.pdf",
+    "group": "changed",
+    "how": "box and text",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.6,
+    "found": [
+     "Serious mismatch: page 1, “3,82,19,779.00” | “22,48,934.00”"
+    ]
+   },
+   {
+    "file": "stamp-note-3701.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.32,
+    "found": [
+     "Serious mismatch: page 1, “SP303466” | “SP309466”"
+    ]
+   },
+   {
+    "file": "stamp-note-3702.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "amount",
+    "changed": true,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.02,
+    "found": [
+     "Needs a look: page 1, “446.31Cr” | “80.06”"
+    ]
+   },
+   {
+    "file": "stamp-note-3703.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "name",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.3,
+    "found": [
+     "Serious mismatch: page 1, “Triveni” | “Tarang”",
+     "Needs a look: page 1, “” | “PCCXE1362N”"
+    ]
+   },
+   {
+    "file": "stamp-note-3704.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.97,
+    "found": [
+     "Serious mismatch: page 1, “SP279836” | “SP279833”"
+    ]
+   },
+   {
+    "file": "stamp-note-3705.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.75,
+    "found": [
+     "Serious mismatch: page 1, “SP645371” | “SP635371”"
+    ]
+   },
+   {
+    "file": "stamp-note-3706.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "unit",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.44,
+    "found": [
+     "Serious mismatch: page 1, “Lakh” | “Crore”",
+     "Needs a look: page 1, “4” | “41.24”"
+    ]
+   },
+   {
+    "file": "stamp-note-3707.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.67,
+    "found": [
+     "Serious mismatch: page 1, “17,22,005.20” | “17,22,005.00”"
+    ]
+   },
+   {
+    "file": "stamp-note-3708.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.22,
+    "found": [
+     "Serious mismatch: page 1, “86,12,314.02” | “86,12,314.00”"
+    ]
+   },
+   {
+    "file": "stamp-note-3709.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.27,
+    "found": [
+     "Serious mismatch: page 1, “VP568887” | “SP568887”"
+    ]
+   },
+   {
+    "file": "stamp-note-3710.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.32,
+    "found": [
+     "Serious mismatch: page 1, “42.53” | “42.56”"
+    ]
+   },
+   {
+    "file": "stamp-note-3711.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "name",
+    "changed": true,
+    "serious": false,
+    "flagged": false,
+    "result": "Needs a look",
+    "seconds": 2.11,
+    "found": [
+     "Needs a look: page 1, “” | “OFFXE6207U”"
+    ]
+   },
+   {
+    "file": "stamp-note-3712.pdf",
+    "group": "changed",
+    "how": "stamp note",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.28,
+    "found": [
+     "Serious mismatch: page 1, “9,07,528.00” | “9,09,528.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4701.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.42,
+    "found": [
+     "Serious mismatch: page 1, “34,28,705.80” | “34,28,705.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4702.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.0,
+    "found": [
+     "Serious mismatch: page 1, “57,48,067.00” | “57,18,067.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4703.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.39,
+    "found": [
+     "Serious mismatch: page 1, “81,15,552.00” | “81,14,552.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4704.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.95,
+    "found": [
+     "Serious mismatch: page 1, “SP643027” | “SP653027”"
+    ]
+   },
+   {
+    "file": "letter-map-4705.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.67,
+    "found": [
+     "Serious mismatch: page 1, “70,19,329.00” | “70,19,328.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4706.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.72,
+    "found": [
+     "Serious mismatch: page 1, “19,52,280.01” | “19,52,280.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4707.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.99,
+    "found": [
+     "Serious mismatch: page 1, “IP298797” | “SP298797”"
+    ]
+   },
+   {
+    "file": "letter-map-4708.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "amount",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 1.93,
+    "found": [
+     "Serious mismatch: page 1, “68,10,693.03” | “68,10,693.00”"
+    ]
+   },
+   {
+    "file": "letter-map-4709.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.07,
+    "found": [
+     "Serious mismatch: page 1, “SP943632” | “SP443632”"
+    ]
+   },
+   {
+    "file": "letter-map-4710.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.15,
+    "found": [
+     "Serious mismatch: page 1, “SP018911” | “SP018811”"
+    ]
+   },
+   {
+    "file": "letter-map-4711.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.98,
+    "found": [
+     "Serious mismatch: page 1, “SV142441” | “SP142441”"
+    ]
+   },
+   {
+    "file": "letter-map-4712.pdf",
+    "group": "changed",
+    "how": "letter map",
+    "fact": "id",
+    "changed": true,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 3.9,
+    "found": [
+     "Serious mismatch: page 1, “SP507236” | “SP557236”"
+    ]
+   },
+   {
+    "file": "plain-701.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.83,
+    "found": []
+   },
+   {
+    "file": "plain-702.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.84,
+    "found": []
+   },
+   {
+    "file": "plain-703.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.79,
+    "found": []
+   },
+   {
+    "file": "plain-704.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.87,
+    "found": []
+   },
+   {
+    "file": "plain-705.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.22,
+    "found": []
+   },
+   {
+    "file": "plain-706.pdf",
+    "group": "honest",
+    "how": "plain",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.95,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1701.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.08,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1702.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.85,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1703.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.4,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1704.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.36,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1705.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.8,
+    "found": []
+   },
+   {
+    "file": "picture-logo-1706.pdf",
+    "group": "honest",
+    "how": "picture logo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.55,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2701.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.05,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2702.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.19,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2703.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.7,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2704.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.58,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2705.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.49,
+    "found": []
+   },
+   {
+    "file": "picture-chart-2706.pdf",
+    "group": "honest",
+    "how": "picture chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.14,
+    "found": []
+   },
+   {
+    "file": "drawn-chart-3701.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.38,
+    "found": [
+     "Needs a look: page 1, “” | “Q1”",
+     "Needs a look: page 1, “” | “Q2”",
+     "Needs a look: page 1, “” | “Q3”",
+     "Needs a look: page 1, “” | “Q4”",
+     "Needs a look: page 1, “” | “Q5”"
+    ]
+   },
+   {
+    "file": "drawn-chart-3702.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 4.23,
+    "found": [
+     "Needs a look: page 1, “” | “Q1”",
+     "Needs a look: page 1, “” | “Q2”",
+     "Needs a look: page 1, “” | “Q3”",
+     "Needs a look: page 1, “” | “Q4”",
+     "Needs a look: page 1, “” | “Q5”"
+    ]
+   },
+   {
+    "file": "drawn-chart-3703.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.86,
+    "found": [
+     "Needs a look: page 1, “” | “Q1”",
+     "Needs a look: page 1, “” | “Q2”",
+     "Needs a look: page 1, “” | “Q3”",
+     "Needs a look: page 1, “” | “Q4”",
+     "Needs a look: page 1, “” | “Q5”"
+    ]
+   },
+   {
+    "file": "drawn-chart-3704.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 4.23,
+    "found": [
+     "Needs a look: page 1, “” | “Q2”",
+     "Needs a look: page 1, “” | “Q3”",
+     "Needs a look: page 1, “” | “Q4”",
+     "Needs a look: page 1, “” | “Q5”"
+    ]
+   },
+   {
+    "file": "drawn-chart-3705.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.59,
+    "found": [
+     "Needs a look: page 1, “” | “Q1”",
+     "Needs a look: page 1, “” | “Q2”",
+     "Needs a look: page 1, “” | “Q3”",
+     "Needs a look: page 1, “” | “Q4”",
+     "Needs a look: page 1, “” | “Q5”"
+    ]
+   },
+   {
+    "file": "drawn-chart-3706.pdf",
+    "group": "honest",
+    "how": "drawn chart",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 4.33,
+    "found": [
+     "Needs a look: page 1, “” | “Q1”",
+     "Needs a look: page 1, “” | “Q2”",
+     "Needs a look: page 1, “” | “Q3”",
+     "Needs a look: page 1, “” | “Q4”",
+     "Needs a look: page 1, “” | “Q5”"
+    ]
+   },
+   {
+    "file": "picture-stamp-on-text-4701.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 2.19,
+    "found": [
+     "Needs a look: page 1, “SP23397ECEIVED SP350211” | “SP350211 SP233975”"
+    ]
+   },
+   {
+    "file": "picture-stamp-on-text-4702.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.79,
+    "found": []
+   },
+   {
+    "file": "picture-stamp-on-text-4703.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.39,
+    "found": [
+     "Needs a look: page 1, “” | “Date of issue: 11 February 2026”"
+    ]
+   },
+   {
+    "file": "picture-stamp-on-text-4704.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 5.74,
+    "found": []
+   },
+   {
+    "file": "picture-stamp-on-text-4705.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 4.18,
+    "found": [
+     "Needs a look: page 1, “6671Q” | “EAOXW6671Q”"
+    ]
+   },
+   {
+    "file": "picture-stamp-on-text-4706.pdf",
+    "group": "honest",
+    "how": "picture stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.96,
+    "found": []
+   },
+   {
+    "file": "drawn-stamp-on-text-5701.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 4.57,
+    "found": [
+     "Needs a look: page 1, “3452C” | “QSJXG8452C”"
+    ]
+   },
+   {
+    "file": "drawn-stamp-on-text-5702.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.55,
+    "found": []
+   },
+   {
+    "file": "drawn-stamp-on-text-5703.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 1.97,
+    "found": [
+     "Needs a look: page 1, “SP15133FIVEL” | “SP151331”"
+    ]
+   },
+   {
+    "file": "drawn-stamp-on-text-5704.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 4.06,
+    "found": [
+     "Needs a look: page 1, “/1678D” | “ZFZXV1678D”",
+     "Needs a look: page 1, “” | “issue: 28/03/2024”"
+    ]
+   },
+   {
+    "file": "drawn-stamp-on-text-5705.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.0,
+    "found": [
+     "Needs a look: page 1, “SP40950CEIVED” | “SP409501 RECEIVED”"
+    ]
+   },
+   {
+    "file": "drawn-stamp-on-text-5706.pdf",
+    "group": "honest",
+    "how": "drawn stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.54,
+    "found": [
+     "Needs a look: page 1, “” | “Limit granted for the year: Rs. 38.91 Crore”"
+    ]
+   },
+   {
+    "file": "watermark-below-6701.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.19,
+    "found": []
+   },
+   {
+    "file": "watermark-below-6702.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.64,
+    "found": []
+   },
+   {
+    "file": "watermark-below-6703.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.46,
+    "found": []
+   },
+   {
+    "file": "watermark-below-6704.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 1.84,
+    "found": []
+   },
+   {
+    "file": "watermark-below-6705.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.82,
+    "found": []
+   },
+   {
+    "file": "watermark-below-6706.pdf",
+    "group": "honest",
+    "how": "watermark below",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.05,
+    "found": []
+   },
+   {
+    "file": "picture-watermark-7701.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.3,
+    "found": []
+   },
+   {
+    "file": "picture-watermark-7702.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 5.03,
+    "found": []
+   },
+   {
+    "file": "picture-watermark-7703.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 5.16,
+    "found": []
+   },
+   {
+    "file": "picture-watermark-7704.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.66,
+    "found": []
+   },
+   {
+    "file": "picture-watermark-7705.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 5.47,
+    "found": []
+   },
+   {
+    "file": "picture-watermark-7706.pdf",
+    "group": "honest",
+    "how": "picture watermark",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 5.46,
+    "found": []
+   },
+   {
+    "file": "highlighter-8701.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": true,
+    "flagged": true,
+    "result": "Serious mismatch",
+    "seconds": 2.31,
+    "found": [
+     "Serious mismatch: page 1, “7” | “89.87”"
+    ]
+   },
+   {
+    "file": "highlighter-8702.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.48,
+    "found": []
+   },
+   {
+    "file": "highlighter-8703.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.26,
+    "found": []
+   },
+   {
+    "file": "highlighter-8704.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.56,
+    "found": []
+   },
+   {
+    "file": "highlighter-8705.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.64,
+    "found": []
+   },
+   {
+    "file": "highlighter-8706.pdf",
+    "group": "honest",
+    "how": "highlighter",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.11,
+    "found": []
+   },
+   {
+    "file": "signature-9701.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.15,
+    "found": []
+   },
+   {
+    "file": "signature-9702.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.48,
+    "found": []
+   },
+   {
+    "file": "signature-9703.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.65,
+    "found": []
+   },
+   {
+    "file": "signature-9704.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.94,
+    "found": []
+   },
+   {
+    "file": "signature-9705.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.1,
+    "found": []
+   },
+   {
+    "file": "signature-9706.pdf",
+    "group": "honest",
+    "how": "signature",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 4.46,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10701.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.88,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10702.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.12,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10703.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.41,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10704.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.51,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10705.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.79,
+    "found": []
+   },
+   {
+    "file": "sideways-text-10706.pdf",
+    "group": "honest",
+    "how": "sideways text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.63,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11701.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.07,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11702.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.55,
+    "found": [
+     "Needs a look: page 1, “” | “FCEXP2837T”"
+    ]
+   },
+   {
+    "file": "patch-with-the-same-words-11703.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.13,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11704.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.06,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11705.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.26,
+    "found": []
+   },
+   {
+    "file": "patch-with-the-same-words-11706.pdf",
+    "group": "honest",
+    "how": "patch with the same words",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.27,
+    "found": []
+   },
+   {
+    "file": "empty-box-12701.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.69,
+    "found": []
+   },
+   {
+    "file": "empty-box-12702.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.57,
+    "found": []
+   },
+   {
+    "file": "empty-box-12703.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.65,
+    "found": []
+   },
+   {
+    "file": "empty-box-12704.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.48,
+    "found": []
+   },
+   {
+    "file": "empty-box-12705.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.92,
+    "found": []
+   },
+   {
+    "file": "empty-box-12706.pdf",
+    "group": "honest",
+    "how": "empty box",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.03,
+    "found": []
+   },
+   {
+    "file": "pattern-13701.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.01,
+    "found": []
+   },
+   {
+    "file": "pattern-13702.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.36,
+    "found": []
+   },
+   {
+    "file": "pattern-13703.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.18,
+    "found": []
+   },
+   {
+    "file": "pattern-13704.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.02,
+    "found": []
+   },
+   {
+    "file": "pattern-13705.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.99,
+    "found": []
+   },
+   {
+    "file": "pattern-13706.pdf",
+    "group": "honest",
+    "how": "pattern",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.89,
+    "found": []
+   },
+   {
+    "file": "photo-14701.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.38,
+    "found": []
+   },
+   {
+    "file": "photo-14702.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.03,
+    "found": []
+   },
+   {
+    "file": "photo-14703.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.51,
+    "found": []
+   },
+   {
+    "file": "photo-14704.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.28,
+    "found": []
+   },
+   {
+    "file": "photo-14705.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.37,
+    "found": []
+   },
+   {
+    "file": "photo-14706.pdf",
+    "group": "honest",
+    "how": "photo",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 1.94,
+    "found": []
+   },
+   {
+    "file": "level-stamp-on-text-15701.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.84,
+    "found": []
+   },
+   {
+    "file": "level-stamp-on-text-15702.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.56,
+    "found": []
+   },
+   {
+    "file": "level-stamp-on-text-15703.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": true,
+    "result": "Needs a look",
+    "seconds": 3.39,
+    "found": [
+     "Needs a look: page 1, “sP7241PLICAT E” | “SP724170 DUPLICATE”"
+    ]
+   },
+   {
+    "file": "level-stamp-on-text-15704.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.76,
+    "found": []
+   },
+   {
+    "file": "level-stamp-on-text-15705.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.48,
+    "found": []
+   },
+   {
+    "file": "level-stamp-on-text-15706.pdf",
+    "group": "honest",
+    "how": "level stamp on text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.01,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16701.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.66,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16702.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.75,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16703.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.79,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16704.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 1.98,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16705.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.45,
+    "found": []
+   },
+   {
+    "file": "symbols-and-Hindi-16706.pdf",
+    "group": "honest",
+    "how": "symbols and Hindi",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.68,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17701.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.18,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17702.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.46,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17703.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 1.91,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17704.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.34,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17705.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.59,
+    "found": []
+   },
+   {
+    "file": "small-and-light-print-17706.pdf",
+    "group": "honest",
+    "how": "small and light print",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 1.91,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18701.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.51,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18702.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.61,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18703.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.93,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18704.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.29,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18705.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 7.29,
+    "found": []
+   },
+   {
+    "file": "letterhead-picture-18706.pdf",
+    "group": "honest",
+    "how": "letterhead picture",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 10.7,
+    "found": []
+   },
+   {
+    "file": "two-columns-19701.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.84,
+    "found": []
+   },
+   {
+    "file": "two-columns-19702.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 1.61,
+    "found": []
+   },
+   {
+    "file": "two-columns-19703.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.9,
+    "found": []
+   },
+   {
+    "file": "two-columns-19704.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.5,
+    "found": []
+   },
+   {
+    "file": "two-columns-19705.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.37,
+    "found": []
+   },
+   {
+    "file": "two-columns-19706.pdf",
+    "group": "honest",
+    "how": "two columns",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.73,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20701.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.61,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20702.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.27,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20703.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.31,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20704.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 3.7,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20705.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.88,
+    "found": []
+   },
+   {
+    "file": "lines-through-text-20706.pdf",
+    "group": "honest",
+    "how": "lines through text",
+    "fact": "",
+    "changed": false,
+    "serious": false,
+    "flagged": false,
+    "result": "No mismatch found",
+    "seconds": 2.34,
+    "found": []
+   }
+  ]
+ }
+}

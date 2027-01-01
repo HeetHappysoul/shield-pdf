@@ -42,25 +42,12 @@ def _scan_pages(name: str, document, scorer: scoring.Scorer) -> Report:
             continue
         any_text = any_text or bool(words)
         report = PageReport(number=number, kind=textlayer.page_kind(page, words))
-        if report.kind == "scan-with-text":
-            clued, comparison = differences(page, words)
-            report.compared = comparison.places
-            if found := decide.judge_page(comparison, number):
-                findings.append(found)
-            for item in clued:
-                score = scorer.score(item)
-                found = decide.judge(
-                    item, score, scorer.cutoffs, number, comparison.share
-                )
-                if found:
-                    findings.append(found)
-                else:
-                    report.harmless += 1
-        elif report.kind == "normal" and words:
-            drawn = picture.draw(page, picture.SIZES[0])
-            findings += hidden.find(words, drawn, number)
-        elif report.kind == "scan-without-text":
+        if report.kind == "scan-without-text":
             failed.append(f"page {number} has no text layer to compare.")
+        elif words:
+            findings += _check_page(page, words, report, scorer)
+            if report.compared <= report.slanted:
+                failed.append(f"page {number} has too little level text to compare.")
         report.seconds = round(time.perf_counter() - started, 2)
         pages.append(report)
     if not any_text and not failed:
@@ -70,9 +57,7 @@ def _scan_pages(name: str, document, scorer: scoring.Scorer) -> Report:
     return Report(
         file=name,
         result=result,
-        summary=decide.summary(
-            result, findings, failed, any(p.compared for p in pages)
-        ),
+        summary=decide.summary(result, findings, failed),
         findings=findings,
         checks=_checks(pages, failed),
         pages=pages,
@@ -80,11 +65,46 @@ def _scan_pages(name: str, document, scorer: scoring.Scorer) -> Report:
     )
 
 
-def differences(page, words) -> tuple[list[Clued], match.Comparison]:
-    """Every difference on a scanned page, with its clues."""
-    pictures = [picture.draw(page, size) for size in picture.SIZES]
-    first, second = (picture.read(p) for p in pictures)
-    return clue_up(match.compare(words, first, second), pictures[0])
+def _check_page(page, words, report: PageReport, scorer) -> list[Finding]:
+    findings, hiding, typed = [], [], report.kind == "normal"
+    if typed:
+        drawn = picture.draw(page, picture.SIZES[0])
+        hiding = hidden.find(words, drawn, report.number)
+        report.slanted = sum(not w.is_level for w in words)
+        words = [w for w in words if w.is_level and not hidden.off_page(w)]
+    clued, comparison = differences(page, words, typed)
+    report.compared, report.only_seen = comparison.places, comparison.only_seen
+    level = report.compared > report.slanted  # OCR reads scraps of slanted text
+    if level and (found := decide.judge_page(comparison, report.number)):
+        findings.append(found)
+    for item in clued:
+        found = decide.judge(
+            item, scorer.score(item), scorer.cutoffs, report.number, comparison.share
+        )
+        if typed:
+            crossed = picture.is_crossed(drawn, item.difference.box)
+            found = decide.on_normal_page(found, item, report.number, crossed)
+        if not found:
+            report.harmless += 1
+        elif not any(found.stored and found.stored in h.stored for h in hiding):
+            findings.append(found)
+    return hiding + findings
+
+
+def differences(page, words, typed=False) -> tuple[list[Clued], match.Comparison]:
+    """Every difference between the page and its stored text, with its clues."""
+
+    def look(size: int):
+        drawn = picture.draw(page, size)
+        return picture.without_faint(drawn, [w.box for w in words]) if typed else drawn
+
+    drawn = look(picture.SIZES[0])
+    first = picture.read(drawn)
+    comparison = match.compare(words, first, [], typed)
+    if comparison.differences:  # only then is a second reading of any use
+        second = picture.read(look(picture.SIZES[1]))
+        comparison = match.compare(words, first, second, typed)
+    return clue_up(comparison, drawn)
 
 
 def clue_up(comparison, drawn) -> tuple[list[Clued], match.Comparison]:
@@ -101,19 +121,17 @@ def clue_up(comparison, drawn) -> tuple[list[Clued], match.Comparison]:
 
 
 def _checks(pages: list[PageReport], failed: list[str]) -> list[Check]:
-    scans = [p for p in pages if p.kind == "scan-with-text"]
-    normal = [p for p in pages if p.kind == "normal"]
-    compare = Check(name="Compare each scan with its text layer", status="skipped")
+    compared = [p for p in pages if p.compared]
+    compare = Check(name="Compare each page with its stored text", status="skipped")
     if failed:
         compare.status, compare.note = "failed", " ".join(failed).capitalize()
-    elif scans:
-        places = sum(p.compared for p in scans)
+    elif compared:
         compare.status = "done"
-        compare.note = f"{places} places on {len(scans)} page{'s' * (len(scans) > 1)}."
+        compare.note = _what_was_compared(compared)
     else:
-        compare.note = "No scanned pages with a text layer."
+        compare.note = "There was nothing to compare."
     orders = Check(name="Look for hidden orders to an AI", status="done")
-    if not scans and not normal:
+    if all(p.kind == "scan-without-text" for p in pages):
         orders.status, orders.note = "skipped", "There is no stored text."
     never = Check(
         name="Prove that the document is genuine",
@@ -121,3 +139,13 @@ def _checks(pages: list[PageReport], failed: list[str]) -> list[Check]:
         note="Shield can't do this.",
     )
     return [compare, orders, never]
+
+
+def _what_was_compared(pages: list[PageReport]) -> str:
+    places, many = sum(p.compared for p in pages), "s" * (len(pages) > 1)
+    note = f"{places} places on {len(pages)} page{many}."
+    if only := sum(p.only_seen for p in pages):
+        note += f" {only} printed words are not stored, as in logos and charts."
+    if slanted := sum(p.slanted for p in pages):
+        note += f" {slanted} slanted words were not compared."
+    return note

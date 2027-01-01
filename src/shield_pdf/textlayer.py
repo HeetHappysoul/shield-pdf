@@ -5,6 +5,7 @@ be compared with the OCR positions at any picture size.
 """
 
 import ctypes
+import math
 from dataclasses import dataclass
 
 import pypdfium2 as pdfium
@@ -14,6 +15,7 @@ type Box = tuple[float, float, float, float]  # left, top, right, bottom
 
 INVISIBLE = 3  # the PDF way to say "this text is not drawn"
 _GRID = 100_000  # fine enough to turn positions into shares without rounding errors
+_PICTURE_OR_TEXT = [raw.FPDF_PAGEOBJ_IMAGE, raw.FPDF_PAGEOBJ_TEXT]
 SCAN_SHARE = 0.5  # a page that is at least half covered by a picture is a scan
 
 
@@ -24,18 +26,31 @@ class StoredWord:
     mode: int = INVISIBLE  # how the PDF says to draw it
     size: float = 10.0  # height of the letters on the page, in points
     color: tuple[int, int, int, int] = (0, 0, 0, 255)
+    slant: float = 0.0  # degrees, as it lies on the page
+
+    @property
+    def is_level(self) -> bool:
+        """OCR reads level lines only. A diagonal watermark would confuse it."""
+        return abs(self.slant) < 10
 
 
 def page_kind(page: pdfium.PdfPage, words: list[StoredWord]) -> str:
     """scan-with-text, scan-without-text or normal."""
     width, height = page.get_size()
     covered = 0.0
-    for item in page.get_objects(filter=[raw.FPDF_PAGEOBJ_IMAGE], max_depth=4):
+    texts = on_top = 0  # visible text on top of the pictures wasn't read from them
+    for item in page.get_objects(filter=_PICTURE_OR_TEXT, max_depth=4):
+        if item.type == raw.FPDF_PAGEOBJ_TEXT:
+            texts += 1
+            on_top += raw.FPDFTextObj_GetTextRenderMode(item) != INVISIBLE
+            continue
         left, bottom, right, top = item.get_bounds()
         wide = min(right, width) - max(left, 0)
         tall = min(top, height) - max(bottom, 0)
         covered += max(0.0, wide) * max(0.0, tall)
-    if covered >= SCAN_SHARE * width * height:
+        on_top = 0
+    letterhead = on_top > texts / 2
+    if covered >= SCAN_SHARE * width * height and not letterhead:
         return "scan-with-text" if words else "scan-without-text"
     if not words and any(True for _ in page.get_objects(max_depth=1)):
         return "scan-without-text"  # drawn shapes only, so there is nothing to compare
@@ -110,14 +125,16 @@ def _place(page, x: float, y: float) -> tuple[float, float]:
     return across.value / _GRID, down.value / _GRID
 
 
-def _look(page, text, at: int) -> tuple[int, float, tuple[int, int, int, int]]:
+def _look(page, text, at: int) -> tuple[int, float, tuple, float]:
     item = raw.FPDFText_GetTextObject(text, at)
     mode = raw.FPDFTextObj_GetTextRenderMode(item) if item else 0
     red, green, blue, alpha = (ctypes.c_uint(0) for _ in range(4))
     raw.FPDFText_GetFillColor(text, at, red, green, blue, alpha)
     matrix = raw.FS_MATRIX()
-    scale = 1.0
+    scale, slant = 1.0, 0.0
     if raw.FPDFText_GetMatrix(text, at, matrix):
         scale = (matrix.c**2 + matrix.d**2) ** 0.5
+        turned = math.degrees(math.atan2(matrix.b, matrix.a)) - page.get_rotation()
+        slant = (turned + 180) % 360 - 180
     size = raw.FPDFText_GetFontSize(text, at) * scale
-    return mode, size, (red.value, green.value, blue.value, alpha.value)
+    return mode, size, (red.value, green.value, blue.value, alpha.value), slant

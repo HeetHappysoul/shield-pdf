@@ -2,9 +2,14 @@
 
 import asyncio
 import re
+import socket
+import threading
+import time
 from pathlib import Path
 
+import httpx2 as httpx
 import pytest
+import uvicorn
 from starlette.testclient import TestClient
 
 from shield_pdf import opening
@@ -84,3 +89,45 @@ def test_the_public_copy_warns_about_private_files():
     assert 'data-where="computer"' in client().get("/").text
     script = (WEB / "static/app.js").read_text(encoding="utf-8")
     assert "Please don't upload private files" in script
+
+
+@pytest.fixture
+def address():
+    """A real server, because the test browser always sends whole files."""
+    settings = uvicorn.Config(server.make_app(False), port=0, log_level="error")
+    running = uvicorn.Server(settings)
+    thread = threading.Thread(target=running.run, daemon=True)
+    thread.start()
+    while not running.started:
+        time.sleep(0.02)
+    yield running.servers[0].sockets[0].getsockname()
+    running.should_exit = running.force_exit = True  # some uploads never end
+    thread.join(timeout=5)
+
+
+def unfinished(address) -> socket.socket:
+    """An upload that promises 1000 bytes, sends five and then waits."""
+    line = socket.create_connection(address, timeout=20)
+    line.sendall(
+        b"POST /check HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Shield: 1\r\n"
+        b"Content-Length: 1000\r\n\r\n%PDF-"
+    )
+    return line
+
+
+def test_unfinished_uploads_do_not_block_others(address):
+    waiting = [unfinished(address) for _ in range(server.AT_ONCE + 1)]
+    time.sleep(0.3)
+    url = f"http://127.0.0.1:{address[1]}/check"
+    answer = httpx.post(url, content=b"not a pdf", headers=OURS, timeout=60)
+    assert answer.status_code == 200
+    for line in waiting:
+        line.close()
+
+
+def test_an_upload_that_never_ends_is_stopped(address, monkeypatch):
+    monkeypatch.setattr(server, "UPLOAD_SECONDS", 0.5, raising=False)
+    with unfinished(address) as line:
+        line.settimeout(5)
+        answer = line.recv(4096)
+    assert b" 408 " in answer

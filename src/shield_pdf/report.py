@@ -40,6 +40,8 @@ class PageReport(BaseModel):
     kind: str
     compared: int = 0  # places compared
     harmless: int = 0  # differences judged to be honest OCR mistakes
+    only_seen: int = 0  # words in a normal page's logos, charts and other pictures
+    slanted: int = 0  # words that aren't level, so they weren't compared
     seconds: float = 0.0
 
 

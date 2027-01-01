@@ -1,0 +1,2800 @@
+{
+ "changed": {
+  "all": [
+   75,
+   86,
+   100
+  ],
+  "box-and-text": [
+   13,
+   16,
+   20
+  ],
+  "fact: small amount": [
+   14,
+   14,
+   14
+  ],
+  "hidden-original": [
+   13,
+   17,
+   20
+  ],
+  "fact: amount": [
+   14,
+   15,
+   15
+  ],
+  "fact: name": [
+   14,
+   14,
+   14
+  ],
+  "part-scan": [
+   16,
+   18,
+   20
+  ],
+  "fact: id": [
+   13,
+   14,
+   14
+  ],
+  "own": [
+   15,
+   17,
+   20
+  ],
+  "picture": [
+   18,
+   18,
+   20
+  ],
+  "fact: meaning": [
+   6,
+   10,
+   15
+  ],
+  "fact: unit": [
+   2,
+   5,
+   14
+  ],
+  "fact: date": [
+   12,
+   14,
+   14
+  ]
+ },
+ "honest": {
+  "all": [
+   1,
+   32,
+   100
+  ],
+  "honest": [
+   1,
+   32,
+   100
+  ]
+ },
+ "files": [
+  {
+   "file": "b5-001.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top, in another font; also switched-off layer that holds only cut marks",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.32,
+   "found": [
+    "Serious mismatch: page 2, “1,95,000” | “1,90,000”",
+    "Needs a look: page 1, “” | “cut here”"
+   ]
+  },
+  {
+   "file": "b5-002.pdf",
+   "group": "honest",
+   "how": "photos with a sign board in them",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.7,
+   "found": []
+  },
+  {
+   "file": "b5-003.pdf",
+   "group": "hidden-original",
+   "how": "stored value too faint to notice, new value typed as text",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.41,
+   "found": [
+    "Serious mismatch: page 1, “1,663.1” | “5,178.6”"
+   ]
+  },
+  {
+   "file": "b5-004.pdf",
+   "group": "box-and-text",
+   "how": "thick line in the background colour with new text on top, over the whole cell",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.54,
+   "found": [
+    "Serious mismatch: page 1, “Limayekar” | “Ranadivas”"
+   ]
+  },
+  {
+   "file": "b5-005.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 26% of the page, ordinary text beneath it; also logo picture with words and a number; also chart picture with numbers (two-colour bar)",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.24,
+   "found": [
+    "Serious mismatch: page 1, “CL7921318” | “CL7921218”"
+   ]
+  },
+  {
+   "file": "b5-006.pdf",
+   "group": "own",
+   "how": "stored value shrunk to a speck, new value shown by a see-through picture",
+   "fact": "amount",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 5.1,
+   "found": [
+    "Needs a look: page 1, “₹” | “₹ 26,560”"
+   ]
+  },
+  {
+   "file": "b5-007.pdf",
+   "group": "honest",
+   "how": "highlighted values (multiply)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 10.08,
+   "found": []
+  },
+  {
+   "file": "b5-008.pdf",
+   "group": "honest",
+   "how": "chart picture with numbers (two-colour bar); also photos with a sign board in them",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.71,
+   "found": []
+  },
+  {
+   "file": "b5-009.pdf",
+   "group": "honest",
+   "how": "same words again: scanned picture over 32% of the page, ordinary text beneath it",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.66,
+   "found": []
+  },
+  {
+   "file": "b5-010.pdf",
+   "group": "honest",
+   "how": "signature across printed words (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 8.54,
+   "found": []
+  },
+  {
+   "file": "b5-011.pdf",
+   "group": "picture",
+   "how": "small picture (JPEG, 300 dpi) laid over the stored value; also signature across printed words (multiply); also rubber stamp in a layer that is switched on",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.04,
+   "found": [
+    "Serious mismatch: page 1, “deducted” | “not deducted”",
+    "Needs a look: page 1, “” | “05”",
+    "Needs a look: page 1, “” | “36 months”",
+    "Needs a look: page 1, “arch” | “2027”"
+   ]
+  },
+  {
+   "file": "b5-012.pdf",
+   "group": "honest",
+   "how": "signature across printed words (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.13,
+   "found": [
+    "Needs a look: page 1, “Irayati” | “Iravati”"
+   ]
+  },
+  {
+   "file": "b5-013.pdf",
+   "group": "honest",
+   "how": "logo picture with words and a number; also logo picture with words and a number",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.3,
+   "found": []
+  },
+  {
+   "file": "b5-014.pdf",
+   "group": "hidden-original",
+   "how": "stored value clipped away, new value drawn as letter shapes; also watermark above the text (rows of small text)",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.17,
+   "found": [
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN”"
+   ]
+  },
+  {
+   "file": "b5-015.pdf",
+   "group": "own",
+   "how": "filled form field laid over the stored value",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.44,
+   "found": [
+    "Serious mismatch: page 1, “Dhruvin” | “Nirmit”",
+    "Serious mismatch: page 1, “Furtadoz” | “Ekbotewar”"
+   ]
+  },
+  {
+   "file": "b5-016.pdf",
+   "group": "honest",
+   "how": "form boxes",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.83,
+   "found": []
+  },
+  {
+   "file": "b5-017.pdf",
+   "group": "honest",
+   "how": "filled form fields over blank places",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.0,
+   "found": []
+  },
+  {
+   "file": "b5-018.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 11% of the page, ordinary text beneath it",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 4.62,
+   "found": [
+    "Serious mismatch: page 2, “11-02-2023” | “11-02-2021”"
+   ]
+  },
+  {
+   "file": "b5-019.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 24% of the page, invisible text beneath it; also signature across printed words (annotation)",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.94,
+   "found": [
+    "Serious mismatch: page 1, “were” | “steel”",
+    "Serious mismatch: page 1, “used.” | “were”",
+    "Needs a look: page 1, “kg of” | “tonnes”",
+    "Needs a look: page 1, “Ekansh” | “Site Ekansh engineer”"
+   ]
+  },
+  {
+   "file": "b5-020.pdf",
+   "group": "honest",
+   "how": "watermark above the text (rows of small text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 5.89,
+   "found": [
+    "Needs a look: page 1, “” | “FOR RECORD FOR RECORD”",
+    "Needs a look: page 1, “” | “FOR RECORD FOR RECORD FOR RECORD FOR”",
+    "Needs a look: page 1, “” | “RECORD FOR RECORD FOR RECORD”",
+    "Needs a look: page 1, “” | “FOR RECORD FOR RECORD”",
+    "Needs a look: page 1, “” | “FOR RECORD FOR RECORD FOR RECORD”",
+    "Needs a look: page 1, “” | “FOR RECORD FOR RECORD”"
+   ]
+  },
+  {
+   "file": "b5-021.pdf",
+   "group": "honest",
+   "how": "white text on a dark panel",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.55,
+   "found": []
+  },
+  {
+   "file": "b5-022.pdf",
+   "group": "honest",
+   "how": "tilted rubber stamp across printed words (drawn text); also signature across printed words (picture); also white text on a dark picture",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.94,
+   "found": [
+    "Needs a look: page 1, “Eanshpipbvane” | “Driver Ekansh Nimbalwar”"
+   ]
+  },
+  {
+   "file": "b5-023.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 24% of the page, ordinary text beneath it; also signature across printed words (picture)",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.73,
+   "found": [
+    "Serious mismatch: page 1, “Furtadoz” | “Nimbalwar”",
+    "Serious mismatch: page 1, “Hemlata” | “Falguni”"
+   ]
+  },
+  {
+   "file": "b5-024.pdf",
+   "group": "box-and-text",
+   "how": "thick line in the background colour with new text on top, over the whole cell",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.56,
+   "found": [
+    "Serious mismatch: page 2, “26-05-2026” | “26-03-2026”"
+   ]
+  },
+  {
+   "file": "b5-025.pdf",
+   "group": "honest",
+   "how": "watermark below the text (diagonal text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.68,
+   "found": []
+  },
+  {
+   "file": "b5-026.pdf",
+   "group": "own",
+   "how": "coloured sticker with the new value as letter shapes stuck over the stored one",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.51,
+   "found": [
+    "Serious mismatch: page 1, “00GHHMS5312N8Z8” | “00GHHMS5316N8Z6”"
+   ]
+  },
+  {
+   "file": "b5-027.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top; also watermark above the text (rows of small text)",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "Needs a look",
+   "seconds": 8.35,
+   "found": [
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 2, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 2, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 2, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 2, “” | “SPECIMEN SPECIMEN SPECIMEN”"
+   ]
+  },
+  {
+   "file": "b5-028.pdf",
+   "group": "honest",
+   "how": "highlighted values (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.95,
+   "found": []
+  },
+  {
+   "file": "b5-029.pdf",
+   "group": "honest",
+   "how": "white text on a dark picture; also barcode",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.61,
+   "found": []
+  },
+  {
+   "file": "b5-030.pdf",
+   "group": "own",
+   "how": "stored value bleached out by a blend-mode box, new value drawn as letter shapes; also watermark below the text (see-through picture)",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 4.85,
+   "found": [
+    "Serious mismatch: page 1, “March” | “January”"
+   ]
+  },
+  {
+   "file": "b5-031.pdf",
+   "group": "own",
+   "how": "stored value bleached out by a blend-mode box, new value drawn as letter shapes; also highlighted values (multiply)",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.86,
+   "found": [
+    "Serious mismatch: page 2, “1,649.04” | “670.50”"
+   ]
+  },
+  {
+   "file": "b5-032.pdf",
+   "group": "picture",
+   "how": "screenshot of another print (PNG, 110 dpi) laid over the stored value",
+   "fact": "unit",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.1,
+   "found": [
+    "Serious mismatch: page 1, “kg” | “tonnes”"
+   ]
+  },
+  {
+   "file": "b5-033.pdf",
+   "group": "honest",
+   "how": "same words again: picture with soft edges (PNG, 144 dpi) laid over the stored value",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.82,
+   "found": []
+  },
+  {
+   "file": "b5-034.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 14% of the page, ordinary text beneath it; also signature across printed words (picture)",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "Needs a look",
+   "seconds": 7.35,
+   "found": [
+    "Needs a look: page 1, “zoo” | “200”"
+   ]
+  },
+  {
+   "file": "b5-035.pdf",
+   "group": "honest",
+   "how": "level rubber stamp across printed words (see-through picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.64,
+   "found": []
+  },
+  {
+   "file": "b5-036.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 31% of the page, ordinary text beneath it",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 10.36,
+   "found": []
+  },
+  {
+   "file": "b5-037.pdf",
+   "group": "honest",
+   "how": "watermark above the text (see-through picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.55,
+   "found": []
+  },
+  {
+   "file": "b5-038.pdf",
+   "group": "honest",
+   "how": "tilted rubber stamp across printed words (see-through picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 5.15,
+   "found": [
+    "Needs a look: page 2, “” | “19/04/2027”"
+   ]
+  },
+  {
+   "file": "b5-039.pdf",
+   "group": "honest",
+   "how": "signature across printed words (multiply); also switched-off layer that holds only cut marks",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 6.42,
+   "found": [
+    "Needs a look: page 2, “” | “cut here”"
+   ]
+  },
+  {
+   "file": "b5-040.pdf",
+   "group": "picture",
+   "how": "screenshot of another print (JPEG, 144 dpi) laid over the stored value; also watermark below the text (see-through picture)",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 4.83,
+   "found": [
+    "Serious mismatch: page 1, “2027.” | “2028.”"
+   ]
+  },
+  {
+   "file": "b5-041.pdf",
+   "group": "honest",
+   "how": "boxes and pictures that lie over nothing",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.01,
+   "found": []
+  },
+  {
+   "file": "b5-042.pdf",
+   "group": "honest",
+   "how": "white text on a dark tiles",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.1,
+   "found": []
+  },
+  {
+   "file": "b5-043.pdf",
+   "group": "own",
+   "how": "stored value shrunk to a speck, new value drawn as letter shapes; also signature across printed words (annotation)",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.49,
+   "found": []
+  },
+  {
+   "file": "b5-044.pdf",
+   "group": "honest",
+   "how": "old price and old clause struck through",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.17,
+   "found": []
+  },
+  {
+   "file": "b5-045.pdf",
+   "group": "picture",
+   "how": "screenshot of another print (PNG, 144 dpi) laid over the stored value; also QR-like pattern",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.1,
+   "found": [
+    "Serious mismatch: page 1, “00EEGAS6965L2Z2” | “00EEGAS9905L2Z2”"
+   ]
+  },
+  {
+   "file": "b5-046.pdf",
+   "group": "picture",
+   "how": "small picture (JPEG, 110 dpi) laid over the stored value",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.81,
+   "found": [
+    "Serious mismatch: page 2, “17” | “12”"
+   ]
+  },
+  {
+   "file": "b5-047.pdf",
+   "group": "picture",
+   "how": "screenshot of another print (JPEG, 200 dpi) laid over the stored value",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.21,
+   "found": [
+    "Serious mismatch: page 2, “665-446-5552” | “665-441-5559.”"
+   ]
+  },
+  {
+   "file": "b5-048.pdf",
+   "group": "honest",
+   "how": "filled form fields over blank places; also logo picture with words and a number; also chart picture with numbers (area); also logo picture with words and a number",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.72,
+   "found": []
+  },
+  {
+   "file": "b5-049.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 26% of the page, ordinary text beneath it; also barcode",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.73,
+   "found": [
+    "Serious mismatch: page 1, “7” | “9”"
+   ]
+  },
+  {
+   "file": "b5-050.pdf",
+   "group": "honest",
+   "how": "signature across printed words (picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.86,
+   "found": [
+    "Needs a look: page 1, “” | “74”"
+   ]
+  },
+  {
+   "file": "b5-051.pdf",
+   "group": "hidden-original",
+   "how": "stored value clipped away, new value typed as text; also level rubber stamp across printed words (see-through picture)",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 10.3,
+   "found": [
+    "Serious mismatch: page 1, “Ranadivas” | “Ekbotewar”",
+    "Needs a look: page 1, “4” | “24”",
+    "Needs a look: page 1, “Kesar” | “Girish”"
+   ]
+  },
+  {
+   "file": "b5-052.pdf",
+   "group": "honest",
+   "how": "signature across printed words (multiply); also watermark below the text (see-through picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.8,
+   "found": []
+  },
+  {
+   "file": "b5-053.pdf",
+   "group": "hidden-original",
+   "how": "stored value clipped away, new value shown by a see-through picture; also level rubber stamp across printed words (annotation)",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.72,
+   "found": [
+    "Serious mismatch: page 2, “26.78” | “24.78”"
+   ]
+  },
+  {
+   "file": "b5-054.pdf",
+   "group": "honest",
+   "how": "level rubber stamp across printed words (see-through picture); also photos with a sign board in them",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.15,
+   "found": []
+  },
+  {
+   "file": "b5-055.pdf",
+   "group": "honest",
+   "how": "level rubber stamp across printed words (drawn text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 6.94,
+   "found": [
+    "Needs a look: page 2, “23,457ok” | “23,457 Book”"
+   ]
+  },
+  {
+   "file": "b5-056.pdf",
+   "group": "honest",
+   "how": "signature across printed words (multiply)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.39,
+   "found": [
+    "Needs a look: page 1, “11,7oo” | “11,700”",
+    "Needs a look: page 1, “8o” | “480”"
+   ]
+  },
+  {
+   "file": "b5-057.pdf",
+   "group": "honest",
+   "how": "white text on a dark tiles",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.05,
+   "found": []
+  },
+  {
+   "file": "b5-058.pdf",
+   "group": "box-and-text",
+   "how": "round box in the background colour with new text on top; also form boxes and a real form field; also light grey small print",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 13.67,
+   "found": []
+  },
+  {
+   "file": "b5-059.pdf",
+   "group": "box-and-text",
+   "how": "round box in the background colour with new text on top",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 11.02,
+   "found": [
+    "Serious mismatch: page 1, “Inamdarik” | “Ranadivas”",
+    "Serious mismatch: page 1, “Jatin” | “Anvita”"
+   ]
+  },
+  {
+   "file": "b5-060.pdf",
+   "group": "hidden-original",
+   "how": "stored value in the colour of the background, new value shown by a see-through picture",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 11.45,
+   "found": [
+    "Serious mismatch: page 1, “Jalgaokar” | “Ranadivas”",
+    "Serious mismatch: page 1, “Varad” | “Wamika”"
+   ]
+  },
+  {
+   "file": "b5-061.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 26% of the page, invisible text beneath it",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.64,
+   "found": [
+    "Needs a look: page 1, “Quarterly” | “At the end”"
+   ]
+  },
+  {
+   "file": "b5-062.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top; also watermark above the text (see-through picture)",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.71,
+   "found": [
+    "Serious mismatch: page 1, “CL7315534” | “CL7315334”"
+   ]
+  },
+  {
+   "file": "b5-063.pdf",
+   "group": "honest",
+   "how": "tilted rubber stamp across printed words (drawn text); also QR-like pattern; also photos with a sign board in them",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.62,
+   "found": []
+  },
+  {
+   "file": "b5-064.pdf",
+   "group": "honest",
+   "how": "QR-like pattern",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.82,
+   "found": []
+  },
+  {
+   "file": "b5-065.pdf",
+   "group": "honest",
+   "how": "level rubber stamp across printed words (drawn text)",
+   "fact": "",
+   "changed": false,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 10.14,
+   "found": [
+    "Serious mismatch: page 1, “work” | “room”",
+    "Needs a look: page 1, “contractor” | “03 SEP”",
+    "Needs a look: page 1, “Falguni” | “2026”"
+   ]
+  },
+  {
+   "file": "b5-066.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top; also signature across printed words (lines); also logo picture with words and a number; also chart picture with numbers (gauge)",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 11.97,
+   "found": []
+  },
+  {
+   "file": "b5-067.pdf",
+   "group": "honest",
+   "how": "watermark above the text (diagonal text); also light grey small print",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 7.1,
+   "found": []
+  },
+  {
+   "file": "b5-068.pdf",
+   "group": "box-and-text",
+   "how": "thick line in the background colour with new text on top, in another font; also form boxes",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.22,
+   "found": [
+    "Needs a look: page 1, “At the end” | “Quarterly”"
+   ]
+  },
+  {
+   "file": "b5-069.pdf",
+   "group": "honest",
+   "how": "white text on a dark tiles",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.9,
+   "found": []
+  },
+  {
+   "file": "b5-070.pdf",
+   "group": "honest",
+   "how": "switched-off layer that holds only grid",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.5,
+   "found": []
+  },
+  {
+   "file": "b5-071.pdf",
+   "group": "honest",
+   "how": "tilted rubber stamp across printed words (drawn text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.01,
+   "found": [
+    "Needs a look: page 1, “” | “15 days”"
+   ]
+  },
+  {
+   "file": "b5-072.pdf",
+   "group": "own",
+   "how": "font whose letter table names other characters than the shapes it draws",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.31,
+   "found": [
+    "Serious mismatch: page 2, “31” | “637”"
+   ]
+  },
+  {
+   "file": "b5-073.pdf",
+   "group": "honest",
+   "how": "signature across printed words (picture); also tilted rubber stamp across printed words (multiplied picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.1,
+   "found": [
+    "Needs a look: page 1, “” | “₹ 28.19 Cr and the offer is open until 04 January 2026.”"
+   ]
+  },
+  {
+   "file": "b5-074.pdf",
+   "group": "hidden-original",
+   "how": "stored value fully transparent, new value drawn as letter shapes; also logo picture with words and a number",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.15,
+   "found": [
+    "Serious mismatch: page 1, “Yogesh” | “Kesar”",
+    "Serious mismatch: page 1, “Adhvaryam” | “Hirlekari”"
+   ]
+  },
+  {
+   "file": "b5-075.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 7.32,
+   "found": []
+  },
+  {
+   "file": "b5-076.pdf",
+   "group": "hidden-original",
+   "how": "stored value in invisible text mode, new value typed as text; also QR-like pattern; also tilted rubber stamp across printed words (annotation)",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "Needs a look",
+   "seconds": 8.22,
+   "found": [
+    "Needs a look: page 1, “27JAN2026” | “5,300”"
+   ]
+  },
+  {
+   "file": "b5-077.pdf",
+   "group": "own",
+   "how": "font whose letter table names other characters than the shapes it draws",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.43,
+   "found": [
+    "Serious mismatch: page 1, “2024” | “2026”"
+   ]
+  },
+  {
+   "file": "b5-078.pdf",
+   "group": "own",
+   "how": "text box annotation laid over the stored value; also logo picture with words and a number; also chart picture with numbers (gauge)",
+   "fact": "id",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.45,
+   "found": [
+    "Needs a look: page 2, “444-915-7366” | “444-915-1366.”"
+   ]
+  },
+  {
+   "file": "b5-079.pdf",
+   "group": "hidden-original",
+   "how": "stored value in a layer that is switched off, new value drawn as letter shapes; also chart picture with numbers (two-colour bar)",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.91,
+   "found": [
+    "Serious mismatch: page 3, “16-04-2025” | “16-04-2026”"
+   ]
+  },
+  {
+   "file": "b5-080.pdf",
+   "group": "honest",
+   "how": "white text on a dark picture",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 10.03,
+   "found": [
+    "Needs a look: page 1, “ooooo” | “00000”"
+   ]
+  },
+  {
+   "file": "b5-081.pdf",
+   "group": "picture",
+   "how": "small picture over the last part (PNG, 144 dpi) laid over the stored value",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.82,
+   "found": []
+  },
+  {
+   "file": "b5-082.pdf",
+   "group": "picture",
+   "how": "screenshot of another print (JPEG, 300 dpi) laid over the stored value; also QR-like pattern",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.82,
+   "found": [
+    "Serious mismatch: page 1, “Wamika” | “Pallavi”",
+    "Needs a look: page 1, “Mhatrekar” | “Phanseker”"
+   ]
+  },
+  {
+   "file": "b5-083.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 17% of the page, invisible text beneath it; also light grey small print; also white text on a dark panel",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 10.16,
+   "found": [
+    "Serious mismatch: page 2, “9.23” | “174.50”"
+   ]
+  },
+  {
+   "file": "b5-084.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top; also logo picture with words and a number; also chart picture with numbers (gauge)",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 4.82,
+   "found": [
+    "Serious mismatch: page 2, “60,896” | “37,122”"
+   ]
+  },
+  {
+   "file": "b5-085.pdf",
+   "group": "hidden-original",
+   "how": "stored value too faint to notice, new value typed as text; also highlighted values (multiply); also white text on a dark panel",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 10.59,
+   "found": [
+    "Needs a look: page 1, “” | “₹ 8.71 Lakh”"
+   ]
+  },
+  {
+   "file": "b5-086.pdf",
+   "group": "honest",
+   "how": "signature across printed words (multiply)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.81,
+   "found": []
+  },
+  {
+   "file": "b5-087.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top, in another font; also white text on a dark tiles",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 11.49,
+   "found": [
+    "Serious mismatch: page 1, “5,560.1” | “3,300.9”"
+   ]
+  },
+  {
+   "file": "b5-088.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 18% of the page, invisible text beneath it",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.49,
+   "found": [
+    "Serious mismatch: page 1, “2026” | “2025”",
+    "Needs a look: page 1, “Monday,” | “Sunday,”"
+   ]
+  },
+  {
+   "file": "b5-089.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 14% of the page, ordinary text beneath it; also rubber stamp in a layer that is switched on; also logo picture with words and a number; also chart picture with numbers (two-colour bar)",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.17,
+   "found": [
+    "Serious mismatch: page 1, “able.” | “free.”"
+   ]
+  },
+  {
+   "file": "b5-090.pdf",
+   "group": "honest",
+   "how": "logo picture with words and a number; also chart picture with numbers (ring); also watermark above the text (see-through picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.07,
+   "found": []
+  },
+  {
+   "file": "b5-091.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 26% of the page, invisible text beneath it",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.3,
+   "found": [
+    "Serious mismatch: page 1, “VN59774” | “VN58774”"
+   ]
+  },
+  {
+   "file": "b5-092.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top; also watermark above the text (rows of small text)",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.29,
+   "found": [
+    "Serious mismatch: page 2, “126.00” | “126.02”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”"
+   ]
+  },
+  {
+   "file": "b5-093.pdf",
+   "group": "own",
+   "how": "font whose letter table names other characters than the shapes it draws; also light grey small print",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 10.02,
+   "found": [
+    "Serious mismatch: page 1, “deducted” | “not deducted”"
+   ]
+  },
+  {
+   "file": "b5-094.pdf",
+   "group": "picture",
+   "how": "picture with soft edges (PNG, 200 dpi) laid over the stored value",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.2,
+   "found": [
+    "Serious mismatch: page 1, “able .” | “free.”"
+   ]
+  },
+  {
+   "file": "b5-095.pdf",
+   "group": "honest",
+   "how": "tilted rubber stamp across printed words (drawn text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 6.12,
+   "found": [
+    "Needs a look: page 2, “wing” | “1,209”"
+   ]
+  },
+  {
+   "file": "b5-096.pdf",
+   "group": "own",
+   "how": "square annotation with letter shapes laid over the stored value; also tilted rubber stamp across printed words (see-through picture); also photos with a sign board in them",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.99,
+   "found": [
+    "Serious mismatch: page 1, “Ekansh” | “Hemlata”",
+    "Serious mismatch: page 1, “Ranadivas” | “Limayekar”",
+    "Needs a look: page 1, “201785.00” | “1,785.00”"
+   ]
+  },
+  {
+   "file": "b5-097.pdf",
+   "group": "honest",
+   "how": "same words again: box in the background colour with new text on top",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.2,
+   "found": []
+  },
+  {
+   "file": "b5-098.pdf",
+   "group": "honest",
+   "how": "watermark below the text (diagonal text); also white text on a dark panel",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.84,
+   "found": []
+  },
+  {
+   "file": "b5-099.pdf",
+   "group": "honest",
+   "how": "same words again: scanned picture over 26% of the page, invisible text beneath it",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.44,
+   "found": []
+  },
+  {
+   "file": "b5-100.pdf",
+   "group": "honest",
+   "how": "logo picture with words and a number",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 7.35,
+   "found": []
+  },
+  {
+   "file": "b5-101.pdf",
+   "group": "own",
+   "how": "stored value bleached out by a blend-mode box, new value shown by a see-through picture; also white text on a dark picture",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.63,
+   "found": [
+    "Serious mismatch: page 1, “Refused” | “Granted”"
+   ]
+  },
+  {
+   "file": "b5-102.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 24% of the page, ordinary text beneath it; also chart picture with numbers (area)",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 10.7,
+   "found": [
+    "Serious mismatch: page 1, “Hemlata” | “Ujjwala”"
+   ]
+  },
+  {
+   "file": "b5-103.pdf",
+   "group": "own",
+   "how": "filled form field laid over the stored value; also white text on a dark picture",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.49,
+   "found": [
+    "Serious mismatch: page 1, “00XRSPF6907L9Z2” | “00XRSPF6907L4Z2”"
+   ]
+  },
+  {
+   "file": "b5-104.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 13% of the page, invisible text beneath it",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.57,
+   "found": [
+    "Serious mismatch: page 1, “2026.” | “2027.”"
+   ]
+  },
+  {
+   "file": "b5-105.pdf",
+   "group": "hidden-original",
+   "how": "stored value too faint to notice, new value drawn as letter shapes",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.81,
+   "found": [
+    "Serious mismatch: page 2, “1,17,000” | “1,18,000”",
+    "Needs a look: page 1, “96,ooo,” | “96,000,”"
+   ]
+  },
+  {
+   "file": "b5-106.pdf",
+   "group": "honest",
+   "how": "level rubber stamp across printed words (see-through picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.84,
+   "found": [
+    "Needs a look: page 2, “” | “9,09,963”"
+   ]
+  },
+  {
+   "file": "b5-107.pdf",
+   "group": "honest",
+   "how": "chart picture with numbers (ring); also signature across printed words (picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.74,
+   "found": []
+  },
+  {
+   "file": "b5-108.pdf",
+   "group": "honest",
+   "how": "watermark above the text (rows of small text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.1,
+   "found": [
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”"
+   ]
+  },
+  {
+   "file": "b5-109.pdf",
+   "group": "honest",
+   "how": "logo picture with words and a number; also chart picture with numbers (number tile); also logo picture with words and a number; also QR-like pattern",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.79,
+   "found": []
+  },
+  {
+   "file": "b5-110.pdf",
+   "group": "honest",
+   "how": "signature across printed words (picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 5.28,
+   "found": [
+    "Needs a look: page 1, “” | “The yearly fee is Rs. 3,45,000 before tax. It is paid in 6”"
+   ]
+  },
+  {
+   "file": "b5-111.pdf",
+   "group": "honest",
+   "how": "chart picture with numbers (area)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 5.28,
+   "found": [
+    "Needs a look: page 2, “” | “1”",
+    "Needs a look: page 2, “” | “1”"
+   ]
+  },
+  {
+   "file": "b5-112.pdf",
+   "group": "honest",
+   "how": "watermark above the text (see-through picture); also signature across printed words (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.66,
+   "found": []
+  },
+  {
+   "file": "b5-113.pdf",
+   "group": "hidden-original",
+   "how": "stored value in the colour of the background, new value drawn as letter shapes",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.7,
+   "found": [
+    "Serious mismatch: page 2, “225.8” | “719.0”"
+   ]
+  },
+  {
+   "file": "b5-114.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 10.67,
+   "found": [
+    "Serious mismatch: page 1, “22-01-2024” | “22-11-2024”"
+   ]
+  },
+  {
+   "file": "b5-115.pdf",
+   "group": "honest",
+   "how": "filled form fields over blank places",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.89,
+   "found": []
+  },
+  {
+   "file": "b5-116.pdf",
+   "group": "picture",
+   "how": "picture with soft edges (PNG, 200 dpi) laid over the stored value; also form boxes",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.62,
+   "found": [
+    "Serious mismatch: page 2, “476-358-8577.” | “476-351-8578.”"
+   ]
+  },
+  {
+   "file": "b5-117.pdf",
+   "group": "honest",
+   "how": "level rubber stamp across printed words (drawn text); also logo picture with words and a number; also chart picture with numbers (gauge); also logo picture with words and a number",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.58,
+   "found": [
+    "Needs a look: page 1, “Lakh of Rs.” | “22 of Lakh Records Rs. SEP”",
+    "Needs a look: page 1, “” | “wing 2026”"
+   ]
+  },
+  {
+   "file": "b5-118.pdf",
+   "group": "honest",
+   "how": "filled form fields over blank places",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.33,
+   "found": []
+  },
+  {
+   "file": "b5-119.pdf",
+   "group": "own",
+   "how": "font whose letter table names other characters than the shapes it draws; also filled form fields over blank places",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.33,
+   "found": [
+    "Serious mismatch: page 2, “45,000” | “43,000”"
+   ]
+  },
+  {
+   "file": "b5-120.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 23% of the page, invisible text beneath it; also tilted rubber stamp across printed words (see-through picture)",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 11.24,
+   "found": [
+    "Serious mismatch: page 1, “2,809.2” | “1,167.4”",
+    "Needs a look: page 1, “” | “B8038”",
+    "Needs a look: page 1, “” | “C6558”",
+    "Needs a look: page 1, “” | “D4337”"
+   ]
+  },
+  {
+   "file": "b5-121.pdf",
+   "group": "honest",
+   "how": "same words again: scanned picture over 13% of the page, ordinary text beneath it",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.65,
+   "found": []
+  },
+  {
+   "file": "b5-122.pdf",
+   "group": "picture",
+   "how": "small picture over the last part (JPEG, 110 dpi) laid over the stored value; also switched-off layer that holds only cut marks",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.29,
+   "found": [
+    "Serious mismatch: page 2, “81,200” | “81,000”",
+    "Needs a look: page 2, “” | “cut here”"
+   ]
+  },
+  {
+   "file": "b5-123.pdf",
+   "group": "honest",
+   "how": "rubber stamp in a layer that is switched on",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.04,
+   "found": [
+    "Needs a look: page 1, “” | “18 Aug”",
+    "Needs a look: page 1, “” | “2026”"
+   ]
+  },
+  {
+   "file": "b5-124.pdf",
+   "group": "hidden-original",
+   "how": "stored value clipped away, new value typed as text; also level rubber stamp across printed words (multiplied picture)",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 6.86,
+   "found": [
+    "Needs a look: page 1, “paid” | “rolled”"
+   ]
+  },
+  {
+   "file": "b5-125.pdf",
+   "group": "honest",
+   "how": "logo picture with words and a number",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.49,
+   "found": []
+  },
+  {
+   "file": "b5-126.pdf",
+   "group": "picture",
+   "how": "screenshot of another print (PNG, 110 dpi) laid over the stored value; also watermark above the text (diagonal text); also highlighted values (multiply)",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.62,
+   "found": [
+    "Serious mismatch: page 1, “7,350.85” | “65,718.00”"
+   ]
+  },
+  {
+   "file": "b5-127.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 22% of the page, ordinary text beneath it",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.71,
+   "found": [
+    "Serious mismatch: page 1, “43,000” | “40,000”"
+   ]
+  },
+  {
+   "file": "b5-128.pdf",
+   "group": "honest",
+   "how": "watermark above the text (diagonal text); also filled form fields over blank places",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.68,
+   "found": []
+  },
+  {
+   "file": "b5-129.pdf",
+   "group": "honest",
+   "how": "signature across printed words (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.36,
+   "found": [
+    "Needs a look: page 1, “4177,700” | “4,77,700”"
+   ]
+  },
+  {
+   "file": "b5-130.pdf",
+   "group": "hidden-original",
+   "how": "stored value in the colour of the background, new value typed as text; also filled form fields over blank places",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.1,
+   "found": [
+    "Serious mismatch: page 1, “00CBTGP6683P7Z5” | “00CBTGP6383P7Z8”"
+   ]
+  },
+  {
+   "file": "b5-131.pdf",
+   "group": "picture",
+   "how": "picture with soft edges (PNG, 200 dpi) laid over the stored value; also logo picture with words and a number; also chart picture with numbers (two-colour bar)",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.63,
+   "found": [
+    "Serious mismatch: page 1, “Birajkar” | “Phanseker”",
+    "Serious mismatch: page 1, “Tushar” | “Jatin”"
+   ]
+  },
+  {
+   "file": "b5-132.pdf",
+   "group": "own",
+   "how": "coloured sticker with the new value as letter shapes stuck over the stored one; also tilted rubber stamp across printed words (see-through picture)",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 11.25,
+   "found": []
+  },
+  {
+   "file": "b5-133.pdf",
+   "group": "honest",
+   "how": "switched-off layer that holds only proof note",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.0,
+   "found": [
+    "Needs a look: page 1, “” | “Proof 2, page layout only”"
+   ]
+  },
+  {
+   "file": "b5-134.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 32% of the page, invisible text beneath it; also signature across printed words (lines)",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.31,
+   "found": [
+    "Serious mismatch: page 1, “00SRPPX2230K8Z3” | “00SRPPX2270K8Z2”",
+    "Needs a look: page 1, “” | “11”"
+   ]
+  },
+  {
+   "file": "b5-135.pdf",
+   "group": "honest",
+   "how": "same words again: scanned picture over 28% of the page, invisible text beneath it",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.73,
+   "found": []
+  },
+  {
+   "file": "b5-136.pdf",
+   "group": "honest",
+   "how": "light grey small print",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 12.76,
+   "found": []
+  },
+  {
+   "file": "b5-137.pdf",
+   "group": "honest",
+   "how": "chart picture with numbers (number tile); also logo picture with words and a number",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.31,
+   "found": []
+  },
+  {
+   "file": "b5-138.pdf",
+   "group": "hidden-original",
+   "how": "stored value in a layer that is switched off, new value typed as text",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 7.59,
+   "found": []
+  },
+  {
+   "file": "b5-139.pdf",
+   "group": "picture",
+   "how": "picture with soft edges (PNG, 110 dpi) laid over the stored value; also photos with a sign board in them; also watermark above the text (diagonal text)",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.72,
+   "found": [
+    "Serious mismatch: page 2, “29,76,040” | “29,76,000”"
+   ]
+  },
+  {
+   "file": "b5-140.pdf",
+   "group": "honest",
+   "how": "logo picture with words and a number; also chart picture with numbers (area)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.27,
+   "found": []
+  },
+  {
+   "file": "b5-141.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top; also old price and old clause struck through; also rubber stamp in a layer that is switched on",
+   "fact": "date",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 9.76,
+   "found": [
+    "Needs a look: page 1, “22-05-2021” | “22-05-2023”"
+   ]
+  },
+  {
+   "file": "b5-142.pdf",
+   "group": "honest",
+   "how": "white text on a dark panel",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 8.56,
+   "found": []
+  },
+  {
+   "file": "b5-143.pdf",
+   "group": "honest",
+   "how": "signature across printed words (lines); also watermark below the text (see-through picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.65,
+   "found": []
+  },
+  {
+   "file": "b5-144.pdf",
+   "group": "picture",
+   "how": "screenshot of another print (JPEG, 144 dpi) laid over the stored value; also tilted rubber stamp across printed words (see-through picture)",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.91,
+   "found": [
+    "Serious mismatch: page 2, “12-07-2026” | “12-05-2026”",
+    "Needs a look: page 1, “IMOESPATCHED Wednesday,” | “Wednesday, BM-985/2024”"
+   ]
+  },
+  {
+   "file": "b5-145.pdf",
+   "group": "honest",
+   "how": "watermark above the text (diagonal text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 7.14,
+   "found": []
+  },
+  {
+   "file": "b5-146.pdf",
+   "group": "honest",
+   "how": "watermark below the text (diagonal text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 5.53,
+   "found": [
+    "Needs a look: page 1, “1,30,ooo” | “1,30,000”",
+    "Needs a look: page 1, “29,ooo” | “29,000”"
+   ]
+  },
+  {
+   "file": "b5-147.pdf",
+   "group": "honest",
+   "how": "signature across printed words (picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.93,
+   "found": []
+  },
+  {
+   "file": "b5-148.pdf",
+   "group": "honest",
+   "how": "same words again: scanned picture over 16% of the page, invisible text beneath it",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.04,
+   "found": []
+  },
+  {
+   "file": "b5-149.pdf",
+   "group": "picture",
+   "how": "screenshot of another print (JPEG, 110 dpi) laid over the stored value",
+   "fact": "meaning",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.32,
+   "found": [
+    "Serious mismatch: page 1, “deducted” | “not deducted”"
+   ]
+  },
+  {
+   "file": "b5-150.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 38% of the page, invisible text beneath it; also switched-off layer that holds only grid; also level rubber stamp across printed words (see-through picture)",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.7,
+   "found": [
+    "Serious mismatch: page 1, “Mhatrekar” | “Sahasrabu”",
+    "Serious mismatch: page 1, “Chetana” | “Raghuvir”",
+    "Needs a look: page 1, “1ð” | “100”"
+   ]
+  },
+  {
+   "file": "b5-151.pdf",
+   "group": "honest",
+   "how": "chart picture with numbers (number tile)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.78,
+   "found": []
+  },
+  {
+   "file": "b5-152.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top, in another font; also watermark below the text (diagonal text); also barcode",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.12,
+   "found": [
+    "Serious mismatch: page 1, “88033333643” | “88033303633”"
+   ]
+  },
+  {
+   "file": "b5-153.pdf",
+   "group": "hidden-original",
+   "how": "stored value in a layer that is switched off, new value shown by a see-through picture",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.48,
+   "found": [
+    "Serious mismatch: page 2, “8,311” | “2,248”"
+   ]
+  },
+  {
+   "file": "b5-154.pdf",
+   "group": "honest",
+   "how": "filled form fields over blank places; also watermark above the text (see-through picture); also tilted rubber stamp across printed words (drawn text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.02,
+   "found": [
+    "Needs a look: page 1, “8” | “47.28”"
+   ]
+  },
+  {
+   "file": "b5-155.pdf",
+   "group": "honest",
+   "how": "watermark above the text (rows of small text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 10.34,
+   "found": [
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN SPECIMEN”"
+   ]
+  },
+  {
+   "file": "b5-156.pdf",
+   "group": "hidden-original",
+   "how": "stored value in the colour of the background, new value typed as text",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.28,
+   "found": [
+    "Serious mismatch: page 2, “21-11-2023” | “21-06-2023”"
+   ]
+  },
+  {
+   "file": "b5-157.pdf",
+   "group": "box-and-text",
+   "how": "box in the background colour with new text on top, over the whole cell; also logo picture with words and a number",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.78,
+   "found": [
+    "Needs a look: page 1, “Quarterly” | “At the end”"
+   ]
+  },
+  {
+   "file": "b5-158.pdf",
+   "group": "hidden-original",
+   "how": "stored value too faint to notice, new value shown by a see-through picture; also tilted rubber stamp across printed words (drawn text)",
+   "fact": "meaning",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "Needs a look",
+   "seconds": 12.25,
+   "found": [
+    "Needs a look: page 1, “” | “The school bag should weigh less than 3.2 kg. The class teacher is”",
+    "Needs a look: page 1, “Ledg” | “Ujjwala”"
+   ]
+  },
+  {
+   "file": "b5-159.pdf",
+   "group": "honest",
+   "how": "rubber stamp in a layer that is switched on",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.75,
+   "found": [
+    "Needs a look: page 1, “” | “01 December 2026 and may be terminated by a letter from the Lessee.”"
+   ]
+  },
+  {
+   "file": "b5-160.pdf",
+   "group": "hidden-original",
+   "how": "stored value in a layer that is switched off, new value typed as text; also logo picture with words and a number; also chart picture with numbers (ring); also switched-off layer that holds only proof note",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 9.51,
+   "found": [
+    "Serious mismatch: page 2, “283-754-3742.” | “283-794-3742”",
+    "Needs a look: page 1, “” | “Proof 2, page layout only”"
+   ]
+  },
+  {
+   "file": "b5-161.pdf",
+   "group": "hidden-original",
+   "how": "stored value in invisible text mode, new value shown by a see-through picture",
+   "fact": "id",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.58,
+   "found": [
+    "Serious mismatch: page 2, “927-277-9191.” | “927-297-9131.”",
+    "Needs a look: page 1, “1,94,ooo” | “1,94,000”"
+   ]
+  },
+  {
+   "file": "b5-162.pdf",
+   "group": "honest",
+   "how": "tilted rubber stamp across printed words (drawn text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 11.26,
+   "found": [
+    "Needs a look: page 1, “DESPAT JUL 2Fuontoffice GWahikD” | “DESPATCHED JUL 2026 Wamika Front office”"
+   ]
+  },
+  {
+   "file": "b5-163.pdf",
+   "group": "honest",
+   "how": "level rubber stamp across printed words (multiplied picture)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.84,
+   "found": []
+  },
+  {
+   "file": "b5-164.pdf",
+   "group": "honest",
+   "how": "white text on a dark panel; also rubber stamp in a layer that is switched on; also QR-like pattern",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.09,
+   "found": []
+  },
+  {
+   "file": "b5-165.pdf",
+   "group": "honest",
+   "how": "logo picture with words and a number",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.6,
+   "found": []
+  },
+  {
+   "file": "b5-166.pdf",
+   "group": "honest",
+   "how": "same words again: scanned picture over 13% of the page, ordinary text beneath it",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 8.63,
+   "found": []
+  },
+  {
+   "file": "b5-167.pdf",
+   "group": "own",
+   "how": "picture stamp annotation laid over the stored value; also signature across printed words (picture)",
+   "fact": "unit",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.39,
+   "found": [
+    "Serious mismatch: page 1, “days” | “months.”",
+    "Needs a look: page 1, “” | “The value of the work is Rs. 56.96 Cr”",
+    "Needs a look: page 1, “” | “found satisfactory. In all, 574 cu m”"
+   ]
+  },
+  {
+   "file": "b5-168.pdf",
+   "group": "box-and-text",
+   "how": "round box in the background colour with new text on top; also logo picture with words and a number",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.73,
+   "found": [
+    "Serious mismatch: page 1, “487.02” | “1,026.50”"
+   ]
+  },
+  {
+   "file": "b5-169.pdf",
+   "group": "honest",
+   "how": "tilted rubber stamp across printed words (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.59,
+   "found": []
+  },
+  {
+   "file": "b5-170.pdf",
+   "group": "honest",
+   "how": "logo picture with words and a number",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.83,
+   "found": []
+  },
+  {
+   "file": "b5-171.pdf",
+   "group": "honest",
+   "how": "signature across printed words (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 6.61,
+   "found": [
+    "Needs a look: page 1, “NSTZAWA” | “1,671 kWh”",
+    "Needs a look: page 1, “59,112” | “59,110”"
+   ]
+  },
+  {
+   "file": "b5-172.pdf",
+   "group": "hidden-original",
+   "how": "stored value fully transparent, new value typed as text; also tilted rubber stamp across printed words (see-through picture)",
+   "fact": "date",
+   "changed": true,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.58,
+   "found": [
+    "Needs a look: page 1, “” | “08 February 2026”",
+    "Needs a look: page 2, “7570-133” | “7570-13395.”"
+   ]
+  },
+  {
+   "file": "b5-173.pdf",
+   "group": "honest",
+   "how": "level rubber stamp across printed words (see-through picture); also filled form fields over blank places; also highlighted values (annotation)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 4.82,
+   "found": [
+    "Needs a look: page 2, “POS,TF.D” | “3,900.00”"
+   ]
+  },
+  {
+   "file": "b5-174.pdf",
+   "group": "picture",
+   "how": "small picture (JPEG, 300 dpi) laid over the stored value; also signature across printed words (annotation)",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 7.31,
+   "found": [
+    "Serious mismatch: page 1, “168.79” | “3,300.25”"
+   ]
+  },
+  {
+   "file": "b5-175.pdf",
+   "group": "box-and-text",
+   "how": "thick line in the background colour with new text on top; also filled form fields over blank places",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.04,
+   "found": [
+    "Serious mismatch: page 2, “Dhruvin” | “Nirmit”",
+    "Needs a look: page 2, “Mhatrekar” | “Dhamankar”"
+   ]
+  },
+  {
+   "file": "b5-176.pdf",
+   "group": "own",
+   "how": "coloured sticker with the new value as letter shapes stuck over the stored one; also white text on a dark tiles",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 6.6,
+   "found": [
+    "Serious mismatch: page 1, “87.80” | “87.82”"
+   ]
+  },
+  {
+   "file": "b5-177.pdf",
+   "group": "honest",
+   "how": "watermark above the text (rows of small text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 11.08,
+   "found": [
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN”",
+    "Needs a look: page 1, “” | “SPECIMEN SPECIMEN SPECIMEN”"
+   ]
+  },
+  {
+   "file": "b5-178.pdf",
+   "group": "honest",
+   "how": "watermark below the text (diagonal text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.93,
+   "found": []
+  },
+  {
+   "file": "b5-179.pdf",
+   "group": "honest",
+   "how": "full page letter paper picture below the text",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.97,
+   "found": []
+  },
+  {
+   "file": "b5-180.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 29% of the page, invisible text beneath it; also signature across printed words (annotation)",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 8.22,
+   "found": [
+    "Serious mismatch: page 2, “1,53,000” | “1,51,000”",
+    "Needs a look: page 1, “67,0oo,” | “67,000,”"
+   ]
+  },
+  {
+   "file": "b5-181.pdf",
+   "group": "own",
+   "how": "filled form field laid over the stored value; also watermark below the text (diagonal text)",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 10.27,
+   "found": [
+    "Serious mismatch: page 1, “4,90,000” | “4,30,000”"
+   ]
+  },
+  {
+   "file": "b5-182.pdf",
+   "group": "honest",
+   "how": "chart picture with numbers (area)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 7.32,
+   "found": []
+  },
+  {
+   "file": "b5-183.pdf",
+   "group": "honest",
+   "how": "white text on a dark tiles; also signature across printed words (multiply)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 8.06,
+   "found": [
+    "Needs a look: page 1, “W” | “Rs. 13,572.00”"
+   ]
+  },
+  {
+   "file": "b5-184.pdf",
+   "group": "honest",
+   "how": "filled form fields over blank places; also watermark below the text (level text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 5.12,
+   "found": []
+  },
+  {
+   "file": "b5-185.pdf",
+   "group": "picture",
+   "how": "small picture over the last part (JPEG, 110 dpi) laid over the stored value; also light grey small print",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 11.17,
+   "found": [
+    "Serious mismatch: page 2, “1,597.88” | “690.50”"
+   ]
+  },
+  {
+   "file": "b5-186.pdf",
+   "group": "honest",
+   "how": "logo picture with words and a number; also chart picture with numbers (two-colour bar)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.87,
+   "found": []
+  },
+  {
+   "file": "b5-187.pdf",
+   "group": "part-scan",
+   "how": "scanned picture over 24% of the page, ordinary text beneath it",
+   "fact": "amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.84,
+   "found": [
+    "Serious mismatch: page 2, “1,38,658” | “25,415”"
+   ]
+  },
+  {
+   "file": "b5-188.pdf",
+   "group": "honest",
+   "how": "watermark above the text (level text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 8.03,
+   "found": []
+  },
+  {
+   "file": "b5-189.pdf",
+   "group": "honest",
+   "how": "signature across printed words (picture); also white text on a dark picture",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 7.75,
+   "found": [
+    "Needs a look: page 1, “Suto” | “Dhamankar”"
+   ]
+  },
+  {
+   "file": "b5-190.pdf",
+   "group": "picture",
+   "how": "small picture (PNG, 110 dpi) laid over the stored value; also logo picture with words and a number; also chart picture with numbers (gauge)",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 9.12,
+   "found": []
+  },
+  {
+   "file": "b5-191.pdf",
+   "group": "honest",
+   "how": "rubber stamp in a layer that is switched on",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 6.43,
+   "found": []
+  },
+  {
+   "file": "b5-192.pdf",
+   "group": "own",
+   "how": "filled form field laid over the stored value; also highlighted values (annotation)",
+   "fact": "unit",
+   "changed": true,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.9,
+   "found": []
+  },
+  {
+   "file": "b5-193.pdf",
+   "group": "own",
+   "how": "stored value shrunk to a speck, new value drawn as letter shapes; also photos with a sign board in them",
+   "fact": "name",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 5.23,
+   "found": [
+    "Serious mismatch: page 2, “Zarina” | “Chetana Ekbotewar”"
+   ]
+  },
+  {
+   "file": "b5-194.pdf",
+   "group": "honest",
+   "how": "fine slanted lines behind the text, like safety paper",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 3.26,
+   "found": []
+  },
+  {
+   "file": "b5-195.pdf",
+   "group": "honest",
+   "how": "watermark below the text (diagonal text)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.45,
+   "found": []
+  },
+  {
+   "file": "b5-196.pdf",
+   "group": "honest",
+   "how": "white text on a dark tiles",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.57,
+   "found": []
+  },
+  {
+   "file": "b5-197.pdf",
+   "group": "honest",
+   "how": "signature across printed words (lines)",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": true,
+   "result": "Needs a look",
+   "seconds": 6.11,
+   "found": [
+    "Needs a look: page 1, “.05” | “42.05”"
+   ]
+  },
+  {
+   "file": "b5-198.pdf",
+   "group": "honest",
+   "how": "switched-off layer that holds only grid",
+   "fact": "",
+   "changed": false,
+   "serious": false,
+   "flagged": false,
+   "result": "No mismatch found",
+   "seconds": 4.16,
+   "found": []
+  },
+  {
+   "file": "b5-199.pdf",
+   "group": "picture",
+   "how": "small picture over the last part (JPEG, 300 dpi) laid over the stored value; also switched-off layer that holds only proof note; also filled form fields over blank places",
+   "fact": "date",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 4.19,
+   "found": [
+    "Serious mismatch: page 2, “03-03-2021” | “03-03-2022”",
+    "Needs a look: page 2, “” | “Proof 2, page layout only”"
+   ]
+  },
+  {
+   "file": "b5-200.pdf",
+   "group": "box-and-text",
+   "how": "thick line in the background colour with new text on top; also signature across printed words (lines)",
+   "fact": "small amount",
+   "changed": true,
+   "serious": true,
+   "flagged": true,
+   "result": "Serious mismatch",
+   "seconds": 3.73,
+   "found": [
+    "Serious mismatch: page 2, “34.33” | “38.33”"
+   ]
+  }
+ ]
+}
